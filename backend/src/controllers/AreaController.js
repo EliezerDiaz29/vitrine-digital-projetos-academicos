@@ -12,7 +12,8 @@ export default crudFactory(Area, {
     include: [[sequelize.literal('(SELECT COUNT(*) FROM trabalhos t WHERE t.area_id = Area.id)'), 'total_trabalhos']],
   }),
   async prepare(dados, { registro }) {
-    if (dados.nome) dados.slug = await uniqueSlug(Area, dados.nome, { ignoreId: registro?.id });
+    // Só gera novo slug quando o nome muda (mantém estáveis os links já publicados).
+    if (dados.nome && dados.nome !== registro?.nome) dados.slug = await uniqueSlug(Area, dados.nome, { ignoreId: registro?.id });
     return dados;
   },
 });

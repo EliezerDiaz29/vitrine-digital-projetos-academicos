@@ -19,7 +19,8 @@ export default crudFactory(Edicao, {
     ],
   }),
   async prepare(dados, { registro }) {
-    if (dados.nome) dados.slug = await uniqueSlug(Edicao, dados.nome, { ignoreId: registro?.id });
+    // Só gera novo slug quando o nome muda (mantém estáveis os links já publicados).
+    if (dados.nome && dados.nome !== registro?.nome) dados.slug = await uniqueSlug(Edicao, dados.nome, { ignoreId: registro?.id });
     return dados;
   },
   // Apenas uma edição pode ser a "ativa" (exibida por padrão na vitrine).
