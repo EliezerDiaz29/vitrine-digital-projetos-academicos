@@ -1,4 +1,4 @@
-# ⚙️ Vitrine Digital — Backend (API REST)
+# Vitrine Digital - Backend (API REST)
 
 API RESTful da **Vitrine Digital de Projetos Acadêmicos** da Faculdade Senac Joinville.
 Ela fornece os dados públicos da vitrine (trabalhos, áreas, edições) e a área administrativa
@@ -6,26 +6,26 @@ protegida por JWT, onde administradores e editores gerenciam todo o conteúdo.
 
 ---
 
-## 📑 Sumário
+## Sumário
 
-1. [Tecnologias](#-tecnologias)
-2. [Pré-requisitos](#-pré-requisitos)
-3. [Como rodar o projeto](#-como-rodar-o-projeto)
-4. [Variáveis de ambiente](#-variáveis-de-ambiente)
-5. [Scripts disponíveis](#-scripts-disponíveis)
-6. [Estrutura de pastas (MVC)](#-estrutura-de-pastas-mvc)
-7. [Banco de dados](#-banco-de-dados)
-8. [Padrão REST da API](#-padrão-rest-da-api)
-9. [Endpoints](#-endpoints)
-10. [Regras de negócio implementadas](#-regras-de-negócio-implementadas)
-11. [Segurança](#-segurança)
-12. [Testes automatizados](#-testes-automatizados)
-13. [Backup e restauração](#-backup-e-restauração)
-14. [Solução de problemas](#-solução-de-problemas)
+1. [Tecnologias](#tecnologias)
+2. [Pré-requisitos](#pré-requisitos)
+3. [Como rodar o projeto](#como-rodar-o-projeto)
+4. [Variáveis de ambiente](#variáveis-de-ambiente)
+5. [Scripts disponíveis](#scripts-disponíveis)
+6. [Estrutura de pastas (MVC)](#estrutura-de-pastas-mvc)
+7. [Banco de dados](#banco-de-dados)
+8. [Padrão REST da API](#padrão-rest-da-api)
+9. [Endpoints](#endpoints)
+10. [Regras de negócio implementadas](#regras-de-negócio-implementadas)
+11. [Segurança](#segurança)
+12. [Testes automatizados](#testes-automatizados)
+13. [Backup e restauração](#backup-e-restauração)
+14. [Solução de problemas](#solução-de-problemas)
 
 ---
 
-## 🧰 Tecnologias
+## Tecnologias
 
 | Tecnologia | Uso |
 | --- | --- |
@@ -42,16 +42,16 @@ protegida por JWT, onde administradores e editores gerenciam todo o conteúdo.
 
 ---
 
-## ✅ Pré-requisitos
+## Pré-requisitos
 
-- **Node.js 20 ou superior** (testado com Node 24) — `node -v`
+- **Node.js 20 ou superior** (testado com Node 24) - `node -v`
 - **MariaDB ou MySQL** em execução
   - No Windows, o jeito mais simples é o **XAMPP**: abra o *XAMPP Control Panel* e inicie o módulo **MySQL**.
   - O usuário padrão do XAMPP é `root` **sem senha** (já configurado no `.env`).
 
 ---
 
-## 🚀 Como rodar o projeto
+## Como rodar o projeto
 
 ```bash
 # 1. Entre na pasta do backend
@@ -61,7 +61,7 @@ cd backend
 npm install
 
 # 3. Crie o arquivo de ambiente (o .env já vem preenchido para o XAMPP;
-#    se ele não existir, copie o exemplo e ajuste)
+# se ele não existir, copie o exemplo e ajuste)
 cp .env.example .env
 
 # 4. Crie o banco, rode as migrations e os seeders
@@ -71,13 +71,13 @@ npm run db:setup
 npm run dev
 ```
 
-A API ficará disponível em **http://localhost:3333/api/v1** — teste com:
+A API ficará disponível em **http://localhost:3333/api/v1** - teste com:
 
 ```bash
 curl http://localhost:3333/api/v1/health
 ```
 
-### 👤 Usuários de demonstração (criados pelos seeders)
+### Usuários de demonstração (criados pelos seeders)
 
 | Perfil | E-mail | Senha | Permissões |
 | --- | --- | --- | --- |
@@ -85,19 +85,19 @@ curl http://localhost:3333/api/v1/health
 | Editor | `editor@senac.br` | `Editor@123` | Cadastrar, editar e publicar trabalhos; cadastrar autores, orientadores e palavras-chave |
 | Inativo | `inativo@senac.br` | `Inativo@123` | Nenhuma (usado para testar o bloqueio de usuários inativos) |
 
-> ⚠️ Troque essas senhas e o `JWT_SECRET` antes de publicar em produção.
+>  Troque essas senhas e o `JWT_SECRET` antes de publicar em produção.
 
 ---
 
-## 🔐 Variáveis de ambiente
+## Variáveis de ambiente
 
 O projeto possui três arquivos de ambiente:
 
 | Arquivo | Versionado? | Finalidade |
 | --- | --- | --- |
-| `.env.example` | ✅ Sim | Modelo com todas as variáveis documentadas |
-| `.env` | ❌ Não (gitignore) | Configuração real usada em desenvolvimento/produção |
-| `.env.test.example` / `.env.test` | ✅ / ❌ | Configuração do banco **separado** usado pelos testes |
+| `.env.example` | Sim | Modelo com todas as variáveis documentadas |
+| `.env` | Não (gitignore) | Configuração real usada em desenvolvimento/produção |
+| `.env.test.example` / `.env.test` | /  | Configuração do banco **separado** usado pelos testes |
 
 | Variável | Exemplo | Descrição |
 | --- | --- | --- |
@@ -109,7 +109,7 @@ O projeto possui três arquivos de ambiente:
 | `DB_NAME` | `vitrine_digital` | Nome do banco (criado pelo `npm run db:create`) |
 | `DB_USER` / `DB_PASS` | `root` / *(vazio)* | Credenciais do banco |
 | `DB_LOGGING` | `false` | Exibe o SQL gerado no console |
-| `JWT_SECRET` | *(chave longa)* | Chave de assinatura dos tokens — **mantenha em segredo** |
+| `JWT_SECRET` | *(chave longa)* | Chave de assinatura dos tokens - **mantenha em segredo** |
 | `JWT_EXPIRES_IN` | `1d` | Validade do token |
 | `UPLOAD_DIR` | `uploads` | Pasta onde ficam imagens e PDFs enviados |
 | `UPLOAD_MAX_SIZE_MB` | `10` | Tamanho máximo por arquivo |
@@ -118,7 +118,7 @@ O projeto possui três arquivos de ambiente:
 
 ---
 
-## 📜 Scripts disponíveis
+## Scripts disponíveis
 
 | Comando | O que faz |
 | --- | --- |
@@ -141,7 +141,7 @@ O projeto possui três arquivos de ambiente:
 
 ---
 
-## 🗂️ Estrutura de pastas (MVC)
+## Estrutura de pastas (MVC)
 
 ```
 backend/
@@ -185,8 +185,8 @@ backend/
 ### Como as camadas conversam
 
 ```
-Requisição → routes → middlewares (auth, validate) → controllers → services → models → MariaDB
-                                                         ↓
+Requisição > routes > middlewares (auth, validate) > controllers > services > models > MariaDB
+                                                         |
                                          resposta JSON padronizada (utils/http.js)
 ```
 
@@ -197,7 +197,7 @@ Requisição → routes → middlewares (auth, validate) → controllers → ser
 
 ---
 
-## 🗄️ Banco de dados
+## Banco de dados
 
 ### Tabelas
 
@@ -245,17 +245,17 @@ execução gera exatamente o mesmo conteúdo.
 
 ---
 
-## 🌐 Padrão REST da API
+## Padrão REST da API
 
 | Convenção | Aplicação |
 | --- | --- |
 | Versionamento | Todas as rotas começam com **`/api/v1`** |
 | Recursos | Substantivos no plural (`/trabalhos`, `/areas`, `/sessoes`) e sub-recursos aninhados (`/trabalhos/:id/arquivos`) |
-| `GET` | Leitura — **200** |
-| `POST` | Criação — **201** + cabeçalho **`Location`** com a URL do novo recurso |
-| `PUT` | Substituição completa — **200** |
-| `PATCH` | Atualização parcial (ex.: situação/destaque do trabalho) — **200** |
-| `DELETE` | Remoção — **204** (sem corpo) |
+| `GET` | Leitura - **200** |
+| `POST` | Criação - **201** + cabeçalho **`Location`** com a URL do novo recurso |
+| `PUT` | Substituição completa - **200** |
+| `PATCH` | Atualização parcial (ex.: situação/destaque do trabalho) - **200** |
+| `DELETE` | Remoção - **204** (sem corpo) |
 | Coleções | `{ "data": [...], "meta": { "total", "page", "limit", "totalPages" } }` |
 | Item | `{ "data": { ... } }` |
 | Erros | `{ "message": "...", "errors": [{ "field", "message" }] }` |
@@ -265,34 +265,37 @@ Paginação: `?page=1&limit=12`. Busca textual: `?q=termo`.
 
 ---
 
-## 📡 Endpoints
+## Endpoints
 
 ### Sessão e perfil
 
 | Método | Rota | Descrição |
 | --- | --- | --- |
-| `POST` | `/sessoes` | Login — devolve `{ token, usuario }` |
-| `GET` | `/perfil` | Usuário autenticado 🔒 |
-| `PATCH` | `/perfil/senha` | Altera a própria senha 🔒 |
+| `POST` | `/sessoes` | Login - devolve `{ token, usuario }` |
+| `GET` | `/perfil` | Usuário autenticado  |
+| `PATCH` | `/perfil/senha` | Altera a própria senha  |
 
-### Públicos (sem autenticação — somente trabalhos **publicados**)
+### Públicos (sem autenticação - somente trabalhos **publicados**)
 
 | Método | Rota | Descrição |
 | --- | --- | --- |
+| `POST` | `/sessoes/renovacao` | Renova o token de quem está usando o sistema (exige token) |
 | `GET` | `/public/resumo` | Dados da página inicial: edição ativa, estatísticas, áreas, destaques e recentes |
 | `GET` | `/public/trabalhos` | Listagem com filtros (veja abaixo) |
 | `GET` | `/public/trabalhos/:slug` | Detalhes (também aceita o id); incrementa visualizações |
 | `GET` | `/public/areas` | Áreas com subáreas e quantidade (`?edicao=id`) |
 | `GET` | `/public/edicoes` | Edições com quantidade de trabalhos e `meta.atualId` |
 | `GET` | `/public/filtros` | Opções de filtro (instituições, cursos e anos) |
+| `GET` | `/public/autores` | Autores com trabalhos publicados e a quantidade de cada um |
+| `GET` | `/public/instituicoes` | Instituições com trabalhos publicados e a quantidade de cada uma |
 | `POST` | `/public/contatos` | Envia mensagem de contato |
 
-**Filtros de `/public/trabalhos`:** `q` (busca geral), `titulo`, `autor`, `orientador`, `instituicao` (nome ou id),
+**Filtros de `/public/trabalhos`:** `q` (busca geral), `titulo`, `autor`, `autores` (ids separados por vírgula, traz trabalhos de qualquer um), `orientador`, `instituicao` (nome ou id),
 `palavra`, `curso` (nome ou id), `ano`, `area` (slug ou id), `subarea`, `edicao` (slug ou id), `destaque=true`,
 `ordenar` (`recentes`, `antigos`, `titulo`, `populares`), `page`, `limit`.
 A resposta inclui `meta.contagemPorArea` (quantidade por área considerando os demais filtros).
 
-### Administrativos (🔒 `Authorization: Bearer <token>`)
+### Administrativos ( `Authorization: Bearer <token>`)
 
 | Recurso | Rotas | Escrita | Leitura |
 | --- | --- | --- | --- |
@@ -304,7 +307,7 @@ A resposta inclui `meta.contagemPorArea` (quantidade por área considerando os d
 | Autores / Orientadores / Palavras-chave | `/admin/autores`, `/admin/orientadores`, `/admin/palavras-chave` | Admin e editor | Admin e editor |
 | Usuários | `/admin/usuarios` | Admin | Admin |
 | Mensagens | `GET /admin/contatos`, `GET/PATCH/DELETE /admin/contatos/:id` | Admin | Admin |
-| Estatísticas | `GET /admin/estatisticas` | — | Admin e editor |
+| Estatísticas | `GET /admin/estatisticas` | - | Admin e editor |
 
 Os recursos de catálogo seguem o padrão `GET /recurso`, `POST /recurso`, `GET|PUT|DELETE /recurso/:id`.
 
@@ -354,7 +357,7 @@ Corpo para criar/editar um trabalho (`POST` / `PUT /admin/trabalhos`):
 
 ---
 
-## 📏 Regras de negócio implementadas
+## Regras de negócio implementadas
 
 | Regra | Onde |
 | --- | --- |
@@ -372,23 +375,23 @@ Corpo para criar/editar um trabalho (`POST` / `PUT /admin/trabalhos`):
 
 ---
 
-## 🛡️ Segurança
+## Segurança
 
-- **Autenticação JWT** e **controle de acesso por papel** (`admin`, `editor`) — RNF04.
-- **Senhas com bcrypt** (custo 10); o hash nunca é retornado pela API — RNF05.
-- **Validação** de todos os formulários com `express-validator` — RNF07.
-- **Tratamento de erros centralizado** sem exposição de detalhes técnicos — RNF13.
+- **Autenticação JWT** e **controle de acesso por papel** (`admin`, `editor`) - RNF04.
+- **Senhas com bcrypt** (custo 10); o hash nunca é retornado pela API - RNF05.
+- **Validação** de todos os formulários com `express-validator` - RNF07.
+- **Tratamento de erros centralizado** sem exposição de detalhes técnicos - RNF13.
 - **Rate limit** no login (10 tentativas/15 min) e no formulário de contato.
 - **Helmet** (cabeçalhos HTTP), **CORS** restrito às origens do `.env`.
 - **Uploads** limitados por tipo, tamanho e assinatura real do arquivo (PDF/imagem).
 - Consultas com parâmetros escapados pelo Sequelize (proteção contra SQL injection).
-- **LGPD:** o formulário de contato exige consentimento explícito — RNF16.
+- **LGPD:** o formulário de contato exige consentimento explícito - RNF16.
 - **HTTPS em produção (RNF06):** publique a API atrás de um proxy reverso (Nginx/Apache) com certificado TLS;
   o Express já está configurado com `trust proxy`.
 
 ---
 
-## 🧪 Testes automatizados
+## Testes automatizados
 
 Os testes usam **Vitest** + **Supertest** e rodam contra um **banco separado** (`vitrine_digital_test`, definido no `.env.test`).
 Antes da suíte, o `tests/globalSetup.js` recria esse banco com as migrations e os seeders.
@@ -407,8 +410,8 @@ SKIP_DB_SETUP=true npm test       # reaproveita o banco de testes já criado (ma
 | `integration/health.spec.js` | Helmet, CORS, 404, JSON inválido |
 | `integration/auth.spec.js` | Login, token inválido/expirado, perfil, troca de senha, hash |
 | `integration/authorization.spec.js` | CA07 (401 sem token) e permissões por papel (403) |
-| `integration/public.*.spec.js` | Página inicial, filtros e pesquisa (CA02–CA05), detalhes (CA06), contato |
-| `integration/trabalhos.admin.spec.js` | CRUD de trabalhos e regras (CA08–CA10) |
+| `integration/public.*.spec.js` | Página inicial, filtros e pesquisa (CA02-CA05), detalhes (CA06), contato |
+| `integration/trabalhos.admin.spec.js` | CRUD de trabalhos e regras (CA08-CA10) |
 | `integration/catalogo.admin.spec.js` | Áreas, edições (CA11), instituições, cursos, autores, orientadores |
 | `integration/usuarios.admin.spec.js` | Gestão de usuários e proteções do próprio admin |
 | `integration/contatos.admin.spec.js` / `estatisticas.admin.spec.js` | Mensagens e indicadores do painel |
@@ -416,7 +419,7 @@ SKIP_DB_SETUP=true npm test       # reaproveita o banco de testes já criado (ma
 
 ---
 
-## 💾 Backup e restauração
+## Backup e restauração
 
 Atende ao **RNF14**. Configure `MYSQLDUMP_PATH` e `MYSQL_PATH` no `.env` (no XAMPP: `C:/xampp/mysql/bin/...`).
 
@@ -432,7 +435,7 @@ na pasta do backend (no Linux, use o `cron`).
 
 ---
 
-## 🩺 Solução de problemas
+## Solução de problemas
 
 | Sintoma | Solução |
 | --- | --- |
