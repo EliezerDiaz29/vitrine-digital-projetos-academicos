@@ -45,6 +45,7 @@ const env = {
   },
   backup: {
     mysqldumpPath: process.env.MYSQLDUMP_PATH || 'mysqldump',
+    mysqlPath: process.env.MYSQL_PATH || 'mysql',
     dir: path.resolve(ROOT_DIR, process.env.BACKUP_DIR || 'backups'),
   },
 };

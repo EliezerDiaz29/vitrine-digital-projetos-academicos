@@ -18,7 +18,9 @@
     "db:seed": "sequelize-cli db:seed:all",
     "db:seed:undo": "sequelize-cli db:seed:undo:all",
     "db:setup": "npm run db:create && npm run db:migrate && npm run db:seed",
-    "db:reset": "npm run db:drop && npm run db:setup"
+    "db:reset": "npm run db:drop && npm run db:setup",
+    "db:backup": "node scripts/backup.js",
+    "db:restore": "node scripts/restore.js"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",
