@@ -10,12 +10,12 @@ export interface Livro {
 
 /** Áreas do conhecimento representadas na estante (mesmas cores do seeder). */
 export const AREAS_ESTANTE = [
-  { nome: 'Tecnologia da Informação', cor: '#0a58aa' },
-  { nome: 'Gestão e Negócios', cor: '#f7941d' },
-  { nome: 'Design e Comunicação', cor: '#9333ea' },
-  { nome: 'Saúde e Bem-estar', cor: '#dc2626' },
-  { nome: 'Gastronomia e Hospitalidade', cor: '#16a34a' },
-  { nome: 'Meio Ambiente e Sustentabilidade', cor: '#0891b2' },
+  { nome: 'Tecnologia da Informação', curto: 'Tecnologia', slug: 'tecnologia-da-informacao', cor: '#0a58aa' },
+  { nome: 'Gestão e Negócios', curto: 'Gestão', slug: 'gestao-e-negocios', cor: '#d9780a' },
+  { nome: 'Design e Comunicação', curto: 'Design', slug: 'design-e-comunicacao', cor: '#8429d6' },
+  { nome: 'Saúde e Bem-estar', curto: 'Saúde', slug: 'saude-e-bem-estar', cor: '#c81e1e' },
+  { nome: 'Gastronomia e Hospitalidade', curto: 'Gastronomia', slug: 'gastronomia-e-hospitalidade', cor: '#138a3d' },
+  { nome: 'Meio Ambiente e Sustentabilidade', curto: 'Ambiente', slug: 'meio-ambiente-e-sustentabilidade', cor: '#0782a0' },
 ]
 
 /** Coleção inicial (fora de ordem, para convidar o visitante a organizar). */
@@ -33,8 +33,10 @@ export const LIVROS: Livro[] = [
   { id: 11, area: 3, altura: 1.8, largura: 0.32 },
 ]
 
+// Folga entre livros vizinhos.
 export const ESPACO_ENTRE_LIVROS = 0.035
 
+// Acesso rápido a um livro pelo id.
 const porId = new Map(LIVROS.map((l) => [l.id, l]))
 export const livro = (id: number) => porId.get(id)!
 
@@ -62,9 +64,11 @@ export function ordemArrastando(ordem: number[], id: number, x: number): number[
   return [...restantes.slice(0, destino), id, ...restantes.slice(destino)]
 }
 
+// Agrupa por área e, dentro dela, do maior para o menor.
 export const ordenarPorArea = (ordem: number[]) =>
   [...ordem].sort((a, b) => livro(a).area - livro(b).area || livro(b).altura - livro(a).altura)
 
+// Do mais alto para o mais baixo.
 export const ordenarPorAltura = (ordem: number[]) => [...ordem].sort((a, b) => livro(b).altura - livro(a).altura)
 
 /** Embaralha garantindo que a ordem mude. */

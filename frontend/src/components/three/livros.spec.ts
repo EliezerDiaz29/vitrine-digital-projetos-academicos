@@ -1,8 +1,10 @@
+/** Testes das regras de organização da estante. */
 import { describe, expect, it } from 'vitest'
 import { embaralhar, LARGURA_FILEIRA, livro, LIVROS, ordemArrastando, ordenarPorAltura, ordenarPorArea, posicoes } from './livros'
 
 const ORDEM = LIVROS.map((l) => l.id)
 
+// Posicionamento, arraste e ordenações.
 describe('organização da estante', () => {
   it('distribui os livros lado a lado, centralizados e sem sobreposição', () => {
     const xs = posicoes(ORDEM)

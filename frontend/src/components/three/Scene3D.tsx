@@ -1,9 +1,11 @@
+/** Carregador da cena 3D, com alternativa estática. */
 import { Component, lazy, Suspense, useMemo, type ReactNode } from 'react'
 import { useReducedMotion } from 'framer-motion'
 
 // O Three.js só é baixado quando a cena é exibida (code splitting).
 const HeroScene = lazy(() => import('./HeroScene'))
 
+// Testa se o navegador consegue desenhar em 3D.
 function suportaWebGL() {
   try {
     const canvas = document.createElement('canvas')
@@ -33,7 +35,7 @@ const LOMBADAS = [
 function FallbackEstatico({ compacta = false }: { compacta?: boolean }) {
   return (
     <div className="flex size-full items-center justify-center" aria-hidden>
-      <div className={`rounded-md border-x-[10px] border-b-[14px] border-[#9a6a40] bg-[#e9dcc8] px-3 pt-6 shadow-elevada dark:bg-[#2a1f17] ${compacta ? 'scale-75' : ''}`}>
+      <div className={`rounded-md border-x-[10px] border-b-[14px] border-[#8d5f3a] bg-[#2c3f5c] px-3 pt-6 shadow-elevada dark:bg-[#2a1f17] ${compacta ? 'scale-75' : ''}`}>
         <div className="flex items-end gap-1">
           {LOMBADAS.map(([cor, altura], i) => (
             <span key={i} className="block w-5 rounded-t-sm" style={{ backgroundColor: cor, height: `${altura * 1.6}px` }} />
@@ -44,6 +46,7 @@ function FallbackEstatico({ compacta = false }: { compacta?: boolean }) {
   )
 }
 
+// Decide entre a cena interativa e a versão estática.
 export function Scene3D({ compacta = false, className = '' }: { compacta?: boolean; className?: string }) {
   const reduzirMovimento = useReducedMotion()
   const webgl = useMemo(() => suportaWebGL(), [])
