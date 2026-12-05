@@ -8,6 +8,10 @@ import { Spinner } from '@/components/ui/Spinner'
 const Home = lazy(() => import('@/pages/public/Home'))
 const Vitrine = lazy(() => import('@/pages/public/Vitrine'))
 const TrabalhoDetalhe = lazy(() => import('@/pages/public/TrabalhoDetalhe'))
+const Sobre = lazy(() => import('@/pages/public/Sobre'))
+const Edicoes = lazy(() => import('@/pages/public/Edicoes'))
+const Contato = lazy(() => import('@/pages/public/Contato'))
+const Favoritos = lazy(() => import('@/pages/public/Favoritos'))
 const NotFound = lazy(() => import('@/pages/public/NotFound'))
 
 const carregar = (pagina: ReactNode) => <Suspense fallback={<Spinner />}>{pagina}</Suspense>
@@ -19,6 +23,10 @@ export const router = createBrowserRouter([
       { path: '/', element: carregar(<Home />) },
       { path: '/vitrine', element: carregar(<Vitrine />) },
       { path: '/trabalhos/:slug', element: carregar(<TrabalhoDetalhe />) },
+      { path: '/sobre', element: carregar(<Sobre />) },
+      { path: '/edicoes', element: carregar(<Edicoes />) },
+      { path: '/contato', element: carregar(<Contato />) },
+      { path: '/favoritos', element: carregar(<Favoritos />) },
       { path: '*', element: carregar(<NotFound />) },
     ],
   },
