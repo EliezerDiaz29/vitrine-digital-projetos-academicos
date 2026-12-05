@@ -14,7 +14,7 @@ describe('TrabalhoCard', () => {
     renderizar(<TrabalhoCard trabalho={TRABALHOS[0]} />)
     expect(screen.getByRole('heading', { name: 'Assistente virtual com IA' })).toBeInTheDocument()
     expect(screen.getByText('Ana Clara Martins, Bruno Costa')).toBeInTheDocument()
-    expect(screen.getByText('Faculdade Senac Joinville')).toBeInTheDocument()
+    expect(screen.getByText('Senac, 2026')).toBeInTheDocument()
     expect(screen.getByText('Destaque')).toBeInTheDocument()
     expect(screen.getByRole('link', { name: /Ver detalhes de Assistente/ })).toHaveAttribute('href', '/trabalhos/assistente-virtual')
     expect(screen.getByRole('img', { name: 'Capa do projeto' })).toHaveAttribute('loading', 'lazy')

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { screen, waitFor } from '@testing-library/react'
+import { screen, waitFor, within } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
 import Contato from './Contato'
 import Edicoes from './Edicoes'
@@ -71,7 +71,7 @@ describe('Favoritos', () => {
     const { usuario } = renderizar(<Favoritos />)
     expect(screen.getByText('2 trabalhos salvos')).toBeInTheDocument()
     await usuario.click(screen.getByRole('button', { name: 'Limpar lista' }))
-    await usuario.click(screen.getByRole('dialog').querySelector('button.bg-red-600')!)
+    await usuario.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Limpar lista' }))
     await waitFor(() => expect(screen.getByText('Você ainda não tem favoritos')).toBeInTheDocument())
   })
 })

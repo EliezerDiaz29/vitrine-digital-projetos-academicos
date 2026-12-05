@@ -8,8 +8,8 @@ import { API, server } from '@/test/server'
 describe('Página inicial (RF01–RF07, CA01)', () => {
   it('apresenta o evento, a edição atual e as estatísticas', async () => {
     renderizar(<Home />)
-    expect(screen.getByRole('heading', { level: 1, name: /Projetos que transformam/ })).toBeInTheDocument()
-    expect((await screen.findAllByText('3ª Mostra')).length).toBeGreaterThan(0)
+    expect(screen.getByRole('heading', { level: 1, name: /Projetos acadêmicos do Senac Joinville/ })).toBeInTheDocument()
+    expect(await screen.findByRole('link', { name: /3ª Mostra, 16 a 20 de novembro de 2026/ })).toHaveAttribute('href', '/edicoes')
     expect(screen.getByText('Trabalhos publicados', { selector: 'p.text-sm' })).toBeInTheDocument()
     expect(screen.getByText('Autores participantes')).toBeInTheDocument()
   })

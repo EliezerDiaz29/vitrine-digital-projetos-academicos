@@ -3,10 +3,10 @@ import { expect, test } from '@playwright/test'
 test.describe('Fluxo do visitante', () => {
   test('página inicial apresenta o evento, números e destaques (CA01)', async ({ page }) => {
     await page.goto('/')
-    await expect(page.getByRole('heading', { level: 1 })).toContainText('Projetos que transformam')
+    await expect(page.getByRole('heading', { level: 1 })).toContainText('Projetos acadêmicos do Senac Joinville')
     await expect(page.getByText('3ª Mostra de Projetos Acadêmicos').first()).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Explore por área' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Projetos em evidência' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Em destaque' })).toBeVisible()
   })
 
   test('vitrine → filtro por área → pesquisa → detalhes → favoritos (CA02–CA06)', async ({ page }) => {
