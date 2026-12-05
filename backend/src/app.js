@@ -43,7 +43,8 @@ if (!env.isTest) {
 // Arquivos enviados (imagens otimizadas e PDFs) com cache de 7 dias.
 app.use('/uploads', express.static(env.upload.dir, { maxAge: '7d', index: false }));
 
-app.use('/api', routes);
+// Versionamento da API REST.
+app.use('/api/v1', routes);
 
 app.use(notFound);
 app.use(errorHandler);

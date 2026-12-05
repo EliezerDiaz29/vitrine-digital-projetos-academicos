@@ -197,18 +197,20 @@ export async function atualizarTrabalho(id, dados, usuario) {
   return obterTrabalhoAdmin(id);
 }
 
-export async function alterarSituacao(id, situacao, usuario) {
+/** Atualização parcial (PATCH): situação (RF35) e/ou destaque. */
+export async function atualizarParcial(id, dados, usuario) {
   const trabalho = await Trabalho.findByPk(id);
   if (!trabalho) throw AppError.notFound('Trabalho não encontrado.');
-  await trabalho.update({ situacao, atualizado_por: usuario.id });
-  return { id: trabalho.id, situacao: trabalho.situacao, publicado_em: trabalho.publicado_em };
-}
-
-export async function alternarDestaque(id, usuario) {
-  const trabalho = await Trabalho.findByPk(id);
-  if (!trabalho) throw AppError.notFound('Trabalho não encontrado.');
-  await trabalho.update({ destaque: !trabalho.destaque, atualizado_por: usuario.id });
-  return { id: trabalho.id, destaque: trabalho.destaque };
+  const campos = {};
+  if (dados.situacao !== undefined) campos.situacao = dados.situacao;
+  if (dados.destaque !== undefined) campos.destaque = Boolean(dados.destaque);
+  await trabalho.update({ ...campos, atualizado_por: usuario.id });
+  return {
+    id: trabalho.id,
+    situacao: trabalho.situacao,
+    destaque: trabalho.destaque,
+    publicado_em: trabalho.publicado_em,
+  };
 }
 
 export async function excluirTrabalho(id) {

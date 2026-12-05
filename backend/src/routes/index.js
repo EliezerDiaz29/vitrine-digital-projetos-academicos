@@ -9,7 +9,7 @@ router.get('/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
-router.use('/auth', authRoutes);
+router.use('/', authRoutes);
 router.use('/public', publicRoutes);
 router.use('/admin', adminRoutes);
 

@@ -1,6 +1,7 @@
 import { Op } from 'sequelize';
 import AppError from '../utils/AppError.js';
 import { parsePagination, paginationMeta } from '../utils/pagination.js';
+import { ok, created, noContent } from '../utils/http.js';
 
 const pick = (obj, fields) =>
   Object.fromEntries(fields.filter((f) => obj[f] !== undefined).map((f) => [f, obj[f] === '' ? null : obj[f]]));
@@ -59,18 +60,18 @@ export default function crudFactory(Model, options) {
         offset: paginacao.offset,
         distinct: true,
       });
-      res.json({ data: rows, meta: paginationMeta(count, paginacao) });
+      ok(res, rows, paginationMeta(count, paginacao));
     },
 
     async show(req, res) {
-      res.json(await buscar(req.params.id));
+      ok(res, await buscar(req.params.id));
     },
 
     async store(req, res) {
       const dados = await prepare(pick(req.body, fields), { req });
       const registro = await Model.create(dados);
       await afterSave(registro, { req });
-      res.status(201).json(await buscar(registro.id));
+      created(res, `${req.baseUrl}${req.path.replace(/\/$/, '')}/${registro.id}`, await buscar(registro.id));
     },
 
     async update(req, res) {
@@ -78,14 +79,14 @@ export default function crudFactory(Model, options) {
       const dados = await prepare(pick(req.body, fields), { registro, req });
       await registro.update(dados);
       await afterSave(registro, { req });
-      res.json(await buscar(registro.id));
+      ok(res, await buscar(registro.id));
     },
 
     async destroy(req, res) {
       const registro = await buscar(req.params.id);
       await beforeDestroy(registro);
       await registro.destroy();
-      res.status(204).end();
+      noContent(res);
     },
   };
 }

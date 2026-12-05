@@ -1,11 +1,13 @@
 import { Usuario } from '../models/index.js';
 import AppError from '../utils/AppError.js';
 import { gerarToken } from '../utils/jwt.js';
+import { ok, noContent } from '../utils/http.js';
 
 const CREDENCIAIS_INVALIDAS = 'E-mail ou senha inválidos.';
 
 export default {
-  async login(req, res) {
+  /** POST /sessoes — autentica e cria uma sessão (token JWT). */
+  async criarSessao(req, res) {
     const { email, senha } = req.body;
     const usuario = await Usuario.scope('comSenha').findOne({ where: { email: email.toLowerCase() } });
 
@@ -19,13 +21,15 @@ export default {
 
     await usuario.update({ ultimo_acesso: new Date() });
 
-    return res.json({ token: gerarToken(usuario), usuario: usuario.toJSON() });
+    return res.status(201).json({ data: { token: gerarToken(usuario), usuario: usuario.toJSON() } });
   },
 
-  async me(req, res) {
-    return res.json({ usuario: req.usuario });
+  /** GET /perfil — dados do usuário autenticado. */
+  async perfil(req, res) {
+    return ok(res, req.usuario);
   },
 
+  /** PATCH /perfil/senha — altera a senha do usuário autenticado. */
   async alterarSenha(req, res) {
     const usuario = await Usuario.scope('comSenha').findByPk(req.usuario.id);
     if (!(await usuario.verificarSenha(req.body.senhaAtual))) {
@@ -35,6 +39,6 @@ export default {
     }
     usuario.senha = req.body.novaSenha;
     await usuario.save();
-    return res.json({ message: 'Senha alterada com sucesso.' });
+    return noContent(res);
   },
 };

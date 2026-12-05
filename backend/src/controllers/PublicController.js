@@ -1,35 +1,45 @@
 import * as publicService from '../services/publicService.js';
 import { edicaoAtual } from '../services/trabalhoQueryService.js';
+import { ok } from '../utils/http.js';
 
+/** Recursos públicos e somente leitura da vitrine (exceto POST /contatos). */
 export default {
-  async home(req, res) {
-    res.json(await publicService.dadosHome());
+  /** GET /public/resumo — dados agregados da página inicial. */
+  async resumo(req, res) {
+    ok(res, await publicService.dadosHome());
   },
 
+  /** GET /public/trabalhos — listagem paginada e filtrável. */
   async trabalhos(req, res) {
-    res.json(await publicService.listarTrabalhosPublicos(req.query));
+    const { data, meta, contagemPorArea } = await publicService.listarTrabalhosPublicos(req.query);
+    ok(res, data, { ...meta, contagemPorArea });
   },
 
+  /** GET /public/trabalhos/:slug */
+  async trabalho(req, res) {
+    ok(res, await publicService.detalheTrabalhoPublico(req.params.slug));
+  },
+
+  /** GET /public/areas */
   async areas(req, res) {
     const edicaoId = /^\d+$/.test(req.query.edicao || '') ? Number(req.query.edicao) : undefined;
-    res.json(await publicService.areasComContagem(edicaoId));
+    ok(res, await publicService.areasComContagem(edicaoId));
   },
 
+  /** GET /public/edicoes */
   async edicoes(req, res) {
     const [edicoes, atual] = await Promise.all([publicService.edicoesComContagem(), edicaoAtual()]);
-    res.json({ data: edicoes, atualId: atual?.id ?? null });
+    ok(res, edicoes, { atualId: atual?.id ?? null });
   },
 
+  /** GET /public/filtros — opções disponíveis para os filtros da vitrine. */
   async filtros(req, res) {
-    res.json(await publicService.opcoesFiltros());
+    ok(res, await publicService.opcoesFiltros());
   },
 
-  async detalhe(req, res) {
-    res.json(await publicService.detalheTrabalhoPublico(req.params.slug));
-  },
-
-  async contato(req, res) {
+  /** POST /public/contatos — registra uma mensagem de contato. */
+  async criarContato(req, res) {
     const resultado = await publicService.registrarContato(req.body);
-    res.status(201).json({ message: 'Mensagem enviada com sucesso! Retornaremos em breve.', ...resultado });
+    res.status(201).json({ data: resultado, message: 'Mensagem enviada com sucesso! Retornaremos em breve.' });
   },
 };

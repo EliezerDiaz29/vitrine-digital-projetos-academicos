@@ -32,4 +32,8 @@ export const trabalhoRules = [
   body('links.*.tipo').optional().isIn(TIPOS_LINK).withMessage('Tipo de link inválido.'),
 ];
 
-export const situacaoRules = [body('situacao').isIn(SITUACOES).withMessage('Situação inválida.')];
+export const patchTrabalhoRules = [
+  body().custom((b) => b && (b.situacao !== undefined || b.destaque !== undefined)).withMessage('Informe "situacao" e/ou "destaque".'),
+  body('situacao').optional().isIn(SITUACOES).withMessage('Situação inválida.'),
+  body('destaque').optional().isBoolean().withMessage('Destaque deve ser verdadeiro ou falso.').toBoolean(),
+];

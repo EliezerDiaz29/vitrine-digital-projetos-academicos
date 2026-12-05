@@ -17,8 +17,8 @@ const loginLimiter = rateLimit({
   message: { message: 'Muitas tentativas de login. Tente novamente em alguns minutos.' },
 });
 
-router.post('/login', loginLimiter, validate(loginRules), AuthController.login);
-router.get('/me', autenticar, AuthController.me);
-router.put('/senha', autenticar, validate(alterarSenhaRules), AuthController.alterarSenha);
+router.post('/sessoes', loginLimiter, validate(loginRules), AuthController.criarSessao);
+router.get('/perfil', autenticar, AuthController.perfil);
+router.patch('/perfil/senha', autenticar, validate(alterarSenhaRules), AuthController.alterarSenha);
 
 export default router;

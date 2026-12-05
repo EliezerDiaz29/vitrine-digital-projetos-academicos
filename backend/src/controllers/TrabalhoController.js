@@ -1,32 +1,37 @@
 import * as trabalhoService from '../services/trabalhoService.js';
+import { ok, created, noContent } from '../utils/http.js';
 
 export default {
+  /** GET /admin/trabalhos */
   async index(req, res) {
-    res.json(await trabalhoService.listarTrabalhosAdmin(req.query));
+    const { data, meta } = await trabalhoService.listarTrabalhosAdmin(req.query);
+    ok(res, data, meta);
   },
 
+  /** GET /admin/trabalhos/:id */
   async show(req, res) {
-    res.json(await trabalhoService.obterTrabalhoAdmin(req.params.id));
+    ok(res, await trabalhoService.obterTrabalhoAdmin(req.params.id));
   },
 
+  /** POST /admin/trabalhos */
   async store(req, res) {
-    res.status(201).json(await trabalhoService.criarTrabalho(req.body, req.usuario));
+    const trabalho = await trabalhoService.criarTrabalho(req.body, req.usuario);
+    created(res, `${req.baseUrl}/trabalhos/${trabalho.id}`, trabalho);
   },
 
+  /** PUT /admin/trabalhos/:id — substituição completa. */
   async update(req, res) {
-    res.json(await trabalhoService.atualizarTrabalho(req.params.id, req.body, req.usuario));
+    ok(res, await trabalhoService.atualizarTrabalho(req.params.id, req.body, req.usuario));
   },
 
-  async situacao(req, res) {
-    res.json(await trabalhoService.alterarSituacao(req.params.id, req.body.situacao, req.usuario));
+  /** PATCH /admin/trabalhos/:id — atualização parcial (situação e/ou destaque). */
+  async patch(req, res) {
+    ok(res, await trabalhoService.atualizarParcial(req.params.id, req.body, req.usuario));
   },
 
-  async destaque(req, res) {
-    res.json(await trabalhoService.alternarDestaque(req.params.id, req.usuario));
-  },
-
+  /** DELETE /admin/trabalhos/:id */
   async destroy(req, res) {
     await trabalhoService.excluirTrabalho(req.params.id);
-    res.status(204).end();
+    noContent(res);
   },
 };

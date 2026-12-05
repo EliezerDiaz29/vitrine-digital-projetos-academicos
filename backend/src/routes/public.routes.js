@@ -7,9 +7,9 @@ import env from '../config/env.js';
 
 const router = Router();
 
-router.get('/home', PublicController.home);
+router.get('/resumo', PublicController.resumo);
 router.get('/trabalhos', PublicController.trabalhos);
-router.get('/trabalhos/:slug', PublicController.detalhe);
+router.get('/trabalhos/:slug', PublicController.trabalho);
 router.get('/areas', PublicController.areas);
 router.get('/edicoes', PublicController.edicoes);
 router.get('/filtros', PublicController.filtros);
@@ -23,6 +23,6 @@ const contatoLimiter = rateLimit({
   message: { message: 'Muitas mensagens enviadas. Tente novamente mais tarde.' },
 });
 
-router.post('/contato', contatoLimiter, validate(contatoRules), PublicController.contato);
+router.post('/contatos', contatoLimiter, validate(contatoRules), PublicController.criarContato);
 
 export default router;
