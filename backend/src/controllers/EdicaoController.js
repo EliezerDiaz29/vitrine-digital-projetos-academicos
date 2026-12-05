@@ -1,0 +1,31 @@
+import { Op } from 'sequelize';
+import { sequelize, Edicao } from '../models/index.js';
+import crudFactory from './crudFactory.js';
+import { uniqueSlug } from '../utils/slugify.js';
+
+export default crudFactory(Edicao, {
+  label: 'Edição',
+  feminino: true,
+  fields: ['nome', 'ano', 'tema', 'descricao', 'data_inicio', 'data_fim', 'local', 'ativa'],
+  searchFields: ['nome', 'tema'],
+  order: [['ano', 'DESC'], ['id', 'DESC']],
+  attributes: () => ({
+    include: [
+      [sequelize.literal('(SELECT COUNT(*) FROM trabalhos t WHERE t.edicao_id = Edicao.id)'), 'total_trabalhos'],
+      [
+        sequelize.literal(`(SELECT COUNT(*) FROM trabalhos t WHERE t.edicao_id = Edicao.id AND t.situacao = 'publicado')`),
+        'total_publicados',
+      ],
+    ],
+  }),
+  async prepare(dados, { registro }) {
+    if (dados.nome) dados.slug = await uniqueSlug(Edicao, dados.nome, { ignoreId: registro?.id });
+    return dados;
+  },
+  // Apenas uma edição pode ser a "ativa" (exibida por padrão na vitrine).
+  async afterSave(registro) {
+    if (registro.ativa) {
+      await Edicao.update({ ativa: false }, { where: { id: { [Op.ne]: registro.id } } });
+    }
+  },
+});
