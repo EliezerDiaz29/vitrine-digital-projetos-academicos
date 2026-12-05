@@ -18,6 +18,7 @@ import { uniqueSlug } from '../utils/slugify.js';
 import { parsePagination, paginationMeta } from '../utils/pagination.js';
 import { montarFiltros, includesCard, hidratarCards, ORDENACOES } from './trabalhoQueryService.js';
 import { includesDetalhe, formatarDetalhe } from './publicService.js';
+import { removerPastaDoTrabalho } from './arquivoService.js';
 
 export const LIMITES = {
   MAX_AUTORES: 5, // RN04
@@ -216,7 +217,8 @@ export async function atualizarParcial(id, dados, usuario) {
 export async function excluirTrabalho(id) {
   const trabalho = await Trabalho.findByPk(id);
   if (!trabalho) throw AppError.notFound('Trabalho não encontrado.');
-  await trabalho.destroy(); // vínculos, arquivos e links caem em cascata
+  await trabalho.destroy(); // vínculos, arquivos e links caem em cascata no banco
+  await removerPastaDoTrabalho(trabalho.id);
   return trabalho;
 }
 

@@ -15,6 +15,9 @@ import UsuarioController from '../controllers/UsuarioController.js';
 import PalavraChaveController from '../controllers/PalavraChaveController.js';
 import ContatoController from '../controllers/ContatoController.js';
 import EstatisticaController from '../controllers/EstatisticaController.js';
+import ArquivoController from '../controllers/ArquivoController.js';
+import { upload, MAX_ARQUIVOS_POR_ENVIO } from '../config/upload.js';
+import { arquivoIdParam, arquivoUploadRules, arquivoPatchRules } from '../validators/arquivoValidator.js';
 import { usuarioCreateRules, usuarioUpdateRules } from '../validators/usuarioValidator.js';
 import {
   areaRules,
@@ -46,6 +49,19 @@ router.post('/trabalhos', equipe, validate(trabalhoRules), TrabalhoController.st
 router.put('/trabalhos/:id', equipe, validate([...idParam, ...trabalhoRules]), TrabalhoController.update);
 router.patch('/trabalhos/:id', equipe, validate([...idParam, ...patchTrabalhoRules]), TrabalhoController.patch);
 router.delete('/trabalhos/:id', admin, validate(idParam), TrabalhoController.destroy);
+
+// Arquivos do trabalho (imagens e PDFs) — sub-recurso (RF39).
+const arquivoPath = '/trabalhos/:id/arquivos/:arquivoId';
+router.get('/trabalhos/:id/arquivos', equipe, validate(idParam), ArquivoController.index);
+router.post(
+  '/trabalhos/:id/arquivos',
+  equipe,
+  upload.array('arquivos', MAX_ARQUIVOS_POR_ENVIO),
+  validate([...idParam, ...arquivoUploadRules]),
+  ArquivoController.store,
+);
+router.patch(arquivoPath, equipe, validate([...idParam, ...arquivoIdParam, ...arquivoPatchRules]), ArquivoController.patch);
+router.delete(arquivoPath, equipe, validate([...idParam, ...arquivoIdParam]), ArquivoController.destroy);
 
 /**
  * Registra as rotas CRUD de um recurso.
