@@ -1,3 +1,4 @@
+/** Testes dos hooks. */
 import { describe, expect, it, vi } from 'vitest'
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { useDebounce } from './useDebounce'
@@ -5,6 +6,7 @@ import { useForm, validar } from './useForm'
 import { useAsync } from './useAsync'
 import { useLocalStorage } from './useLocalStorage'
 
+// Grupo de casos relacionados.
 describe('useDebounce', () => {
   it('só atualiza o valor após o atraso', () => {
     vi.useFakeTimers()
@@ -17,6 +19,7 @@ describe('useDebounce', () => {
   })
 })
 
+// Grupo de casos relacionados.
 describe('validadores', () => {
   it('validam os formatos esperados (RNF07)', () => {
     expect(validar.obrigatorio()('')).toBe('Campo obrigatório.')
@@ -33,6 +36,7 @@ describe('validadores', () => {
   })
 })
 
+// Grupo de casos relacionados.
 describe('useForm', () => {
   it('valida tudo, mostra erros e limpa ao corrigir', () => {
     const { result } = renderHook(() => useForm({ nome: '', email: '' }, { nome: [validar.obrigatorio('Informe o nome.')], email: [validar.email()] }))
@@ -61,6 +65,7 @@ describe('useForm', () => {
   })
 })
 
+// Grupo de casos relacionados.
 describe('useAsync', () => {
   it('controla carregamento, dados e erro', async () => {
     const { result } = renderHook(() => useAsync(() => Promise.resolve(42), []))

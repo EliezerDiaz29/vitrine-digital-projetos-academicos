@@ -1,3 +1,4 @@
+/** Servidor simulado (MSW). */
 import { http, HttpResponse } from 'msw'
 import { setupServer } from 'msw/node'
 import { config } from '@/config'
@@ -6,6 +7,7 @@ import { ADMIN, AREAS, CONTATOS, DETALHE, EDICOES, ESTATISTICAS, RESUMO, TRABALH
 // Usa a mesma URL base da aplicação (VITE_API_URL), seja qual for o .env.
 export const API = config.apiUrl
 
+// Monta uma resposta paginada.
 const colecao = <T,>(data: T[], extra: object = {}) => ({ data, meta: { total: data.length, page: 1, limit: 20, totalPages: 1, ...extra } })
 
 /** Handlers padrão do MSW: simulam a API REST para os testes de componentes e páginas. */
@@ -28,6 +30,10 @@ export const handlers = [
   http.get(`${API}/public/filtros`, () =>
     HttpResponse.json({ data: { instituicoes: [{ id: 1, nome: 'Faculdade Senac Joinville', sigla: 'Senac' }], cursos: [{ id: 1, nome: 'ADS', instituicao_id: 1 }], anos: [2026, 2025] } }),
   ),
+  http.get(`${API}/public/autores`, () =>
+    HttpResponse.json({ data: [{ id: 1, nome: 'Ana Clara Martins', total: 1 }, { id: 2, nome: 'Bruno Costa', total: 1 }, { id: 3, nome: 'Carla Dias', total: 1 }] }),
+  ),
+  http.get(`${API}/public/instituicoes`, () => HttpResponse.json({ data: [{ id: 1, nome: 'Faculdade Senac Joinville', sigla: 'Senac', total: 2 }] })),
   http.post(`${API}/public/contatos`, () => HttpResponse.json({ data: { id: 1 }, message: 'Mensagem enviada com sucesso!' }, { status: 201 })),
 
   http.post(`${API}/sessoes`, async ({ request }) => {
@@ -35,6 +41,7 @@ export const handlers = [
     if (email === 'admin@senac.br' && senha === 'Admin@123') return HttpResponse.json({ data: { token: 'token-valido', usuario: ADMIN } }, { status: 201 })
     return HttpResponse.json({ message: 'E-mail ou senha inválidos.' }, { status: 401 })
   }),
+  http.post(`${API}/sessoes/renovacao`, () => HttpResponse.json({ data: { token: 'token-valido', inatividadeMinutos: 15 } }, { status: 201 })),
   http.get(`${API}/perfil`, ({ request }) =>
     request.headers.get('authorization') === 'Bearer token-valido' ? HttpResponse.json({ data: ADMIN }) : HttpResponse.json({ message: 'Token inválido.' }, { status: 401 }),
   ),
@@ -61,4 +68,5 @@ export const handlers = [
   http.get(`${API}/admin/usuarios`, () => HttpResponse.json(colecao([ADMIN]))),
 ]
 
+// Instância usada pelos testes.
 export const server = setupServer(...handlers)

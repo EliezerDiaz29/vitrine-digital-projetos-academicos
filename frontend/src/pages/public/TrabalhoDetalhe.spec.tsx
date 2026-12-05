@@ -1,3 +1,4 @@
+/** Testes da página de detalhes. */
 import { describe, expect, it } from 'vitest'
 import { screen, within } from '@testing-library/react'
 import TrabalhoDetalhe from './TrabalhoDetalhe'
@@ -6,7 +7,8 @@ import { FAVORITOS_KEY } from '@/contexts/FavoritesContext'
 
 const abrir = (slug = 'assistente-virtual') => renderizar(<TrabalhoDetalhe />, { url: `/trabalhos/${slug}`, caminho: '/trabalhos/:slug' })
 
-describe('Detalhes do trabalho (RF19–RF30, CA06)', () => {
+// Grupo de casos relacionados.
+describe('Detalhes do trabalho (RF19-RF30, CA06)', () => {
   it('exibe todas as informações cadastradas', async () => {
     abrir()
     expect(await screen.findByRole('heading', { level: 1, name: 'Assistente virtual com IA' })).toBeInTheDocument()

@@ -1,10 +1,13 @@
+/** Testes da proteção de rotas. */
 import { describe, expect, it } from 'vitest'
 import { screen } from '@testing-library/react'
 import { ProtectedRoute } from './ProtectedRoute'
 import { renderizar } from '@/test/utils'
 
+// Rota de destino usada nos redirecionamentos.
 const rotas = [{ path: '/admin/login', element: <p>Tela de login</p> }]
 
+// Acesso sem sessão, com sessão e por perfil.
 describe('ProtectedRoute (RF31 / CA07)', () => {
   it('redireciona para o login quando não há sessão', async () => {
     const { router } = renderizar(

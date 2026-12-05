@@ -1,3 +1,4 @@
+/** Testes do menu de navegação. */
 import { describe, expect, it } from 'vitest'
 import { screen, within } from '@testing-library/react'
 import { Navbar } from './Navbar'
@@ -5,6 +6,7 @@ import { renderizar } from '@/test/utils'
 import { FAVORITOS_KEY } from '@/contexts/FavoritesContext'
 import { TRABALHOS } from '@/test/fixtures'
 
+// Links, favoritos, menu do celular e acessibilidade.
 describe('Navbar (RF07)', () => {
   it('exibe os links principais e marca a página atual', () => {
     renderizar(<Navbar />, { url: '/vitrine' })

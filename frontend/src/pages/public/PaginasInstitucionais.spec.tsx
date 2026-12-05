@@ -1,3 +1,4 @@
+/** Testes das páginas institucionais. */
 import { describe, expect, it } from 'vitest'
 import { screen, waitFor, within } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
@@ -11,6 +12,7 @@ import { API, server } from '@/test/server'
 import { FAVORITOS_KEY } from '@/contexts/FavoritesContext'
 import { TRABALHOS } from '@/test/fixtures'
 
+// Grupo de casos relacionados.
 describe('Contato', () => {
   it('valida os campos e exige o consentimento LGPD antes de enviar', async () => {
     const { usuario } = renderizar(<Contato />)
@@ -49,7 +51,8 @@ describe('Contato', () => {
   })
 })
 
-describe('Edições (RF45–RF47)', () => {
+// Grupo de casos relacionados.
+describe('Edições (RF45-RF47)', () => {
   it('lista as edições, destaca a atual e leva aos trabalhos de cada uma', async () => {
     renderizar(<Edicoes />)
     expect(await screen.findByRole('heading', { name: '3ª Mostra' })).toBeInTheDocument()
@@ -60,6 +63,7 @@ describe('Edições (RF45–RF47)', () => {
   })
 })
 
+// Grupo de casos relacionados.
 describe('Favoritos', () => {
   it('mostra o estado vazio', () => {
     renderizar(<Favoritos />)
@@ -76,6 +80,7 @@ describe('Favoritos', () => {
   })
 })
 
+// Grupo de casos relacionados.
 describe('Sobre e 404', () => {
   it('apresenta objetivos, perfis e perguntas frequentes expansíveis', async () => {
     const { usuario } = renderizar(<Sobre />)

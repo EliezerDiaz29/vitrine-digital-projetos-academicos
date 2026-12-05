@@ -1,6 +1,8 @@
+/** Testes das funções de formatação. */
 import { describe, expect, it } from 'vitest'
 import { formatarData, formatarNumero, formatarTamanho, formatarTitulacao, iniciais, pluralizar, resumir, youtubeEmbed } from './formatters'
 
+// Grupo de casos relacionados.
 describe('formatters', () => {
   it('formata números e plurais em pt-BR', () => {
     expect(formatarNumero(12532)).toBe('12.532')

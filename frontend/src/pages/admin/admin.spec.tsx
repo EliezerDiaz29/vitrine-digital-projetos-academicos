@@ -1,3 +1,4 @@
+/** Testes das páginas administrativas. */
 import { describe, expect, it } from 'vitest'
 import { screen, waitFor, within } from '@testing-library/react'
 import { http, HttpResponse } from 'msw'
@@ -13,6 +14,7 @@ import { API, server } from '@/test/server'
 import { EDITOR } from '@/test/fixtures'
 import { TOKEN_KEY } from '@/services/api'
 
+// Grupo de casos relacionados.
 describe('Login (RF31)', () => {
   it('valida campos obrigatórios', async () => {
     const { usuario } = renderizar(<Login />, { url: '/admin/login', caminho: '/admin/login' })
@@ -45,6 +47,7 @@ describe('Login (RF31)', () => {
   })
 })
 
+// Grupo de casos relacionados.
 describe('Dashboard (RF41)', () => {
   it('exibe os indicadores e os gráficos', async () => {
     renderizar(<Dashboard />, { autenticado: true })
@@ -55,7 +58,8 @@ describe('Dashboard (RF41)', () => {
   })
 })
 
-describe('Gerenciar trabalhos (RF32–RF35)', () => {
+// Grupo de casos relacionados.
+describe('Gerenciar trabalhos (RF32-RF35)', () => {
   it('lista os trabalhos e altera a situação via PATCH (CA10)', async () => {
     let corpoRecebido: unknown
     server.use(
@@ -103,6 +107,7 @@ describe('Gerenciar trabalhos (RF32–RF35)', () => {
   })
 })
 
+// Grupo de casos relacionados.
 describe('Formulário de trabalho', () => {
   const abrirNovo = () => renderizar(<TrabalhoForm />, { url: '/admin/trabalhos/novo', caminho: '/admin/trabalhos/novo', autenticado: true })
 
@@ -134,6 +139,7 @@ describe('Formulário de trabalho', () => {
   })
 })
 
+// Grupo de casos relacionados.
 describe('CrudPage genérica (via Autores)', () => {
   it('lista registros e cadastra com validação no modal', async () => {
     let criado: unknown
@@ -163,6 +169,7 @@ describe('CrudPage genérica (via Autores)', () => {
   })
 })
 
+// Grupo de casos relacionados.
 describe('Mensagens', () => {
   it('abre a mensagem e marca como lida', async () => {
     let marcada: unknown
@@ -179,6 +186,7 @@ describe('Mensagens', () => {
   })
 })
 
+// Grupo de casos relacionados.
 describe('Meu perfil', () => {
   it('exige que a confirmação da nova senha confira', async () => {
     const { usuario } = renderizar(<Perfil />, { autenticado: true })

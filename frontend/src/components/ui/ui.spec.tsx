@@ -1,3 +1,4 @@
+/** Testes dos componentes de interface. */
 import { useState } from 'react'
 import { describe, expect, it, vi } from 'vitest'
 import { render, screen, waitFor, within } from '@testing-library/react'
@@ -12,6 +13,7 @@ import { EmptyState } from './EmptyState'
 import { ChipTabs } from './ChipTabs'
 import { Switch } from './Switch'
 
+// Grupo de casos relacionados.
 describe('Button', () => {
   it('fica desabilitado e sinaliza carregamento', () => {
     render(<Button carregando>Salvar</Button>)
@@ -21,6 +23,7 @@ describe('Button', () => {
   })
 })
 
+// Grupo de casos relacionados.
 describe('Input', () => {
   it('associa rótulo, erro e aria-invalid (acessibilidade)', () => {
     render(<Input label="E-mail" erro="E-mail inválido." />)
@@ -30,6 +33,7 @@ describe('Input', () => {
   })
 })
 
+// Grupo de casos relacionados.
 describe('Pagination', () => {
   it('não renderiza com uma única página', () => {
     const { container } = render(<Pagination pagina={1} totalPaginas={1} aoMudar={() => {}} />)
@@ -71,6 +75,7 @@ function MultiSelectControlado({ maximo = 2 }: { maximo?: number }) {
   )
 }
 
+// Grupo de casos relacionados.
 describe('MultiSelect', () => {
   it('seleciona até o limite e bloqueia as demais opções (RN04)', async () => {
     const usuario = userEvent.setup()
@@ -101,6 +106,7 @@ function TagsControladas() {
   return <TagInput rotulo="Palavras-chave" valores={tags} aoMudar={setTags} />
 }
 
+// Grupo de casos relacionados.
 describe('TagInput', () => {
   it('adiciona com Enter em minúsculas, ignora duplicadas e remove com Backspace', async () => {
     const usuario = userEvent.setup()
