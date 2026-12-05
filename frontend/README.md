@@ -33,7 +33,7 @@ e uma área administrativa completa, que consome a API REST do projeto [`backend
 | **React Router 7** | Rotas, rotas protegidas e filtros sincronizados com a URL |
 | **Tailwind CSS 4** | Estilização com tokens de design (paleta Senac) |
 | **Framer Motion** | Animações e transições de página |
-| **Three.js** + **@react-three/fiber** + **drei** | Cena 3D leve na página inicial, no login e no 404 |
+| **Three.js** + **@react-three/fiber** + **drei** | Estante 3D interativa na página inicial; pilha de livros no login e no 404 |
 | **Axios** | Cliente HTTP da API REST (com interceptor JWT) |
 | **lucide-react** | Ícones |
 | **sonner** | Notificações (toasts) |
@@ -230,10 +230,10 @@ A interface é montada a partir de blocos genéricos, reaproveitados em todas as
 - **Modo claro/escuro**: alternado pelo botão sol/lua com uma transição circular (View Transitions API),
   salvo no `localStorage` e, na primeira visita, definido pela preferência do sistema. Um script no
   `index.html` aplica o tema antes do carregamento para evitar o "flash" de tema claro.
-- **Paleta Senac** (RNF02): azul `#004A8D` e laranja `#F7941D`, definidos como tokens em `styles/global.css`.
+- **Identidade visual** (RNF02): azul Senac `#004A8D` como tinta e fundo do topo, laranja `#F7941D` reservado para ações, tipografia única **Archivo** (títulos condensados, como letreiros de lombada) e o tema "estante": cards de trabalho em formato de livro e áreas como capas. A marca é um livro aberto em "V" atrás do reflexo de uma vitrine.
 - **Animações** com Framer Motion: transições entre páginas, entrada escalonada dos cards, indicadores que
   deslizam no menu e nas abas, contadores animados e microinterações em botões e cards.
-- **Cena 3D** (Three.js): formas geométricas flutuantes que reagem ao mouse. É carregada sob demanda
+- **Estante 3D** (Three.js): na página inicial, uma estante com livros nas cores das áreas que o visitante pode arrastar para reorganizar (ou ordenar por área, por altura ou embaralhar); no login e no 404, uma pilha de livros flutuando. É carregada sob demanda
   (um chunk separado), renderiza só quando está visível, tem resolução limitada e é substituída por um
   fallback estático sem WebGL ou com `prefers-reduced-motion`.
 
