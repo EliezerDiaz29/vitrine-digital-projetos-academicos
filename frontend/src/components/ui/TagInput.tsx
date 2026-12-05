@@ -19,8 +19,9 @@ export function TagInput({ rotulo, valores, aoMudar, sugestoes = [], maximo = 15
 
   const adicionar = (bruto: string) => {
     const termo = bruto.trim().toLowerCase()
-    if (termo.length < 2 || valores.includes(termo) || valores.length >= maximo) return
-    aoMudar([...valores, termo])
+    if (termo.length < 2 || valores.length >= maximo) return
+    // Termo repetido: apenas limpa o campo (não duplica a etiqueta).
+    if (!valores.includes(termo)) aoMudar([...valores, termo])
     setTexto('')
   }
 
