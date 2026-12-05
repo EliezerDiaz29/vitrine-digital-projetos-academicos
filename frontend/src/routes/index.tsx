@@ -25,6 +25,9 @@ const Cursos = lazy(() => import('@/pages/admin/Cursos'))
 const Autores = lazy(() => import('@/pages/admin/Autores'))
 const Orientadores = lazy(() => import('@/pages/admin/Orientadores'))
 const PalavrasChave = lazy(() => import('@/pages/admin/PalavrasChave'))
+const Usuarios = lazy(() => import('@/pages/admin/Usuarios'))
+const Mensagens = lazy(() => import('@/pages/admin/Mensagens'))
+const Perfil = lazy(() => import('@/pages/admin/Perfil'))
 const NotFound = lazy(() => import('@/pages/public/NotFound'))
 
 const carregar = (pagina: ReactNode) => <Suspense fallback={<Spinner />}>{pagina}</Suspense>
@@ -45,6 +48,8 @@ export const router = createBrowserRouter([
           { path: 'autores', element: carregar(<Autores />) },
           { path: 'orientadores', element: carregar(<Orientadores />) },
           { path: 'palavras-chave', element: carregar(<PalavrasChave />) },
+          { path: 'perfil', element: carregar(<Perfil />) },
+          { path: '*', element: carregar(<NotFound />) },
           {
             // Cadastros exclusivos do administrador (RF36, RF37, RF42).
             element: <ProtectedRoute papeis={['admin']} />,
@@ -53,6 +58,8 @@ export const router = createBrowserRouter([
               { path: 'edicoes', element: carregar(<EdicoesAdmin />) },
               { path: 'instituicoes', element: carregar(<Instituicoes />) },
               { path: 'cursos', element: carregar(<Cursos />) },
+              { path: 'usuarios', element: carregar(<Usuarios />) },
+              { path: 'mensagens', element: carregar(<Mensagens />) },
             ],
           },
         ],
