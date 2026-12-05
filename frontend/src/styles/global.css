@@ -1,0 +1,197 @@
+@import 'tailwindcss';
+
+/* O modo escuro é controlado pela classe .dark no <html> (ThemeContext). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+ * Tokens de design — paleta Senac (RNF02)
+ * Cores semânticas apontam para variáveis que mudam com o tema.
+ * ------------------------------------------------------------------ */
+@theme {
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+
+  /* Azul Senac */
+  --color-senac-50: #eef6ff;
+  --color-senac-100: #d9eaff;
+  --color-senac-200: #b6d6ff;
+  --color-senac-300: #84b9f5;
+  --color-senac-400: #4b93e6;
+  --color-senac-500: #1f6fcc;
+  --color-senac-600: #0a58aa;
+  --color-senac-700: #004a8d;
+  --color-senac-800: #003b70;
+  --color-senac-900: #002a52;
+  --color-senac-950: #001a35;
+
+  /* Laranja Senac */
+  --color-laranja-50: #fff7ed;
+  --color-laranja-100: #ffedd5;
+  --color-laranja-200: #fed7aa;
+  --color-laranja-300: #fdba74;
+  --color-laranja-400: #fba543;
+  --color-laranja-500: #f7941d;
+  --color-laranja-600: #e07a0b;
+  --color-laranja-700: #b95c0b;
+
+  /* Cores semânticas (claro/escuro) */
+  --color-fundo: var(--c-fundo);
+  --color-superficie: var(--c-superficie);
+  --color-superficie-2: var(--c-superficie-2);
+  --color-texto: var(--c-texto);
+  --color-suave: var(--c-suave);
+  --color-borda: var(--c-borda);
+  --color-primaria: var(--c-primaria);
+  --color-primaria-contraste: var(--c-primaria-contraste);
+
+  --shadow-suave: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
+  --shadow-elevada: 0 2px 4px rgb(15 23 42 / 0.04), 0 24px 48px -16px rgb(0 42 82 / 0.28);
+
+  --animate-flutuar: flutuar 6s ease-in-out infinite;
+  --animate-brilho: brilho 2.2s linear infinite;
+  --animate-gradiente: gradiente 8s ease infinite;
+  --animate-girar-lento: spin 18s linear infinite;
+
+  @keyframes flutuar {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+  @keyframes brilho {
+    from {
+      background-position: -200% 0;
+    }
+    to {
+      background-position: 200% 0;
+    }
+  }
+  @keyframes gradiente {
+    0%,
+    100% {
+      background-position: 0% 50%;
+    }
+    50% {
+      background-position: 100% 50%;
+    }
+  }
+}
+
+:root {
+  --c-fundo: #f5f8fc;
+  --c-superficie: #ffffff;
+  --c-superficie-2: #eef3f9;
+  --c-texto: #0f172a;
+  --c-suave: #526079;
+  --c-borda: #dfe6f0;
+  --c-primaria: #004a8d;
+  --c-primaria-contraste: #ffffff;
+  color-scheme: light;
+}
+
+.dark {
+  --c-fundo: #060c18;
+  --c-superficie: #0d1729;
+  --c-superficie-2: #14213a;
+  --c-texto: #e6edf7;
+  --c-suave: #9aa8bf;
+  --c-borda: #1f2d47;
+  --c-primaria: #5aa2f0;
+  --c-primaria-contraste: #04101f;
+  color-scheme: dark;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    @apply bg-fundo font-sans text-texto antialiased;
+    transition:
+      background-color 0.4s ease,
+      color 0.4s ease;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-display tracking-tight;
+  }
+
+  /* Foco visível para navegação por teclado (RNF11) */
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-laranja-500;
+  }
+
+  ::selection {
+    @apply bg-laranja-500/30;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .container-app {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+
+  .card {
+    @apply rounded-2xl border border-borda bg-superficie shadow-suave;
+  }
+
+  .vidro {
+    @apply border border-white/20 bg-white/70 backdrop-blur-xl dark:border-white/10 dark:bg-superficie/70;
+  }
+
+  .texto-gradiente {
+    @apply bg-gradient-to-r from-senac-700 via-senac-500 to-laranja-500 bg-clip-text text-transparent dark:from-senac-300 dark:via-senac-400 dark:to-laranja-400;
+    background-size: 200% auto;
+  }
+
+  .esqueleto {
+    @apply rounded-lg bg-superficie-2;
+    background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.5), transparent);
+    background-size: 200% 100%;
+    animation: var(--animate-brilho);
+  }
+
+  .dark .esqueleto {
+    background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.06), transparent);
+  }
+
+  .rotulo {
+    @apply mb-1.5 block text-sm font-medium text-texto;
+  }
+
+  .campo {
+    @apply w-full rounded-xl border border-borda bg-superficie px-3.5 py-2.5 text-sm text-texto shadow-sm transition placeholder:text-suave/70 focus:border-senac-500 focus:ring-4 focus:ring-senac-500/15 focus:outline-none disabled:opacity-60;
+  }
+
+  .campo-erro {
+    @apply border-red-500 focus:border-red-500 focus:ring-red-500/15;
+  }
+
+  .sem-barra::-webkit-scrollbar {
+    display: none;
+  }
+  .sem-barra {
+    scrollbar-width: none;
+  }
+}
