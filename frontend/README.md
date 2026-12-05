@@ -1,4 +1,4 @@
-# 🎨 Vitrine Digital — Frontend (SPA)
+# Vitrine Digital - Frontend (SPA)
 
 Interface web da **Vitrine Digital de Projetos Acadêmicos** da Faculdade Senac Joinville.
 Uma _Single Page Application_ responsiva, com modo claro/escuro, animações suaves, uma cena 3D leve
@@ -6,25 +6,25 @@ e uma área administrativa completa, que consome a API REST do projeto [`backend
 
 ---
 
-## 📑 Sumário
+## Sumário
 
-1. [Tecnologias](#-tecnologias)
-2. [Pré-requisitos](#-pré-requisitos)
-3. [Como rodar o projeto](#-como-rodar-o-projeto)
-4. [Variáveis de ambiente](#-variáveis-de-ambiente)
-5. [Scripts disponíveis](#-scripts-disponíveis)
-6. [Estrutura de pastas](#-estrutura-de-pastas)
-7. [Páginas e rotas](#-páginas-e-rotas)
-8. [Componentes reutilizáveis](#-componentes-reutilizáveis)
-9. [Tema, animações e 3D](#-tema-animações-e-3d)
-10. [Acessibilidade e desempenho](#-acessibilidade-e-desempenho)
-11. [Testes automatizados](#-testes-automatizados)
-12. [Build para produção](#-build-para-produção)
-13. [Solução de problemas](#-solução-de-problemas)
+1. [Tecnologias](#tecnologias)
+2. [Pré-requisitos](#pré-requisitos)
+3. [Como rodar o projeto](#como-rodar-o-projeto)
+4. [Variáveis de ambiente](#variáveis-de-ambiente)
+5. [Scripts disponíveis](#scripts-disponíveis)
+6. [Estrutura de pastas](#estrutura-de-pastas)
+7. [Páginas e rotas](#páginas-e-rotas)
+8. [Componentes reutilizáveis](#componentes-reutilizáveis)
+9. [Tema, animações e 3D](#tema-animações-e-3d)
+10. [Acessibilidade e desempenho](#acessibilidade-e-desempenho)
+11. [Testes automatizados](#testes-automatizados)
+12. [Build para produção](#build-para-produção)
+13. [Solução de problemas](#solução-de-problemas)
 
 ---
 
-## 🧰 Tecnologias
+## Tecnologias
 
 | Tecnologia | Uso |
 | --- | --- |
@@ -33,7 +33,7 @@ e uma área administrativa completa, que consome a API REST do projeto [`backend
 | **React Router 7** | Rotas, rotas protegidas e filtros sincronizados com a URL |
 | **Tailwind CSS 4** | Estilização com tokens de design (paleta Senac) |
 | **Framer Motion** | Animações e transições de página |
-| **Three.js** + **@react-three/fiber** + **drei** | Estante 3D interativa na página inicial; pilha de livros no login e no 404 |
+| **Three.js** + **@react-three/fiber** + **drei** | Estante 3D interativa na página inicial; pilha de livros no 404 |
 | **Axios** | Cliente HTTP da API REST (com interceptor JWT) |
 | **lucide-react** | Ícones |
 | **sonner** | Notificações (toasts) |
@@ -44,14 +44,14 @@ e uma área administrativa completa, que consome a API REST do projeto [`backend
 
 ---
 
-## ✅ Pré-requisitos
+## Pré-requisitos
 
-- **Node.js 20 ou superior** — `node -v`
+- **Node.js 20 ou superior** - `node -v`
 - **Backend rodando** em `http://localhost:3333` (veja [backend/README.md](../backend/README.md))
 
 ---
 
-## 🚀 Como rodar o projeto
+## Como rodar o projeto
 
 ```bash
 # 1. Entre na pasta do frontend
@@ -80,12 +80,12 @@ Para entrar na **Área restrita** (`/admin`), use os usuários de demonstração
 
 ---
 
-## 🔐 Variáveis de ambiente
+## Variáveis de ambiente
 
 | Arquivo | Versionado? | Finalidade |
 | --- | --- | --- |
-| `.env.example` | ✅ Sim | Modelo com todas as variáveis |
-| `.env` | ❌ Não (gitignore) | Configuração real usada pelo Vite |
+| `.env.example` | Sim | Modelo com todas as variáveis |
+| `.env` | Não (gitignore) | Configuração real usada pelo Vite |
 
 | Variável | Exemplo | Descrição |
 | --- | --- | --- |
@@ -100,7 +100,7 @@ Para entrar na **Área restrita** (`/admin`), use os usuários de demonstração
 
 ---
 
-## 📜 Scripts disponíveis
+## Scripts disponíveis
 
 | Comando | O que faz |
 | --- | --- |
@@ -116,7 +116,7 @@ Para entrar na **Área restrita** (`/admin`), use os usuários de demonstração
 
 ---
 
-## 🗂️ Estrutura de pastas
+## Estrutura de pastas
 
 ```
 frontend/
@@ -126,7 +126,7 @@ frontend/
 ├── vitest.config.ts             # Configuração dos testes unitários
 ├── playwright.config.ts         # Configuração dos testes E2E
 ├── e2e/                         # Testes ponta a ponta (visitante, admin, tema, mobile)
-├── public/                      # Arquivos estáticos (favicon)
+├── public/                      # Arquivos estáticos (marca, favicon e vídeo do login)
 └── src/
     ├── main.tsx / App.tsx       # Ponto de entrada e providers globais
     ├── config.ts                # Leitura das variáveis VITE_*
@@ -138,7 +138,7 @@ frontend/
     │   ├── ui/                  # Biblioteca de componentes genéricos (Button, Modal, Input…)
     │   ├── layout/              # Navbar, Footer, PageHeader, Breadcrumbs, transições…
     │   ├── trabalho/            # Card, grade, galeria, vídeo, PDF, compartilhar, QR Code…
-    │   ├── vitrine/             # Seletor de edição e filtros ativos
+    │   ├── vitrine/             # Filtros, seletor de autores, busca ao vivo e painéis de números
     │   ├── area/                # Card de área do conhecimento
     │   ├── admin/               # DataTable, CrudPage, layout do painel, gráficos…
     │   ├── auth/                # ProtectedRoute
@@ -156,16 +156,16 @@ Os testes unitários ficam ao lado do código que testam (`*.spec.ts(x)`).
 
 ---
 
-## 🧭 Páginas e rotas
+## Páginas e rotas
 
 ### Públicas
 
 | Rota | Página | Requisitos |
 | --- | --- | --- |
-| `/` | Página inicial: evento, estatísticas, áreas, destaques, objetivos | RF01–RF07 |
-| `/vitrine` | Vitrine com abas de área, seletor de edição, busca, filtros avançados e paginação | RF08–RF18, RF45–RF47 |
-| `/trabalhos/:slug` | Detalhes: autores, orientadores, resumo, palavras-chave, galeria, vídeo, PDF, links, QR Code | RF19–RF30 |
-| `/edicoes` | Edições atual e anteriores (linha do tempo) | RF45–RF47 |
+| `/` | Página inicial: evento, estatísticas, áreas, destaques, objetivos | RF01-RF07 |
+| `/vitrine` | Vitrine com abas de área, seletor de edição, busca, filtros avançados e paginação | RF08-RF18, RF45-RF47 |
+| `/trabalhos/:slug` | Detalhes: autores, orientadores, resumo, palavras-chave, galeria, vídeo, PDF, links, QR Code | RF19-RF30 |
+| `/edicoes` | Edições atual e anteriores (linha do tempo) | RF45-RF47 |
 | `/sobre` | Sobre a mostra, etapas, perfis e perguntas frequentes | RF02 |
 | `/contato` | Formulário de contato com consentimento LGPD | RNF07, RNF16 |
 | `/favoritos` | Trabalhos favoritados (salvos no navegador) | Recurso adicional |
@@ -173,26 +173,26 @@ Os testes unitários ficam ao lado do código que testam (`*.spec.ts(x)`).
 Os filtros da vitrine ficam na URL (ex.: `/vitrine?area=tecnologia-da-informacao&q=ia`),
 o que permite compartilhar uma pesquisa ou voltar a ela pelo histórico do navegador.
 
-### Administrativas (🔒 protegidas por JWT — RF31)
+### Administrativas ( protegidas por JWT - RF31)
 
 | Rota | Página | Perfil |
 | --- | --- | --- |
-| `/admin/login` | Login | — |
+| `/admin/login` | Login | - |
 | `/admin` | Painel com indicadores e gráficos (RF41) | Admin e editor |
-| `/admin/trabalhos` | Lista com filtros, troca de situação, destaque e exclusão (RF32–RF35) | Admin e editor (excluir: admin) |
-| `/admin/trabalhos/novo` · `/:id/editar` | Formulário completo + upload de imagens e PDFs (RF39, RF40) | Admin e editor |
-| `/admin/autores` · `/orientadores` · `/palavras-chave` | Cadastros de apoio (RF38) | Admin e editor |
-| `/admin/areas` · `/edicoes` · `/instituicoes` · `/cursos` | Cadastros institucionais (RF36, RF37, RF42, RF43) | Admin |
-| `/admin/usuarios` · `/mensagens` | Usuários e mensagens de contato | Admin |
+| `/admin/trabalhos` | Lista com filtros, troca de situação, destaque e exclusão (RF32-RF35) | Admin e editor (excluir: admin) |
+| `/admin/trabalhos/novo`, `/:id/editar` | Formulário completo + upload de imagens e PDFs (RF39, RF40) | Admin e editor |
+| `/admin/autores`, `/orientadores`, `/palavras-chave` | Cadastros de apoio (RF38) | Admin e editor |
+| `/admin/areas`, `/edicoes`, `/instituicoes`, `/cursos` | Cadastros institucionais (RF36, RF37, RF42, RF43) | Admin |
+| `/admin/usuarios`, `/mensagens` | Usuários e mensagens de contato | Admin |
 | `/admin/perfil` | Dados do usuário e troca de senha | Admin e editor |
 
 ---
 
-## 🧩 Componentes reutilizáveis
+## Componentes reutilizáveis
 
 A interface é montada a partir de blocos genéricos, reaproveitados em todas as telas.
 
-**`components/ui`** — biblioteca base (importável por `@/components/ui`):
+**`components/ui`** - biblioteca base (importável por `@/components/ui`):
 
 | Componente | Descrição |
 | --- | --- |
@@ -214,7 +214,7 @@ A interface é montada a partir de blocos genéricos, reaproveitados em todas as
 
 **Painel administrativo**:
 
-- `CrudPage<T>` — página CRUD **genérica e configurável**: recebe colunas e campos e entrega busca, paginação,
+- `CrudPage<T>` - página CRUD **genérica e configurável**: recebe colunas e campos e entrega busca, paginação,
   tabela, formulário em modal com validação, exclusão com confirmação e controle de permissão. As telas de áreas,
   edições, instituições, cursos, autores, orientadores, palavras-chave e usuários são apenas configurações dela.
 - `DataTable<T>`, `RowActions`, `FormSection`, `AdminPageHeader`, `StatusBadge`, `BarChart`, `ArquivosManager`.
@@ -225,21 +225,43 @@ A interface é montada a partir de blocos genéricos, reaproveitados em todas as
 
 ---
 
-## 🌗 Tema, animações e 3D
+## Sessão e atalhos de teclado
+
+A sessão termina após 15 minutos sem uso (`SESSION_IDLE_MINUTES` no backend). Um minuto antes aparece um aviso com a opção de continuar.
+
+Depois do login, o painel aceita os atalhos abaixo (cada botão mostra o seu ao lado, e `Ctrl+/` abre a lista completa):
+
+| Atalho | Ação |
+| --- | --- |
+| `Ctrl+1` a `6` | Painel, trabalhos, autores, orientadores, palavras-chave, meu perfil |
+| `Ctrl+7`, `8`, `9`, `0`, `U`, `M` | Áreas, edições, instituições, cursos, usuários, mensagens (administrador) |
+| `Ctrl+B` | Recolher ou abrir o menu lateral (gaveta em telas menores) |
+| `Ctrl+I` | Novo trabalho |
+| `Ctrl+K` | Ir para o campo de pesquisa |
+| `Ctrl+L` | Alternar tema |
+| `Ctrl+Q` | Sair |
+| Setas, `Home`, `End` | Percorrer o menu lateral |
+
+`Ctrl+N`, `T` e `W` são reservados pelo navegador, por isso não são usados.
+
+## Tema, animações e 3D
 
 - **Modo claro/escuro**: alternado pelo botão sol/lua com uma transição circular (View Transitions API),
   salvo no `localStorage` e, na primeira visita, definido pela preferência do sistema. Um script no
   `index.html` aplica o tema antes do carregamento para evitar o "flash" de tema claro.
-- **Identidade visual** (RNF02): azul Senac `#004A8D` como tinta e fundo do topo, laranja `#F7941D` reservado para ações, tipografia única **Archivo** (títulos condensados, como letreiros de lombada) e o tema "estante": cards de trabalho em formato de livro e áreas como capas. A marca é um livro aberto em "V" atrás do reflexo de uma vitrine.
+- **Identidade visual** (RNF02): azul Senac `#004A8D` como cor de ação, laranja `#F7941D` para destaques, fonte do sistema nos aparelhos Apple e **Inter** nos demais, cantos amplos e barras de vidro fosco.
+- **Navegação**: barra flutuante no topo; no celular e no tablet, barra de abas na parte de baixo com botão de busca. A busca rápida (`Ctrl+K`) mostra resultados enquanto se digita.
+- **Cartões de números**: na página inicial levam à vitrine ou abrem a lista de autores e instituições.
+- **Filtros**: pesquisam durante a digitação, aceitam vários autores e têm o botão "Limpar filtros".
 - **Animações** com Framer Motion: transições entre páginas, entrada escalonada dos cards, indicadores que
   deslizam no menu e nas abas, contadores animados e microinterações em botões e cards.
-- **Estante 3D** (Three.js): na página inicial, uma estante com livros nas cores das áreas que o visitante pode arrastar para reorganizar (ou ordenar por área, por altura ou embaralhar); no login e no 404, uma pilha de livros flutuando. É carregada sob demanda
+- **Estante 3D** (Three.js): na página inicial, uma estante com livros nas cores das áreas que o visitante pode arrastar para reorganizar (ou ordenar por área, por altura ou embaralhar); tocar em um livro mostra o atalho para a respectiva área; no 404, uma pilha de livros flutuando. É carregada sob demanda
   (um chunk separado), renderiza só quando está visível, tem resolução limitada e é substituída por um
   fallback estático sem WebGL ou com `prefers-reduced-motion`.
 
 ---
 
-## ♿ Acessibilidade e desempenho
+## Acessibilidade e desempenho
 
 - Navegação por teclado, foco visível e atalho "Pular para o conteúdo" (RNF11).
 - Texto alternativo em todas as imagens; diálogos com `role="dialog"` e foco preso.
@@ -250,7 +272,7 @@ A interface é montada a partir de blocos genéricos, reaproveitados em todas as
 
 ---
 
-## 🧪 Testes automatizados
+## Testes automatizados
 
 ### Testes de componentes, hooks e páginas (Vitest)
 
@@ -284,14 +306,14 @@ recriado antes da execução) e o **frontend** (porta 5174). Basta o MariaDB est
 
 | Arquivo | Fluxo |
 | --- | --- |
-| `e2e/visitante.spec.ts` | Home → vitrine → filtro por área → pesquisa → detalhes → galeria → favoritos; contato; edições |
-| `e2e/admin.spec.ts` | Bloqueio sem login (CA07), login inválido, cadastrar → upload → publicar → vitrine → arquivar → excluir (CA08–CA10), nova edição (CA11), permissões do editor, logout |
+| `e2e/visitante.spec.ts` | Home, vitrine, filtro por área, pesquisa, detalhes, galeria, favoritos; contato; edições |
+| `e2e/admin.spec.ts` | Bloqueio sem login (CA07), login inválido, cadastrar, upload, publicar, vitrine, arquivar, excluir (CA08-CA10), nova edição (CA11), permissões do editor, logout |
 | `e2e/tema.spec.ts` | Modo escuro persistido após recarregar |
 | `e2e/mobile.spec.ts` | Smartphone: sem rolagem horizontal, menu mobile, cards em uma coluna (CA12) |
 
 ---
 
-## 📦 Build para produção
+## Build para produção
 
 ```bash
 npm run build      # gera dist/
@@ -304,7 +326,7 @@ Como é uma SPA, configure o servidor para redirecionar rotas desconhecidas para
 
 ---
 
-## 🩺 Solução de problemas
+## Solução de problemas
 
 | Sintoma | Solução |
 | --- | --- |
@@ -314,3 +336,7 @@ Como é uma SPA, configure o servidor para redirecionar rotas desconhecidas para
 | Cena 3D não aparece | O navegador não tem WebGL ou o sistema pede menos movimento: o fallback estático é exibido |
 | `test:e2e` falha ao iniciar | Confira se o MariaDB está ligado e se as portas 3334/5174 estão livres |
 | "Found another Vite dev process" | O comando E2E já usa `--bypass-lock`; para outros casos, feche o outro `npm run dev` |
+
+## Mídia de terceiros
+
+O vídeo do login (`public/midia/alunos.mp4`) é o clipe [Students in a cafeteria discussing an assignment](https://mixkit.co/free-stock-video/students-in-a-cafeteria-discussing-an-assignment-4794/), do Mixkit, sob a licença Stock Video Free License, que permite uso gratuito sem obrigação de crédito. Para trocar o vídeo, substitua `alunos.mp4` e a imagem de capa `alunos.jpg`.
