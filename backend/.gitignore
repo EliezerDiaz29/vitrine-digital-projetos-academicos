@@ -9,6 +9,7 @@ coverage/
 
 # Arquivos gerados em tempo de execução
 uploads/*
+uploads-test/
 !uploads/.gitkeep
 backups/*
 !backups/.gitkeep
