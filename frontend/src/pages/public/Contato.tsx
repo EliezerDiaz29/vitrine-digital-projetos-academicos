@@ -61,7 +61,7 @@ export default function Contato() {
           {canais.map(({ icone: Icone, titulo, valor, href }, i) => (
             <Reveal key={titulo} atraso={i * 0.08} direcao="direita">
               <div className="card flex items-start gap-4 p-5">
-                <span className="grid size-12 shrink-0 place-items-center rounded-2xl bg-senac-50 text-senac-700 dark:bg-senac-500/10 dark:text-senac-300">
+                <span className="grid size-12 shrink-0 place-items-center rounded-lg bg-senac-50 text-senac-700 dark:bg-senac-500/10 dark:text-senac-300">
                   <Icone className="size-6" />
                 </span>
                 <div>
@@ -78,7 +78,7 @@ export default function Contato() {
             </Reveal>
           ))}
           <Reveal atraso={0.3} direcao="direita">
-            <p className="rounded-2xl border border-dashed border-borda p-5 text-xs leading-relaxed text-suave">
+            <p className="rounded-lg border border-dashed border-borda p-5 text-xs leading-relaxed text-suave">
               Seus dados serão utilizados exclusivamente para responder a esta mensagem, conforme a Lei Geral de Proteção de Dados
               Pessoais (Lei nº 13.709/2018).
             </p>

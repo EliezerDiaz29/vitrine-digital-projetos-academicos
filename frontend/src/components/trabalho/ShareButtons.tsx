@@ -44,7 +44,7 @@ export function ShareButtons({ titulo, url = window.location.href }: { titulo: s
         type="button"
         onClick={compartilhar}
         aria-expanded={aberto}
-        className="inline-flex h-11 items-center gap-2 rounded-xl border border-borda bg-superficie px-4 text-sm font-semibold transition hover:border-senac-400"
+        className="inline-flex h-11 items-center gap-2 rounded-md border border-borda bg-superficie px-4 text-sm font-semibold transition hover:border-senac-400"
       >
         <Share2 className="size-4" /> Compartilhar
       </button>

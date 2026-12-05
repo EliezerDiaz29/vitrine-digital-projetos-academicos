@@ -7,9 +7,9 @@ export function FormSection({ titulo, descricao, icone, children, acao }: { titu
     <motion.section initial={{ opacity: 0, y: 16 }} animate={{ opacity: 1, y: 0 }} className="card p-5 md:p-6">
       <header className="mb-5 flex items-start justify-between gap-4">
         <div className="flex items-start gap-3">
-          {icone && <span className="grid size-10 shrink-0 place-items-center rounded-xl bg-senac-50 text-senac-700 dark:bg-senac-500/10 dark:text-senac-300">{icone}</span>}
+          {icone && <span className="grid size-10 shrink-0 place-items-center rounded-md bg-superficie-2 text-primaria">{icone}</span>}
           <div>
-            <h2 className="font-bold">{titulo}</h2>
+            <h2 className="text-2xl">{titulo}</h2>
             {descricao && <p className="mt-0.5 text-sm text-suave">{descricao}</p>}
           </div>
         </div>

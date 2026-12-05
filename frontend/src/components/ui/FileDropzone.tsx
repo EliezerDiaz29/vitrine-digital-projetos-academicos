@@ -43,11 +43,11 @@ export function FileDropzone({ aoSelecionar, aceitar = 'image/jpeg,image/png,ima
           processar(e.dataTransfer.files)
         }}
         animate={{ scale: arrastando ? 1.02 : 1 }}
-        className={`relative flex w-full flex-col items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed px-6 py-10 text-center transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
+        className={`relative flex w-full flex-col items-center justify-center overflow-hidden rounded-lg border-2 border-dashed px-6 py-10 text-center transition-colors disabled:cursor-not-allowed disabled:opacity-60 ${
           arrastando ? 'border-laranja-500 bg-laranja-50 dark:bg-laranja-500/10' : 'border-borda hover:border-senac-400 hover:bg-superficie-2/50'
         }`}
       >
-        <motion.span animate={{ y: arrastando ? -6 : 0 }} className="mb-3 grid size-14 place-items-center rounded-2xl bg-senac-50 text-senac-600 dark:bg-senac-500/10 dark:text-senac-300">
+        <motion.span animate={{ y: arrastando ? -6 : 0 }} className="mb-3 grid size-14 place-items-center rounded-lg bg-senac-50 text-senac-600 dark:bg-senac-500/10 dark:text-senac-300">
           <UploadCloud className="size-7" />
         </motion.span>
         <span className="font-semibold">{arrastando ? 'Solte os arquivos aqui' : 'Arraste arquivos ou clique para selecionar'}</span>

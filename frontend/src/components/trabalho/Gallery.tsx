@@ -24,7 +24,7 @@ export function Gallery({ imagens }: { imagens: Arquivo[] }) {
             <button
               type="button"
               onClick={() => setAberta(i)}
-              className="group relative block size-full overflow-hidden rounded-2xl bg-superficie-2"
+              className="group relative block size-full overflow-hidden rounded-lg bg-superficie-2"
               aria-label={`Ampliar: ${img.texto_alternativo ?? `imagem ${i + 1}`}`}
             >
               <img

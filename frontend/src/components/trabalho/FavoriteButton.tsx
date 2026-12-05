@@ -41,7 +41,7 @@ export function FavoriteButton({ trabalho, variante = 'flutuante' }: { trabalho:
         type="button"
         onClick={alternar}
         aria-pressed={ativo}
-        className={`inline-flex h-11 items-center gap-2 rounded-xl border px-4 text-sm font-semibold transition ${ativo ? 'border-laranja-300 bg-laranja-50 text-laranja-700 dark:border-laranja-500/40 dark:bg-laranja-500/10 dark:text-laranja-300' : 'border-borda bg-superficie hover:border-laranja-400'}`}
+        className={`inline-flex h-11 items-center gap-2 rounded-md border px-4 text-sm font-semibold transition ${ativo ? 'border-laranja-500 bg-laranja-500 text-senac-950' : 'border-borda bg-superficie hover:border-laranja-500'}`}
       >
         {icone}
         {ativo ? 'Favoritado' : 'Favoritar'}
@@ -56,7 +56,7 @@ export function FavoriteButton({ trabalho, variante = 'flutuante' }: { trabalho:
       whileTap={{ scale: 0.85 }}
       aria-pressed={ativo}
       aria-label={ativo ? `Remover "${trabalho.titulo}" dos favoritos` : `Adicionar "${trabalho.titulo}" aos favoritos`}
-      className="grid size-10 place-items-center rounded-full bg-white/85 text-slate-700 shadow-md backdrop-blur transition hover:bg-white dark:bg-slate-900/70 dark:text-white"
+      className="grid size-9 place-items-center rounded-md bg-white/95 text-senac-900 transition hover:bg-white"
     >
       {icone}
     </motion.button>

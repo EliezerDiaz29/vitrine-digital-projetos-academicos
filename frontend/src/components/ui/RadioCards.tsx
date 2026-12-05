@@ -33,10 +33,10 @@ export function RadioCards<V extends string>({
           return (
             <label
               key={o.valor}
-              className={`relative cursor-pointer rounded-xl border p-4 transition ${selecionado ? 'border-senac-500 bg-senac-50/60 dark:bg-senac-500/10' : 'border-borda hover:border-senac-300'}`}
+              className={`relative cursor-pointer rounded-md border p-4 transition ${selecionado ? 'border-senac-500 bg-senac-50/60 dark:bg-senac-500/10' : 'border-borda hover:border-senac-300'}`}
             >
               <input type="radio" name={nome} value={o.valor} checked={selecionado} onChange={() => aoMudar(o.valor)} className="sr-only" />
-              {selecionado && <motion.span layoutId={`radio-${nome}`} className="absolute inset-0 rounded-xl ring-2 ring-senac-500" transition={{ type: 'spring', stiffness: 400, damping: 30 }} />}
+              {selecionado && <motion.span layoutId={`radio-${nome}`} className="absolute inset-0 rounded-md ring-2 ring-senac-500" transition={{ type: 'spring', stiffness: 400, damping: 30 }} />}
               <span className="relative flex items-center gap-2 text-sm font-semibold">
                 {o.icone}
                 {o.rotulo}

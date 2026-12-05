@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Archive, ArrowRight, CircleCheck, Eye, FolderKanban, Mail, PencilLine, Plus, Users } from 'lucide-react'
+import { Archive, CircleCheck, Eye, FolderKanban, Mail, PencilLine, Plus, Users } from 'lucide-react'
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 import { BarChart } from '@/components/admin/BarChart'
 import { StatusBadge } from '@/components/admin/StatusBadge'
@@ -41,7 +41,7 @@ export default function Dashboard() {
 
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         {carregando && !totais ? (
-          Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-24 rounded-2xl" />)
+          Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-24 rounded-lg" />)
         ) : totais ? (
           <>
             <StatCard rotulo="Trabalhos cadastrados" valor={totais.trabalhos} icone={<FolderKanban className="size-6" />} />
@@ -71,19 +71,19 @@ export default function Dashboard() {
               }))}
             />
             <div className="mt-6 grid grid-cols-2 gap-3 text-center">
-              <div className="rounded-xl bg-superficie-2 p-3">
+              <div className="rounded-md bg-superficie-2 p-3">
                 <Users className="mx-auto size-5 text-primaria" />
                 <p className="mt-1 text-lg font-bold">{formatarNumero(dados.totais.autores)}</p>
                 <p className="text-xs text-suave">Autores</p>
               </div>
               {temPapel('admin') ? (
-                <Link to="/admin/mensagens" className="rounded-xl bg-superficie-2 p-3 transition hover:bg-senac-50 dark:hover:bg-senac-500/10">
+                <Link to="/admin/mensagens" className="rounded-md bg-superficie-2 p-3 transition hover:bg-senac-50 dark:hover:bg-senac-500/10">
                   <Mail className="mx-auto size-5 text-laranja-500" />
                   <p className="mt-1 text-lg font-bold">{dados.totais.mensagensNaoLidas}</p>
                   <p className="text-xs text-suave">Mensagens não lidas</p>
                 </Link>
               ) : (
-                <div className="rounded-xl bg-superficie-2 p-3">
+                <div className="rounded-md bg-superficie-2 p-3">
                   <Archive className="mx-auto size-5 text-suave" />
                   <p className="mt-1 text-lg font-bold">{dados.totais.arquivados}</p>
                   <p className="text-xs text-suave">Arquivados</p>
@@ -96,7 +96,7 @@ export default function Dashboard() {
             <div className="mb-4 flex items-center justify-between">
               <h2 className="font-bold">Atualizados recentemente</h2>
               <Link to="/admin/trabalhos" className="inline-flex items-center gap-1 text-sm font-semibold text-primaria hover:underline">
-                Ver todos <ArrowRight className="size-4" />
+                Ver todos
               </Link>
             </div>
             <ul className="divide-y divide-borda">

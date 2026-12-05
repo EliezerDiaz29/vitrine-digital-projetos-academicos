@@ -9,8 +9,7 @@ const ANO_ATUAL = new Date().getFullYear()
 export function Footer() {
   return (
     <footer className="relative mt-24 overflow-hidden bg-senac-950 text-senac-100">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-senac-500 via-laranja-500 to-senac-500" />
-      <div aria-hidden className="absolute -top-32 right-0 size-96 rounded-full bg-senac-600/20 blur-3xl" />
+      <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-laranja-500" />
       <div className="container-app relative grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-2">
           <Logo claro />
@@ -20,7 +19,7 @@ export function Footer() {
           </p>
         </div>
         <div>
-          <h2 className="mb-4 text-sm font-bold tracking-wider text-white uppercase">Navegação</h2>
+          <h2 className="mb-4 text-2xl text-white">Navegação</h2>
           <ul className="space-y-2 text-sm">
             {[...LINKS_PUBLICOS, { para: '/favoritos', rotulo: 'Favoritos' }].map((link) => (
               <li key={link.para}>
@@ -32,7 +31,7 @@ export function Footer() {
           </ul>
         </div>
         <div>
-          <h2 className="mb-4 text-sm font-bold tracking-wider text-white uppercase">Contato</h2>
+          <h2 className="mb-4 text-2xl text-white">Contato</h2>
           <ul className="space-y-3 text-sm text-senac-200/80">
             <li className="flex gap-2">
               <Mail className="mt-0.5 size-4 shrink-0 text-laranja-400" />

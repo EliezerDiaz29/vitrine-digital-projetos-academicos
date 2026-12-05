@@ -12,13 +12,12 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
 }
 
 const VARIANTES: Record<Variante, string> = {
-  primaria:
-    'bg-senac-700 text-white shadow-lg shadow-senac-700/25 hover:bg-senac-800 hover:shadow-senac-700/40 dark:bg-senac-500 dark:hover:bg-senac-400 dark:text-white',
+  primaria: 'bg-senac-700 text-white hover:bg-senac-800 dark:bg-senac-400 dark:text-senac-950 dark:hover:bg-senac-300',
   secundaria: 'bg-superficie-2 text-texto hover:bg-borda',
-  laranja: 'bg-laranja-500 text-white shadow-lg shadow-laranja-500/30 hover:bg-laranja-600',
+  laranja: 'bg-laranja-500 text-senac-950 hover:bg-laranja-400',
   contorno: 'border border-borda bg-superficie text-texto hover:border-senac-400 hover:text-primaria',
   fantasma: 'text-suave hover:bg-superficie-2 hover:text-texto',
-  perigo: 'bg-red-600 text-white shadow-lg shadow-red-600/25 hover:bg-red-700',
+  perigo: 'bg-red-700 text-white hover:bg-red-800',
 }
 
 const TAMANHOS: Record<Tamanho, string> = {
@@ -39,7 +38,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
       type={type}
       disabled={disabled || carregando}
       aria-busy={carregando || undefined}
-      className={`inline-flex items-center justify-center rounded-xl font-semibold whitespace-nowrap transition-all duration-200 active:scale-[0.97] disabled:pointer-events-none disabled:opacity-60 ${VARIANTES[variante]} ${TAMANHOS[tamanho]} ${className}`}
+      className={`inline-flex items-center justify-center rounded-md font-semibold whitespace-nowrap transition-colors duration-150 active:translate-y-px disabled:pointer-events-none disabled:opacity-60 ${VARIANTES[variante]} ${TAMANHOS[tamanho]} ${className}`}
       {...props}
     >
       {carregando ? <Loader2 className="size-4 animate-spin" aria-hidden /> : icone}

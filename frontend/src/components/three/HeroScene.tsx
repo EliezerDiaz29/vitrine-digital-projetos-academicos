@@ -70,8 +70,8 @@ export default function HeroScene({ compacta = false }: { compacta?: boolean }) 
 
       {!compacta && (
         <div className="absolute inset-x-0 bottom-0 flex h-24 flex-col items-center justify-center gap-2">
-          <p className="text-xs font-medium text-suave">Arraste os livros para organizar a estante</p>
-          <div role="group" aria-label="Organizar a estante" className="vidro flex gap-1 rounded-full p-1 shadow-suave">
+          <p className="text-sm text-senac-100">Arraste os livros para organizar a estante</p>
+          <div role="group" aria-label="Organizar a estante" className="flex gap-1 rounded-md border border-white/25 bg-white/10 p-1">
             {ACOES.map(({ rotulo, icone: Icone, ordenar, aviso: mensagem }) => (
               <button
                 key={rotulo}
@@ -80,7 +80,7 @@ export default function HeroScene({ compacta = false }: { compacta?: boolean }) 
                   setOrdem((atual) => ordenar(atual))
                   setAviso(mensagem)
                 }}
-                className="inline-flex items-center gap-1.5 rounded-full px-3 py-1.5 text-xs font-semibold text-texto transition hover:bg-senac-700 hover:text-white dark:hover:bg-senac-500"
+                className="inline-flex items-center gap-1.5 rounded-sm px-3 py-1.5 text-sm font-semibold text-white transition hover:bg-white hover:text-senac-800"
               >
                 <Icone className="size-3.5" aria-hidden />
                 {rotulo}

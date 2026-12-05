@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { ExternalLink, Plus, Star } from 'lucide-react'
+import { Eye, Plus, Star } from 'lucide-react'
 import { toast } from 'sonner'
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 import { DataTable, type Coluna } from '@/components/admin/DataTable'
@@ -148,7 +148,7 @@ export default function TrabalhosAdmin() {
       render: (t) => (
         <RowActions
           acoes={[
-            ...(t.situacao === 'publicado' ? [{ rotulo: 'Ver na vitrine', icone: <ExternalLink className="size-4" />, para: `/trabalhos/${t.slug}`, externo: true }] : []),
+            ...(t.situacao === 'publicado' ? [{ rotulo: 'Ver na vitrine', icone: <Eye className="size-4" />, para: `/trabalhos/${t.slug}`, externo: true }] : []),
             acaoEditar(() => navigate(`/admin/trabalhos/${t.id}/editar`)),
             ...(temPapel('admin') ? [acaoExcluir(() => setExcluindo(t))] : []),
           ]}

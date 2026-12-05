@@ -221,7 +221,7 @@ export default function Vitrine() {
             <select
               value={filtros.ordenar || 'recentes'}
               onChange={(e) => atualizar({ ordenar: e.target.value === 'recentes' ? '' : e.target.value })}
-              className="h-10 cursor-pointer rounded-xl border border-borda bg-superficie px-3 font-medium text-texto focus:ring-4 focus:ring-senac-500/15 focus:outline-none"
+              className="h-10 cursor-pointer rounded-md border border-borda bg-superficie px-3 font-medium text-texto focus:ring-4 focus:ring-senac-500/15 focus:outline-none"
             >
               <option value="recentes">Mais recentes</option>
               <option value="populares">Mais vistos</option>

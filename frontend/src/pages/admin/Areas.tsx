@@ -42,7 +42,7 @@ export default function Areas() {
           titulo: 'Área',
           render: (a) => (
             <div className="flex items-center gap-3">
-              <span className="grid size-10 shrink-0 place-items-center rounded-xl text-white" style={{ backgroundColor: a.cor }}>
+              <span className="grid size-10 shrink-0 place-items-center rounded-md text-white" style={{ backgroundColor: a.cor }}>
                 <AreaIcon nome={a.icone} className="size-5" />
               </span>
               <div>
@@ -119,7 +119,7 @@ function SubareasModal({ area, aoFechar, aoMudar }: { area: Area | null; aoFecha
           Adicionar
         </Button>
       </form>
-      <ul className="divide-y divide-borda rounded-xl border border-borda">
+      <ul className="divide-y divide-borda rounded-md border border-borda">
         {subareas.length === 0 && <li className="p-4 text-center text-sm text-suave">Nenhuma subárea cadastrada.</li>}
         {subareas.map((s) => (
           <li key={s.id} className="flex items-center justify-between px-4 py-2.5 text-sm">

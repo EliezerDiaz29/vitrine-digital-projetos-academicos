@@ -1,4 +1,4 @@
-import { ExternalLink, Sparkles } from 'lucide-react'
+import { Eye, Sparkles } from 'lucide-react'
 import { CrudPage } from '@/components/admin/CrudPage'
 import { Badge } from '@/components/ui'
 import { useAuth } from '@/contexts/AuthContext'
@@ -50,14 +50,14 @@ export default function EdicoesAdmin() {
         { nome: 'descricao', rotulo: 'Descrição', tipo: 'textarea' },
         { nome: 'ativa', rotulo: 'Edição ativa', tipo: 'switch', descricao: 'Exibida na página inicial e destacada na vitrine.' },
       ]}
-      acoesExtras={(e) => [{ rotulo: 'Ver na vitrine', icone: <ExternalLink className="size-4" />, para: `/vitrine?edicao=${e.slug}`, externo: true }]}
+      acoesExtras={(e) => [{ rotulo: 'Ver na vitrine', icone: <Eye className="size-4" />, para: `/vitrine?edicao=${e.slug}`, externo: true }]}
       colunas={[
         {
           chave: 'nome',
           titulo: 'Edição',
           render: (e) => (
             <div className="flex items-center gap-3">
-              <span className={`grid size-11 shrink-0 place-items-center rounded-xl font-display text-sm font-extrabold text-white ${e.ativa ? 'bg-laranja-500' : 'bg-senac-700'}`}>{e.ano}</span>
+              <span className={`grid size-11 shrink-0 place-items-center rounded-md font-display text-sm font-extrabold text-white ${e.ativa ? 'bg-laranja-500' : 'bg-senac-700'}`}>{e.ano}</span>
               <div>
                 <p className="flex items-center gap-2 font-semibold">
                   {e.nome}

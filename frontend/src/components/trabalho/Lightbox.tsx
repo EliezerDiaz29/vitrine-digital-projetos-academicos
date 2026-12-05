@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronLeft, ChevronRight, X } from 'lucide-react'
+import { X } from 'lucide-react'
 import type { Arquivo } from '@/types'
 
 interface LightboxProps {
@@ -60,7 +60,7 @@ export function Lightbox({ imagens, indice, aoFechar, aoMudar }: LightboxProps) 
             <span className="text-sm text-white/70">
               {indice! + 1} / {total}
             </span>
-            <button type="button" onClick={aoFechar} className="rounded-full p-2 transition hover:bg-white/10" aria-label="Fechar galeria" autoFocus>
+            <button type="button" onClick={aoFechar} className="rounded-md p-2 transition hover:bg-white/10" aria-label="Fechar galeria" autoFocus>
               <X className="size-6" />
             </button>
           </div>
@@ -83,7 +83,7 @@ export function Lightbox({ imagens, indice, aoFechar, aoMudar }: LightboxProps) 
                   if (info.offset.x > 80) navegar(-1)
                 }}
                 onClick={(e) => e.stopPropagation()}
-                className="max-h-[78vh] max-w-full rounded-xl object-contain shadow-2xl"
+                className="max-h-[78vh] max-w-full rounded-md object-contain shadow-2xl"
               />
             </AnimatePresence>
 
@@ -95,10 +95,10 @@ export function Lightbox({ imagens, indice, aoFechar, aoMudar }: LightboxProps) 
                     e.stopPropagation()
                     navegar(-1)
                   }}
-                  className="absolute left-3 grid size-12 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+                  className="absolute left-3 rounded-md bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
                   aria-label="Imagem anterior"
                 >
-                  <ChevronLeft className="size-6" />
+                  Anterior
                 </button>
                 <button
                   type="button"
@@ -106,10 +106,10 @@ export function Lightbox({ imagens, indice, aoFechar, aoMudar }: LightboxProps) 
                     e.stopPropagation()
                     navegar(1)
                   }}
-                  className="absolute right-3 grid size-12 place-items-center rounded-full bg-white/10 text-white transition hover:bg-white/20"
+                  className="absolute right-3 rounded-md bg-white/10 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-white/20"
                   aria-label="Próxima imagem"
                 >
-                  <ChevronRight className="size-6" />
+                  Próxima
                 </button>
               </>
             )}

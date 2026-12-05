@@ -40,7 +40,7 @@ export default function Favoritos() {
               titulo="Você ainda não tem favoritos"
               descricao="Toque no coração de qualquer trabalho para guardá-lo aqui e consultar depois."
               acao={
-                <Link to="/vitrine" className="inline-flex h-11 items-center rounded-xl bg-senac-700 px-5 font-semibold text-white transition hover:bg-senac-800 dark:bg-senac-500">
+                <Link to="/vitrine" className="inline-flex h-11 items-center rounded-md bg-senac-700 px-5 font-semibold text-white transition hover:bg-senac-800 dark:bg-senac-500">
                   Explorar a vitrine
                 </Link>
               }

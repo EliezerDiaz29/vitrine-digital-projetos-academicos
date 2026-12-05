@@ -1,7 +1,6 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ArrowUp } from 'lucide-react'
 
 /** Volta ao topo ao trocar de página (exceto quando há âncora na URL). */
 export function ScrollRestorer() {
@@ -31,11 +30,10 @@ export function BackToTopButton() {
           initial={{ opacity: 0, scale: 0.6, y: 20 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
           exit={{ opacity: 0, scale: 0.6, y: 20 }}
-          whileHover={{ y: -3 }}
-          className="fixed right-5 bottom-5 z-40 grid size-12 place-items-center rounded-full bg-senac-700 text-white shadow-elevada dark:bg-senac-500"
+          className="fixed right-5 bottom-5 z-40 rounded-md bg-senac-700 px-4 py-2.5 text-sm font-semibold text-white shadow-elevada dark:bg-senac-400 dark:text-senac-950"
           aria-label="Voltar ao topo"
         >
-          <ArrowUp className="size-5" />
+          Topo
         </motion.button>
       )}
     </AnimatePresence>

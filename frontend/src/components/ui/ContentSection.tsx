@@ -14,9 +14,9 @@ export function ContentSection({ titulo, icone, children, id, className = '' }: 
   return (
     <Reveal className={className}>
       <section id={id} aria-labelledby={id ? `${id}-titulo` : undefined} className="scroll-mt-24">
-        <h2 id={id ? `${id}-titulo` : undefined} className="mb-4 flex items-center gap-2.5 text-xl font-bold">
+        <h2 id={id ? `${id}-titulo` : undefined} className="mb-4 flex items-center gap-2.5 text-3xl">
           {icone && (
-            <span className="grid size-9 place-items-center rounded-xl bg-senac-50 text-senac-700 dark:bg-senac-500/10 dark:text-senac-300">
+            <span className="grid size-9 place-items-center rounded-md bg-superficie-2 text-primaria">
               {icone}
             </span>
           )}

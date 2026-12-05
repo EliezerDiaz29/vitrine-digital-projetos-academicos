@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { motion } from 'framer-motion'
-import { Mail, MailOpen, Reply, Trash2 } from 'lucide-react'
+import { Mail, MailOpen, Trash2 } from 'lucide-react'
 import { toast } from 'sonner'
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 import { Avatar, Badge, Button, ChipTabs, ConfirmDialog, EmptyState, Modal, Pagination, Skeleton } from '@/components/ui'
@@ -81,7 +81,7 @@ export default function Mensagens() {
       {carregando && !dados ? (
         <div className="space-y-3">
           {Array.from({ length: 4 }, (_, i) => (
-            <Skeleton key={i} className="h-20 rounded-2xl" />
+            <Skeleton key={i} className="h-20 rounded-lg" />
           ))}
         </div>
       ) : !dados?.data.length ? (
@@ -128,7 +128,7 @@ export default function Mensagens() {
                 Marcar como não lida
               </Button>
               <a href={`mailto:${aberta.email}?subject=${encodeURIComponent(`Re: ${aberta.assunto}`)}`}>
-                <Button icone={<Reply className="size-4" />}>Responder</Button>
+                <Button icone={<Mail className="size-4" />}>Responder por e-mail</Button>
               </a>
             </>
           )

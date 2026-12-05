@@ -195,7 +195,7 @@ export function CrudPage<T extends { id: number }>(props: CrudPageProps<T>) {
                 type="color"
                 value={String(form.valores[c.nome] || '#004a8d')}
                 onChange={(e) => form.definir(c.nome, e.target.value)}
-                className="h-11 w-16 cursor-pointer rounded-xl border border-borda bg-superficie p-1"
+                className="h-11 w-16 cursor-pointer rounded-md border border-borda bg-superficie p-1"
                 aria-label={c.rotulo}
               />
               <Input {...comum} aria-label={`${c.rotulo} (hexadecimal)`} />

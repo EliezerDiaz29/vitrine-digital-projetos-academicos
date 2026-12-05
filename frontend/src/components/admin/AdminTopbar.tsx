@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'
-import { ChevronDown, ExternalLink, LogOut, Menu, UserRound } from 'lucide-react'
+import { ChevronDown, Menu, UserRound } from 'lucide-react'
 import { toast } from 'sonner'
 import { Avatar, Badge, ThemeToggle } from '@/components/ui'
 import { useAuth } from '@/contexts/AuthContext'
@@ -36,7 +36,7 @@ export function AdminTopbar({ aoAbrirMenu }: { aoAbrirMenu: () => void }) {
       <button
         type="button"
         onClick={aoAbrirMenu}
-        className="grid size-10 place-items-center rounded-xl border border-borda bg-superficie lg:hidden"
+        className="grid size-10 place-items-center rounded-md border border-borda bg-superficie lg:hidden"
         aria-label="Abrir menu"
       >
         <Menu className="size-5" />
@@ -47,9 +47,9 @@ export function AdminTopbar({ aoAbrirMenu }: { aoAbrirMenu: () => void }) {
         <Link
           to="/"
           target="_blank"
-          className="hidden h-10 items-center gap-2 rounded-xl px-3 text-sm font-medium text-suave transition hover:bg-superficie-2 hover:text-texto sm:inline-flex"
+          className="hidden h-10 items-center gap-2 rounded-md px-3 text-sm font-medium text-suave transition hover:bg-superficie-2 hover:text-texto sm:inline-flex"
         >
-          Ver site <ExternalLink className="size-4" />
+          Ver site
         </Link>
         <ThemeToggle />
         <div ref={menu} className="relative">
@@ -58,7 +58,7 @@ export function AdminTopbar({ aoAbrirMenu }: { aoAbrirMenu: () => void }) {
             onClick={() => setAberto((v) => !v)}
             aria-expanded={aberto}
             aria-haspopup="menu"
-            className="flex items-center gap-2 rounded-full border border-borda bg-superficie py-1 pr-3 pl-1 transition hover:border-senac-400"
+            className="flex items-center gap-2 rounded-md border border-borda bg-superficie py-1 pr-3 pl-1 transition hover:border-senac-400"
           >
             {usuario && <Avatar nome={usuario.nome} tamanho="sm" />}
             <span className="hidden text-sm font-semibold sm:block">{usuario?.nome.split(' ')[0]}</span>
@@ -84,7 +84,7 @@ export function AdminTopbar({ aoAbrirMenu }: { aoAbrirMenu: () => void }) {
                   <UserRound className="size-4" /> Meu perfil
                 </Link>
                 <button role="menuitem" type="button" onClick={sair} className="flex w-full items-center gap-2 rounded-lg px-3 py-2 text-sm text-red-600 transition hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-500/10">
-                  <LogOut className="size-4" /> Sair
+                  Sair
                 </button>
               </motion.div>
             )}

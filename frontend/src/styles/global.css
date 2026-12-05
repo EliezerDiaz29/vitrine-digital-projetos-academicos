@@ -8,8 +8,10 @@
  * Cores semânticas apontam para variáveis que mudam com o tema.
  * ------------------------------------------------------------------ */
 @theme {
-  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Plus Jakarta Sans', 'Inter', ui-sans-serif, system-ui, sans-serif;
+  /* Uma única família (Archivo) com eixo de largura: títulos condensados,
+     como os letreiros das lombadas; texto corrido na largura normal. */
+  --font-sans: 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-display: 'Archivo', ui-sans-serif, system-ui, sans-serif;
 
   /* Azul Senac */
   --color-senac-50: #eef6ff;
@@ -44,8 +46,11 @@
   --color-primaria: var(--c-primaria);
   --color-primaria-contraste: var(--c-primaria-contraste);
 
-  --shadow-suave: 0 1px 2px rgb(15 23 42 / 0.04), 0 8px 24px -12px rgb(15 23 42 / 0.12);
-  --shadow-elevada: 0 2px 4px rgb(15 23 42 / 0.04), 0 24px 48px -16px rgb(0 42 82 / 0.28);
+  /* Sombras discretas: a profundidade vem das bordas, não de nuvens cinzas. */
+  --shadow-suave: 0 1px 0 rgb(0 42 82 / 0.06);
+  --shadow-elevada: 0 20px 40px -28px rgb(0 42 82 / 0.55);
+
+  --radius-livro: 3px 8px 8px 3px;
 
   --animate-flutuar: flutuar 6s ease-in-out infinite;
   --animate-brilho: brilho 2.2s linear infinite;
@@ -80,27 +85,31 @@
   }
 }
 
+/* Papel (fundo), folha (superfície), tinta azul Senac e grafite para o texto. */
 :root {
-  --c-fundo: #f5f8fc;
+  --c-fundo: #f3f5f8;
   --c-superficie: #ffffff;
-  --c-superficie-2: #eef3f9;
-  --c-texto: #0f172a;
-  --c-suave: #526079;
-  --c-borda: #dfe6f0;
+  --c-superficie-2: #e9edf2;
+  --c-texto: #16212e;
+  --c-suave: #4e5b6b;
+  --c-borda: #d5dce5;
   --c-primaria: #004a8d;
   --c-primaria-contraste: #ffffff;
+  --c-paginas: #f1ede4;
   color-scheme: light;
 }
 
+/* Noite: azul-marinho Senac profundo em vez de preto. */
 .dark {
-  --c-fundo: #060c18;
-  --c-superficie: #0d1729;
-  --c-superficie-2: #14213a;
-  --c-texto: #e6edf7;
-  --c-suave: #9aa8bf;
-  --c-borda: #1f2d47;
-  --c-primaria: #5aa2f0;
+  --c-fundo: #061629;
+  --c-superficie: #0b2140;
+  --c-superficie-2: #112b4f;
+  --c-texto: #e9eef5;
+  --c-suave: #9db0c8;
+  --c-borda: #1c3a63;
+  --c-primaria: #7db6f2;
   --c-primaria-contraste: #04101f;
+  --c-paginas: #24354d;
   color-scheme: dark;
 }
 
@@ -117,11 +126,29 @@
       color 0.4s ease;
   }
 
+  body {
+    font-optical-sizing: auto;
+    line-height: 1.55;
+  }
+
+  /* Títulos condensados e pesados, como letreiros de lombada. */
   h1,
   h2,
-  h3,
+  h3 {
+    @apply font-display;
+    font-stretch: 72%;
+    font-weight: 800;
+    letter-spacing: -0.005em;
+    line-height: 1;
+    text-wrap: balance;
+  }
+
   h4 {
-    @apply font-display tracking-tight;
+    @apply font-display font-bold;
+  }
+
+  p {
+    text-wrap: pretty;
   }
 
   /* Foco visível para navegação por teclado (RNF11) */
@@ -153,20 +180,31 @@
   }
 
   .card {
-    @apply rounded-2xl border border-borda bg-superficie shadow-suave;
+    @apply rounded-lg border border-borda bg-superficie;
   }
 
+  /* Superfície sólida para barras fixas e painéis sobrepostos. */
   .vidro {
-    @apply border border-white/20 bg-white/70 backdrop-blur-xl dark:border-white/10 dark:bg-superficie/70;
+    @apply border-b border-borda bg-superficie/95 backdrop-blur;
   }
 
-  .texto-gradiente {
-    @apply bg-gradient-to-r from-senac-700 via-senac-500 to-laranja-500 bg-clip-text text-transparent dark:from-senac-300 dark:via-senac-400 dark:to-laranja-400;
-    background-size: 200% auto;
+  /* Texto condensado (letreiro de lombada) para números e rótulos curtos. */
+  .condensado {
+    font-stretch: 72%;
+  }
+
+  /* Formato de livro: lombada à esquerda e a borda das páginas à direita. */
+  .livro {
+    border-radius: var(--radius-livro);
+    box-shadow:
+      3px 0 0 -1px var(--c-paginas),
+      3px 0 0 0 var(--c-borda),
+      6px 0 0 -1px var(--c-paginas),
+      6px 0 0 0 var(--c-borda);
   }
 
   .esqueleto {
-    @apply rounded-lg bg-superficie-2;
+    @apply rounded-md bg-superficie-2;
     background-image: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.5), transparent);
     background-size: 200% 100%;
     animation: var(--animate-brilho);
@@ -181,11 +219,11 @@
   }
 
   .campo {
-    @apply w-full rounded-xl border border-borda bg-superficie px-3.5 py-2.5 text-sm text-texto shadow-sm transition placeholder:text-suave/70 focus:border-senac-500 focus:ring-4 focus:ring-senac-500/15 focus:outline-none disabled:opacity-60;
+    @apply w-full rounded-md border border-borda bg-superficie px-3.5 py-2.5 text-sm text-texto transition placeholder:text-suave/70 focus:border-primaria focus:ring-2 focus:ring-primaria/20 focus:outline-none disabled:opacity-60;
   }
 
   .campo-erro {
-    @apply border-red-500 focus:border-red-500 focus:ring-red-500/15;
+    @apply border-red-600 focus:border-red-600 focus:ring-red-600/20;
   }
 
   .sem-barra::-webkit-scrollbar {

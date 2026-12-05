@@ -12,12 +12,12 @@ const TONS: Record<Tom, string> = {
 }
 
 export function Badge({ children, tom = 'azul', cor, className = '' }: { children: ReactNode; tom?: Tom; cor?: string; className?: string }) {
-  // "cor" permite usar a cor cadastrada da área (ex.: #9333EA).
-  const estilo = cor ? { backgroundColor: `${cor}1f`, color: cor } : undefined
+  // "cor" usa a cor cadastrada da área como etiqueta sólida (legível nos dois temas).
+  const estilo = cor ? { backgroundColor: cor, color: '#ffffff' } : undefined
   return (
     <span
       style={estilo}
-      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-xs font-semibold ${cor ? '' : TONS[tom]} ${className}`}
+      className={`inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-xs font-semibold ${cor ? '' : TONS[tom]} ${className}`}
     >
       {children}
     </span>

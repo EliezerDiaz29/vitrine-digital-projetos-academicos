@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ArrowRight, CalendarDays, FolderKanban, MapPin, Sparkles } from 'lucide-react'
+import { CalendarDays, FolderKanban, MapPin, Sparkles } from 'lucide-react'
 import { PageHeader } from '@/components/layout/PageHeader'
 import { Badge, Button, EmptyState, Skeleton, Timeline } from '@/components/ui'
 import { useAsync } from '@/hooks/useAsync'
@@ -25,7 +25,7 @@ export default function Edicoes() {
         {carregando && !dados ? (
           <div className="space-y-6">
             {[1, 2, 3].map((i) => (
-              <Skeleton key={i} className="h-48 rounded-2xl" />
+              <Skeleton key={i} className="h-48 rounded-lg" />
             ))}
           </div>
         ) : erro ? (
@@ -43,7 +43,7 @@ export default function Edicoes() {
                 conteudo: (
                   <article className={`card group overflow-hidden transition hover:shadow-elevada ${atual ? 'border-laranja-300 ring-4 ring-laranja-500/10 dark:border-laranja-500/40' : ''}`}>
                     <div className="flex flex-col gap-5 p-6 sm:flex-row sm:items-start">
-                      <div className={`grid size-20 shrink-0 place-items-center rounded-2xl font-display text-2xl font-extrabold text-white ${atual ? 'bg-gradient-to-br from-laranja-400 to-laranja-600' : 'bg-gradient-to-br from-senac-500 to-senac-800'}`}>
+                      <div className={`grid size-20 shrink-0 place-items-center rounded-lg font-display text-2xl font-extrabold text-white ${atual ? 'bg-gradient-to-br from-laranja-400 to-laranja-600' : 'bg-gradient-to-br from-senac-500 to-senac-800'}`}>
                         {e.ano}
                       </div>
                       <div className="min-w-0 flex-1">
@@ -80,7 +80,6 @@ export default function Edicoes() {
                       className="flex items-center justify-between border-t border-borda bg-superficie-2/50 px-6 py-3 text-sm font-semibold text-primaria transition group-hover:bg-senac-50 dark:group-hover:bg-senac-500/10"
                     >
                       Ver trabalhos desta edição
-                      <ArrowRight className="size-4 transition-transform group-hover:translate-x-1" />
                     </Link>
                   </article>
                 ),

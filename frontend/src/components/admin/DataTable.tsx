@@ -29,7 +29,7 @@ export function DataTable<T>({ colunas, dados, chave, carregando = false, vazio,
     <div className="card overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm" aria-label={rotuloAcessivel} aria-busy={carregando}>
-          <thead className="border-b border-borda bg-superficie-2/60 text-xs tracking-wide text-suave uppercase">
+          <thead className="border-b border-borda bg-superficie-2/60 text-[13px] text-suave">
             <tr>
               {colunas.map((c) => (
                 <th key={c.chave} scope="col" className={`px-4 py-3 font-semibold whitespace-nowrap ${c.ocultarNoCelular ? 'hidden md:table-cell' : ''} ${c.className ?? ''}`}>

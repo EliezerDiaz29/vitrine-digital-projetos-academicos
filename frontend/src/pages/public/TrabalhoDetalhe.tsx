@@ -4,7 +4,7 @@ import {
   BookOpen,
   Building2,
   CalendarDays,
-  ExternalLink,
+  Link2,
   Eye,
   FileText,
   GraduationCap,
@@ -49,8 +49,8 @@ function CarregandoDetalhe() {
       <Skeleton className="mt-6 h-12 w-3/4" />
       <Skeleton className="mt-3 h-12 w-1/2" />
       <div className="mt-10 grid gap-8 lg:grid-cols-[1fr_340px]">
-        <Skeleton className="h-96 rounded-3xl" />
-        <Skeleton className="h-96 rounded-3xl" />
+        <Skeleton className="h-96 rounded-lg" />
+        <Skeleton className="h-96 rounded-lg" />
       </div>
     </div>
   )
@@ -210,8 +210,8 @@ export default function TrabalhoDetalhe() {
                       rel="noopener noreferrer"
                       className="group card flex items-center gap-3 p-4 transition hover:border-senac-400"
                     >
-                      <span className="grid size-10 place-items-center rounded-xl bg-superficie-2 text-primaria">
-                        <ExternalLink className="size-5" />
+                      <span className="grid size-10 place-items-center rounded-md bg-superficie-2 text-primaria">
+                        <Link2 className="size-5" />
                       </span>
                       <span className="min-w-0 flex-1">
                         <span className="block truncate font-semibold group-hover:text-primaria">{l.titulo}</span>
@@ -228,7 +228,7 @@ export default function TrabalhoDetalhe() {
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
           {/* RF21 — autores */}
           <div className="card p-5">
-            <h2 className="mb-3 flex items-center gap-2 text-sm font-bold tracking-wide text-suave uppercase">
+            <h2 className="mb-3 flex items-center gap-2 text-2xl">
               <Users className="size-4" /> Autores ({t.autores.length})
             </h2>
             <ul className="space-y-1">
@@ -240,7 +240,7 @@ export default function TrabalhoDetalhe() {
 
           {/* RF22 — orientadores */}
           <div className="card p-5">
-            <h2 className="mb-3 flex items-center gap-2 text-sm font-bold tracking-wide text-suave uppercase">
+            <h2 className="mb-3 flex items-center gap-2 text-2xl">
               <UserRound className="size-4" /> Orientação
             </h2>
             <ul className="space-y-1">
@@ -297,7 +297,7 @@ export default function TrabalhoDetalhe() {
 
       {!!t.relacionados?.length && (
         <section className="container-app pt-4">
-          <SectionHeading etiqueta="Continue explorando" titulo={`Mais trabalhos de ${t.area.nome}`} />
+          <SectionHeading titulo={`Mais trabalhos de ${t.area.nome}`} />
           <TrabalhoGrid trabalhos={t.relacionados} />
         </section>
       )}

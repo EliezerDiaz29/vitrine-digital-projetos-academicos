@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, Navigate, useLocation, useNavigate } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { ArrowLeft, Eye, EyeOff, LogIn, ShieldCheck } from 'lucide-react'
+import { Eye, EyeOff, ShieldCheck } from 'lucide-react'
 import { toast } from 'sonner'
 import { Logo } from '@/components/layout/Logo'
 import { Scene3D } from '@/components/three/Scene3D'
@@ -46,12 +46,12 @@ export default function Login() {
 
   return (
     <div className="grid min-h-screen lg:grid-cols-2">
-      <div className="relative hidden overflow-hidden bg-gradient-to-br from-senac-700 via-senac-900 to-senac-950 lg:block">
+      <div className="relative hidden overflow-hidden bg-senac-700 lg:block dark:bg-senac-950">
         <Scene3D compacta className="absolute top-16 -right-16 size-[440px] opacity-70" />
         <div className="relative flex h-full flex-col justify-between p-12 text-white">
           <Logo claro />
           <div>
-            <h2 className="text-4xl font-extrabold">Área administrativa</h2>
+            <h2 className="text-6xl">Área administrativa</h2>
             <p className="mt-3 max-w-md text-senac-100">
               Gerencie trabalhos, áreas do conhecimento, edições, instituições e usuários da vitrine digital.
             </p>
@@ -65,7 +65,7 @@ export default function Login() {
       <div className="relative flex flex-col px-6 py-8 sm:px-12">
         <div className="flex items-center justify-between">
           <Link to="/" className="inline-flex items-center gap-1.5 text-sm font-medium text-suave transition hover:text-primaria">
-            <ArrowLeft className="size-4" /> Voltar ao site
+            Voltar ao site
           </Link>
           <ThemeToggle />
         </div>
@@ -79,7 +79,7 @@ export default function Login() {
           <div className="lg:hidden">
             <Logo />
           </div>
-          <h1 className="mt-8 text-3xl font-extrabold lg:mt-0">Entrar</h1>
+          <h1 className="mt-8 text-5xl lg:mt-0">Entrar</h1>
           <p className="mt-2 text-sm text-suave">Use suas credenciais de administrador ou editor.</p>
 
           <form onSubmit={entrar} noValidate className="mt-8 space-y-5">
@@ -88,7 +88,7 @@ export default function Login() {
                 role="alert"
                 initial={{ opacity: 0, x: -10 }}
                 animate={{ opacity: 1, x: [0, -8, 8, -4, 4, 0] }}
-                className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300"
+                className="rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm font-medium text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300"
               >
                 {erroGeral}
               </motion.p>
@@ -105,13 +105,13 @@ export default function Login() {
                 {mostrarSenha ? <EyeOff className="size-5" /> : <Eye className="size-5" />}
               </button>
             </div>
-            <Button type="submit" tamanho="lg" className="w-full" carregando={enviando} icone={<LogIn className="size-5" />}>
+            <Button type="submit" tamanho="lg" className="w-full" carregando={enviando}>
               Entrar
             </Button>
           </form>
 
           {import.meta.env.DEV && (
-            <div className="mt-8 rounded-xl border border-dashed border-borda p-4 text-xs text-suave">
+            <div className="mt-8 rounded-md border border-dashed border-borda p-4 text-xs text-suave">
               <p className="mb-1 font-semibold text-texto">Usuários de demonstração</p>
               <p>admin@senac.br · Admin@123</p>
               <p>editor@senac.br · Editor@123</p>

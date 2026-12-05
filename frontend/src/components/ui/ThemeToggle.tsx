@@ -13,8 +13,7 @@ export function ThemeToggle({ className = '' }: { className?: string }) {
         alternarTema({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 })
       }}
       whileTap={{ scale: 0.88 }}
-      whileHover={{ rotate: 12 }}
-      className={`relative grid size-10 place-items-center overflow-hidden rounded-full border border-borda bg-superficie text-texto shadow-sm transition-colors hover:border-senac-400 ${className}`}
+      className={`relative grid size-10 place-items-center overflow-hidden rounded-md border border-borda bg-superficie text-texto transition-colors hover:border-senac-400 ${className}`}
       aria-label={escuro ? 'Ativar modo claro' : 'Ativar modo escuro'}
       title={escuro ? 'Modo claro' : 'Modo escuro'}
       aria-pressed={escuro}

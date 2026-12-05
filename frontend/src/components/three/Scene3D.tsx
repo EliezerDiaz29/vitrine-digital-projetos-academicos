@@ -33,7 +33,7 @@ const LOMBADAS = [
 function FallbackEstatico({ compacta = false }: { compacta?: boolean }) {
   return (
     <div className="flex size-full items-center justify-center" aria-hidden>
-      <div className={`rounded-xl border-x-[10px] border-b-[14px] border-[#9a6a40] bg-[#e9dcc8] px-3 pt-6 shadow-elevada dark:bg-[#2a1f17] ${compacta ? 'scale-75' : ''}`}>
+      <div className={`rounded-md border-x-[10px] border-b-[14px] border-[#9a6a40] bg-[#e9dcc8] px-3 pt-6 shadow-elevada dark:bg-[#2a1f17] ${compacta ? 'scale-75' : ''}`}>
         <div className="flex items-end gap-1">
           {LOMBADAS.map(([cor, altura], i) => (
             <span key={i} className="block w-5 rounded-t-sm" style={{ backgroundColor: cor, height: `${altura * 1.6}px` }} />

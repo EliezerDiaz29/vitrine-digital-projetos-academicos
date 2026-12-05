@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { ChevronRight, Home } from 'lucide-react'
+import { Home } from 'lucide-react'
 
 export interface Migalha {
   rotulo: string
@@ -19,7 +19,7 @@ export function Breadcrumbs({ itens }: { itens: Migalha[] }) {
         </li>
         {itens.map((item, i) => (
           <li key={`${item.rotulo}-${i}`} className="flex items-center gap-1">
-            <ChevronRight className="size-3.5 opacity-60" aria-hidden />
+            <span className="text-borda" aria-hidden>/</span>
             {item.para && i < itens.length - 1 ? (
               <Link to={item.para} className="transition hover:text-primaria">
                 {item.rotulo}

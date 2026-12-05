@@ -17,7 +17,7 @@ export function EdicaoSelector({ edicoes, valor, atualId, aoMudar }: EdicaoSelec
       <select
         value={valor}
         onChange={(e) => aoMudar(e.target.value)}
-        className="h-11 w-full cursor-pointer appearance-none rounded-2xl border border-borda bg-superficie pr-10 pl-10 text-sm font-semibold text-texto shadow-sm transition focus:border-senac-500 focus:ring-4 focus:ring-senac-500/15 focus:outline-none"
+        className="h-11 w-full cursor-pointer appearance-none rounded-lg border border-borda bg-superficie pr-10 pl-10 text-sm font-semibold text-texto shadow-sm transition focus:border-senac-500 focus:ring-4 focus:ring-senac-500/15 focus:outline-none"
       >
         <option value="">Todas as edições</option>
         {edicoes.map((e) => (

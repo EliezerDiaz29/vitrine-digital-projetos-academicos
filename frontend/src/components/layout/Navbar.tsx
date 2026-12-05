@@ -30,7 +30,7 @@ export function Navbar() {
   }
 
   return (
-    <header className={`sticky top-0 z-50 transition-all duration-300 ${rolou ? 'vidro shadow-suave' : 'border-b border-transparent bg-transparent'}`}>
+    <header className={`sticky top-0 z-50 border-b transition-colors duration-200 ${rolou ? 'border-borda bg-superficie/95 backdrop-blur' : 'border-transparent bg-fundo'}`}>
       <a href="#conteudo" className="sr-only focus:not-sr-only focus:absolute focus:top-2 focus:left-2 focus:rounded-lg focus:bg-laranja-500 focus:px-4 focus:py-2 focus:text-white">
         Pular para o conteúdo
       </a>
@@ -48,7 +48,7 @@ export function Navbar() {
         <div className="flex items-center gap-2">
           <Link
             to="/favoritos"
-            className="relative grid size-10 place-items-center rounded-full border border-borda bg-superficie text-texto transition hover:border-laranja-400 hover:text-laranja-600"
+            className="relative grid size-10 place-items-center rounded-md border border-borda bg-superficie text-texto transition hover:border-laranja-500 hover:text-laranja-600"
             aria-label={`Favoritos (${total})`}
           >
             <Heart className="size-5" />
@@ -59,7 +59,7 @@ export function Navbar() {
                   initial={{ scale: 0 }}
                   animate={{ scale: 1 }}
                   exit={{ scale: 0 }}
-                  className="absolute -top-1 -right-1 grid min-w-5 place-items-center rounded-full bg-laranja-500 px-1 text-[10px] font-bold text-white"
+                  className="absolute -top-1.5 -right-1.5 grid min-w-5 place-items-center rounded-sm bg-laranja-500 px-1 text-[11px] font-bold text-senac-950"
                 >
                   {total}
                 </motion.span>
@@ -69,7 +69,7 @@ export function Navbar() {
           <ThemeToggle />
           <Link
             to="/admin"
-            className="hidden h-10 items-center gap-2 rounded-full bg-senac-700 px-4 text-sm font-semibold text-white shadow-md shadow-senac-700/25 transition hover:bg-senac-800 sm:inline-flex dark:bg-senac-500 dark:hover:bg-senac-400"
+            className="hidden h-10 items-center gap-2 rounded-md bg-senac-700 px-4 text-sm font-semibold text-white transition hover:bg-senac-800 sm:inline-flex dark:bg-senac-400 dark:text-senac-950 dark:hover:bg-senac-300"
           >
             <LockKeyhole className="size-4" />
             Área restrita
@@ -77,7 +77,7 @@ export function Navbar() {
           <button
             type="button"
             onClick={() => setMenuAberto((v) => !v)}
-            className="grid size-10 place-items-center rounded-full border border-borda bg-superficie lg:hidden"
+            className="grid size-10 place-items-center rounded-md border border-borda bg-superficie lg:hidden"
             aria-expanded={menuAberto}
             aria-controls="menu-mobile"
             aria-label={menuAberto ? 'Fechar menu' : 'Abrir menu'}

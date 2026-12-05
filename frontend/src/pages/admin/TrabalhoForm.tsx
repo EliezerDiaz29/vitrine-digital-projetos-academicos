@@ -1,7 +1,7 @@
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
-import { Archive, ArrowLeft, CircleCheck, ExternalLink, FileText, Link2, PencilLine, Plus, Save, Tags, Trash2, UploadCloud, UserRound, Users } from 'lucide-react'
+import { Archive, CircleCheck, FileText, Link2, PencilLine, Plus, Save, Tags, Trash2, UploadCloud, UserRound, Users } from 'lucide-react'
 import { toast } from 'sonner'
 import { AdminPageHeader } from '@/components/admin/AdminPageHeader'
 import { FormSection } from '@/components/admin/FormSection'
@@ -205,13 +205,13 @@ export default function TrabalhoForm() {
         acoes={
           <>
             <Link to="/admin/trabalhos">
-              <Button variante="contorno" icone={<ArrowLeft className="size-4" />}>
+              <Button variante="contorno">
                 Voltar
               </Button>
             </Link>
             {editando && slug && v.situacao === 'publicado' && (
               <Link to={`/trabalhos/${slug}`} target="_blank">
-                <Button variante="contorno" icone={<ExternalLink className="size-4" />}>
+                <Button variante="contorno">
                   Ver na vitrine
                 </Button>
               </Link>
@@ -331,7 +331,7 @@ export default function TrabalhoForm() {
                     Adicionar link
                   </Button>
                 </div>
-                {v.links.length === 0 && <p className="rounded-xl border border-dashed border-borda p-4 text-center text-sm text-suave">Nenhum link cadastrado.</p>}
+                {v.links.length === 0 && <p className="rounded-md border border-dashed border-borda p-4 text-center text-sm text-suave">Nenhum link cadastrado.</p>}
                 <ul className="space-y-3">
                   {v.links.map((l, i) => (
                     <motion.li key={i} initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} className="grid gap-2 sm:grid-cols-[140px_1fr_1.4fr_auto]">
@@ -353,7 +353,7 @@ export default function TrabalhoForm() {
                       <button
                         type="button"
                         onClick={() => form.definir('links', v.links.filter((_, idx) => idx !== i))}
-                        className="grid size-11 place-items-center rounded-xl text-suave transition hover:bg-red-50 hover:text-red-600"
+                        className="grid size-11 place-items-center rounded-md text-suave transition hover:bg-red-50 hover:text-red-600"
                         aria-label="Remover link"
                       >
                         <Trash2 className="size-4" />
@@ -369,7 +369,7 @@ export default function TrabalhoForm() {
             {editando ? (
               <ArquivosManager trabalhoId={Number(id)} arquivos={arquivos} aoMudar={setArquivos} />
             ) : (
-              <p className="flex items-center gap-2 rounded-xl border border-dashed border-borda p-5 text-sm text-suave">
+              <p className="flex items-center gap-2 rounded-md border border-dashed border-borda p-5 text-sm text-suave">
                 <Link2 className="size-4" /> Salve o trabalho para habilitar o envio de imagens e documentos.
               </p>
             )}

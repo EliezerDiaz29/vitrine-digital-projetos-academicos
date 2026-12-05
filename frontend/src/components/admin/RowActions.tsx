@@ -11,7 +11,7 @@ export interface Acao {
 }
 
 const estilo = (perigo?: boolean) =>
-  `grid size-9 place-items-center rounded-lg text-suave transition ${perigo ? 'hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10' : 'hover:bg-superficie-2 hover:text-primaria'}`
+  `grid size-9 place-items-center rounded-md text-suave transition ${perigo ? 'hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10' : 'hover:bg-superficie-2 hover:text-primaria'}`
 
 /** Botões de ação compactos da linha da tabela (editar, excluir, etc.). */
 export function RowActions({ acoes }: { acoes: Acao[] }) {

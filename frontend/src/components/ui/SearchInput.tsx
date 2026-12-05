@@ -22,7 +22,7 @@ export const SearchInput = forwardRef<HTMLInputElement, SearchInputProps>(functi
         value={valor}
         onChange={(e) => aoMudar(e.target.value)}
         placeholder={placeholder}
-        className={`w-full rounded-2xl border border-borda bg-superficie pr-11 text-texto shadow-sm transition placeholder:text-suave/80 focus:border-senac-500 focus:ring-4 focus:ring-senac-500/15 focus:outline-none [&::-webkit-search-cancel-button]:hidden ${alto}`}
+        className={`w-full rounded-md border border-borda bg-superficie pr-11 text-texto transition placeholder:text-suave/80 focus:border-primaria focus:ring-2 focus:ring-primaria/20 focus:outline-none [&::-webkit-search-cancel-button]:hidden ${alto}`}
         {...props}
       />
       {valor && (

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Download, Eye, FileText } from 'lucide-react'
+import { Eye, FileText } from 'lucide-react'
 import { Modal } from '@/components/ui/Modal'
 import type { Arquivo } from '@/types'
 import { formatarTamanho } from '@/utils/formatters'
@@ -14,7 +14,7 @@ export function DocumentList({ documentos }: { documentos: Arquivo[] }) {
       <ul className="space-y-3">
         {documentos.map((doc) => (
           <li key={doc.id} className="card flex flex-col gap-3 p-4 sm:flex-row sm:items-center">
-            <span className="grid size-12 shrink-0 place-items-center rounded-xl bg-red-50 text-red-600 dark:bg-red-500/10 dark:text-red-400">
+            <span className="grid size-12 shrink-0 place-items-center rounded-md bg-red-50 text-red-700 dark:bg-red-500/10 dark:text-red-300">
               <FileText className="size-6" />
             </span>
             <div className="min-w-0 flex-1">
@@ -27,7 +27,7 @@ export function DocumentList({ documentos }: { documentos: Arquivo[] }) {
               <button
                 type="button"
                 onClick={() => setAberto(doc)}
-                className="inline-flex h-10 items-center gap-2 rounded-xl border border-borda px-4 text-sm font-semibold transition hover:border-senac-400 hover:text-primaria"
+                className="inline-flex h-10 items-center gap-2 rounded-md border border-borda px-4 text-sm font-semibold transition hover:border-senac-400 hover:text-primaria"
               >
                 <Eye className="size-4" /> Visualizar
               </button>
@@ -36,9 +36,9 @@ export function DocumentList({ documentos }: { documentos: Arquivo[] }) {
                 download={doc.nome_original}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-10 items-center gap-2 rounded-xl bg-senac-700 px-4 text-sm font-semibold text-white transition hover:bg-senac-800 dark:bg-senac-500"
+                className="inline-flex h-10 items-center gap-2 rounded-md bg-senac-700 px-4 text-sm font-semibold text-white transition hover:bg-senac-800 dark:bg-senac-400 dark:text-senac-950"
               >
-                <Download className="size-4" /> Baixar
+                Baixar PDF
               </a>
             </div>
           </li>
@@ -47,7 +47,7 @@ export function DocumentList({ documentos }: { documentos: Arquivo[] }) {
 
       <Modal aberto={!!aberto} aoFechar={() => setAberto(null)} titulo={aberto?.legenda || 'Documento'} largura="xl">
         {aberto && (
-          <object data={aberto.url} type="application/pdf" className="h-[70vh] w-full rounded-xl" aria-label={aberto.nome_original}>
+          <object data={aberto.url} type="application/pdf" className="h-[70vh] w-full rounded-md" aria-label={aberto.nome_original}>
             <p className="text-sm text-suave">
               Seu navegador não exibe PDFs.{' '}
               <a href={aberto.url} className="font-semibold text-primaria underline">

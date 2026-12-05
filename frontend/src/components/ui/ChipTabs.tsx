@@ -30,14 +30,15 @@ export function ChipTabs({ itens, ativo, aoMudar, grupo, rotuloAcessivel }: Chip
             role="tab"
             aria-selected={selecionado}
             onClick={() => aoMudar(item.valor)}
-            className={`relative inline-flex shrink-0 items-center gap-2 rounded-full border px-4 py-2 text-sm font-semibold transition-colors ${
-              selecionado ? 'border-transparent text-white' : 'border-borda bg-superficie text-suave hover:border-senac-300 hover:text-texto'
+            style={{ borderLeftColor: item.cor ?? 'var(--color-senac-700)' }}
+            className={`relative inline-flex shrink-0 items-center gap-2 rounded-r-md rounded-l-sm border border-l-4 px-3.5 py-2 text-sm font-semibold transition-colors ${
+              selecionado ? 'border-transparent text-white' : 'border-borda bg-superficie text-texto hover:bg-superficie-2'
             }`}
           >
             {selecionado && (
               <motion.span
                 layoutId={`chip-${grupo}`}
-                className="absolute inset-0 -z-0 rounded-full shadow-lg"
+                className="absolute -inset-px -left-1 -z-0 rounded-r-md rounded-l-sm"
                 style={{ backgroundColor: item.cor ?? 'var(--color-senac-700)' }}
                 transition={{ type: 'spring', stiffness: 400, damping: 32 }}
               />
@@ -47,7 +48,7 @@ export function ChipTabs({ itens, ativo, aoMudar, grupo, rotuloAcessivel }: Chip
               {item.rotulo}
               {typeof item.contagem === 'number' && (
                 <span
-                  className={`grid min-w-6 place-items-center rounded-full px-1.5 text-xs ${selecionado ? 'bg-white/25' : 'bg-superficie-2'}`}
+                  className={`condensado grid min-w-6 place-items-center rounded-sm px-1.5 text-xs tabular-nums ${selecionado ? 'bg-black/20' : 'bg-superficie-2 text-suave'}`}
                 >
                   {item.contagem}
                 </span>

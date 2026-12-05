@@ -1,4 +1,3 @@
-import { ChevronLeft, ChevronRight } from 'lucide-react'
 
 interface PaginationProps {
   pagina: number
@@ -17,12 +16,12 @@ function sequencia(atual: number, total: number): (number | '…')[] {
 export function Pagination({ pagina, totalPaginas, aoMudar }: PaginationProps) {
   if (totalPaginas <= 1) return null
   const botao =
-    'grid h-10 min-w-10 place-items-center rounded-xl px-3 text-sm font-semibold transition disabled:pointer-events-none disabled:opacity-40'
+    'grid h-10 min-w-10 place-items-center rounded-md px-3 text-sm font-semibold tabular-nums transition disabled:pointer-events-none disabled:opacity-40'
 
   return (
     <nav aria-label="Paginação" className="flex flex-wrap items-center justify-center gap-1.5">
       <button type="button" className={`${botao} hover:bg-superficie-2`} disabled={pagina === 1} onClick={() => aoMudar(pagina - 1)} aria-label="Página anterior">
-        <ChevronLeft className="size-4" />
+        Anterior
       </button>
       {sequencia(pagina, totalPaginas).map((p, i) =>
         p === '…' ? (
@@ -35,14 +34,14 @@ export function Pagination({ pagina, totalPaginas, aoMudar }: PaginationProps) {
             type="button"
             onClick={() => aoMudar(p)}
             aria-current={p === pagina ? 'page' : undefined}
-            className={`${botao} ${p === pagina ? 'bg-senac-700 text-white shadow-md dark:bg-senac-500' : 'hover:bg-superficie-2'}`}
+            className={`${botao} ${p === pagina ? 'bg-senac-700 text-white dark:bg-senac-400 dark:text-senac-950' : 'hover:bg-superficie-2'}`}
           >
             {p}
           </button>
         ),
       )}
       <button type="button" className={`${botao} hover:bg-superficie-2`} disabled={pagina === totalPaginas} onClick={() => aoMudar(pagina + 1)} aria-label="Próxima página">
-        <ChevronRight className="size-4" />
+        Próxima
       </button>
     </nav>
   )
