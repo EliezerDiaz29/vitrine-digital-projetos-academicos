@@ -1,3 +1,4 @@
+/** Cartão de trabalho usado nas listagens. */
 import { Link } from 'react-router-dom'
 import { Eye } from 'lucide-react'
 import { AreaIcon } from '@/components/ui/AreaIcon'
@@ -5,6 +6,7 @@ import { FavoriteButton } from './FavoriteButton'
 import type { Favorito } from '@/contexts/FavoritesContext'
 import { formatarNumero, resumir } from '@/utils/formatters'
 
+// Dados mínimos para montar o cartão.
 export type TrabalhoCardDados = Favorito & { destaque?: boolean; visualizacoes?: number }
 
 /**
@@ -16,11 +18,12 @@ export function TrabalhoCard({ trabalho }: { trabalho: TrabalhoCardDados }) {
   const cor = trabalho.area.cor
 
   return (
-    <article className="group livro relative flex h-full flex-col overflow-hidden border border-borda bg-superficie transition-transform duration-200 hover:-translate-y-1">
+    <article className="group livro relative flex h-full flex-col overflow-hidden border border-borda/70 bg-superficie transition duration-200 hover:-translate-y-1 hover:shadow-elevada">
       {/* Lombada */}
       <span aria-hidden className="absolute inset-y-0 left-0 w-2.5" style={{ backgroundColor: cor }} />
 
       <Link to={`/trabalhos/${trabalho.slug}`} className="flex h-full flex-col pl-2.5" aria-label={`Ver detalhes de ${trabalho.titulo}`}>
+        {/* Capa ou, na falta dela, o ícone sobre a cor da área. */}
         <div className="relative aspect-[16/10] overflow-hidden bg-superficie-2">
           {trabalho.capa ? (
             <img
@@ -46,12 +49,13 @@ export function TrabalhoCard({ trabalho }: { trabalho: TrabalhoCardDados }) {
           )}
         </div>
 
+        {/* Informações do trabalho. */}
         <div className="flex flex-1 flex-col px-5 pt-4 pb-5">
           <p className="flex items-center gap-1.5 text-sm font-medium text-suave">
             <AreaIcon nome={trabalho.area.icone} className="size-4" style={{ color: cor }} />
             {trabalho.area.nome}
           </p>
-          <h3 className="mt-2 line-clamp-2 text-[1.65rem] leading-[1.05] transition-colors group-hover:text-primaria">{trabalho.titulo}</h3>
+          <h3 className="mt-2 line-clamp-2 text-xl leading-snug transition-colors group-hover:text-primaria">{trabalho.titulo}</h3>
           <p className="mt-2 line-clamp-2 text-sm text-suave">{resumir(trabalho.resumo, 140)}</p>
 
           <dl className="mt-auto grid gap-1 border-t border-dashed border-borda pt-3 text-xs text-suave">
@@ -74,6 +78,7 @@ export function TrabalhoCard({ trabalho }: { trabalho: TrabalhoCardDados }) {
         </div>
       </Link>
 
+      {/* Fica fora do link para não aninhar elementos clicáveis. */}
       <div className="absolute top-3 right-3 z-10">
         <FavoriteButton trabalho={trabalho} />
       </div>

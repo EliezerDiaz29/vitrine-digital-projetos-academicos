@@ -4,14 +4,19 @@
 @custom-variant dark (&:where(.dark, .dark *));
 
 /* ------------------------------------------------------------------
- * Tokens de design — paleta Senac (RNF02)
+ * Tokens de design - paleta Senac (RNF02)
  * Cores semânticas apontam para variáveis que mudam com o tema.
  * ------------------------------------------------------------------ */
 @theme {
-  /* Uma única família (Archivo) com eixo de largura: títulos condensados,
-     como os letreiros das lombadas; texto corrido na largura normal. */
-  --font-sans: 'Archivo', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-display: 'Archivo', ui-sans-serif, system-ui, sans-serif;
+  /* Fonte do sistema nos aparelhos Apple (SF Pro) e Inter nos demais. */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+  --font-display: -apple-system, BlinkMacSystemFont, 'Inter', 'Segoe UI', Roboto, sans-serif;
+
+  /* Escala de cantos arredondados usada por todos os componentes. */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1.25rem;
+  --radius-xl: 1.75rem;
 
   /* Azul Senac */
   --color-senac-50: #eef6ff;
@@ -46,11 +51,9 @@
   --color-primaria: var(--c-primaria);
   --color-primaria-contraste: var(--c-primaria-contraste);
 
-  /* Sombras discretas: a profundidade vem das bordas, não de nuvens cinzas. */
-  --shadow-suave: 0 1px 0 rgb(0 42 82 / 0.06);
-  --shadow-elevada: 0 20px 40px -28px rgb(0 42 82 / 0.55);
-
-  --radius-livro: 3px 8px 8px 3px;
+  /* Sombras em duas camadas: contato próximo e luz ambiente. */
+  --shadow-suave: 0 1px 2px rgb(0 26 53 / 0.05), 0 4px 16px -8px rgb(0 26 53 / 0.1);
+  --shadow-elevada: 0 2px 6px rgb(0 26 53 / 0.08), 0 24px 56px -24px rgb(0 26 53 / 0.4);
 
   --animate-flutuar: flutuar 6s ease-in-out infinite;
   --animate-brilho: brilho 2.2s linear infinite;
@@ -85,31 +88,29 @@
   }
 }
 
-/* Papel (fundo), folha (superfície), tinta azul Senac e grafite para o texto. */
+/* Tema claro: névoa (fundo), branco (superfície) e azul Senac como cor de ação. */
 :root {
-  --c-fundo: #f3f5f8;
+  --c-fundo: #f5f5f7;
   --c-superficie: #ffffff;
-  --c-superficie-2: #e9edf2;
-  --c-texto: #16212e;
-  --c-suave: #4e5b6b;
-  --c-borda: #d5dce5;
+  --c-superficie-2: #ebebf0;
+  --c-texto: #1d1d1f;
+  --c-suave: #565a63;
+  --c-borda: #dedee4;
   --c-primaria: #004a8d;
   --c-primaria-contraste: #ffffff;
-  --c-paginas: #f1ede4;
   color-scheme: light;
 }
 
 /* Noite: azul-marinho Senac profundo em vez de preto. */
 .dark {
-  --c-fundo: #061629;
-  --c-superficie: #0b2140;
-  --c-superficie-2: #112b4f;
-  --c-texto: #e9eef5;
-  --c-suave: #9db0c8;
-  --c-borda: #1c3a63;
+  --c-fundo: #050d18;
+  --c-superficie: #0e1a2b;
+  --c-superficie-2: #17263b;
+  --c-texto: #f0f3f8;
+  --c-suave: #9fadc2;
+  --c-borda: #223450;
   --c-primaria: #7db6f2;
   --c-primaria-contraste: #04101f;
-  --c-paginas: #24354d;
   color-scheme: dark;
 }
 
@@ -131,15 +132,14 @@
     line-height: 1.55;
   }
 
-  /* Títulos condensados e pesados, como letreiros de lombada. */
+  /* Títulos com entrelinha curta e letras levemente aproximadas. */
   h1,
   h2,
   h3 {
     @apply font-display;
-    font-stretch: 72%;
-    font-weight: 800;
-    letter-spacing: -0.005em;
-    line-height: 1;
+    font-weight: 700;
+    letter-spacing: -0.028em;
+    line-height: 1.08;
     text-wrap: balance;
   }
 
@@ -180,27 +180,38 @@
   }
 
   .card {
-    @apply rounded-lg border border-borda bg-superficie;
+    @apply rounded-lg border border-borda/70 bg-superficie shadow-suave;
   }
 
-  /* Superfície sólida para barras fixas e painéis sobrepostos. */
+  /* Barra superior do painel administrativo. */
   .vidro {
-    @apply border-b border-borda bg-superficie/95 backdrop-blur;
+    @apply border-b border-borda/70 bg-superficie/80 backdrop-blur-xl;
   }
 
-  /* Texto condensado (letreiro de lombada) para números e rótulos curtos. */
+  /* Vidro fosco das barras flutuantes (menu, barra inferior e busca rápida). */
+  .vidro-flutuante {
+    @apply border border-white/60 bg-superficie/70 shadow-elevada dark:border-white/10;
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+  }
+
+  /* Números e rótulos curtos em destaque. */
   .condensado {
-    font-stretch: 72%;
+    letter-spacing: -0.03em;
   }
 
-  /* Formato de livro: lombada à esquerda e a borda das páginas à direita. */
+  /* Cartões de trabalho e de área: cantos amplos e sombra suave. */
   .livro {
-    border-radius: var(--radius-livro);
-    box-shadow:
-      3px 0 0 -1px var(--c-paginas),
-      3px 0 0 0 var(--c-borda),
-      6px 0 0 -1px var(--c-paginas),
-      6px 0 0 0 var(--c-borda);
+    @apply rounded-lg shadow-suave;
+  }
+
+  /* Manchas de luz azul e laranja usadas no topo da página inicial e no login. */
+  .aurora {
+    background:
+      radial-gradient(60% 70% at 12% 8%, rgb(75 147 230 / 0.55), transparent 70%),
+      radial-gradient(45% 55% at 92% 18%, rgb(247 148 29 / 0.35), transparent 70%),
+      radial-gradient(70% 70% at 60% 110%, rgb(31 111 204 / 0.45), transparent 70%),
+      var(--color-senac-950);
   }
 
   .esqueleto {
@@ -219,7 +230,7 @@
   }
 
   .campo {
-    @apply w-full rounded-md border border-borda bg-superficie px-3.5 py-2.5 text-sm text-texto transition placeholder:text-suave/70 focus:border-primaria focus:ring-2 focus:ring-primaria/20 focus:outline-none disabled:opacity-60;
+    @apply w-full rounded-md border border-borda bg-superficie px-3.5 py-3 text-sm text-texto transition placeholder:text-suave/70 focus:border-primaria focus:ring-2 focus:ring-primaria/20 focus:outline-none disabled:opacity-60;
   }
 
   .campo-erro {

@@ -1,3 +1,4 @@
+/** Link de navegação com destaque animado que acompanha a página atual. */
 import { NavLink } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import type { ReactNode } from 'react'
@@ -11,7 +12,7 @@ interface AnimatedNavLinkProps {
   aoClicar?: () => void
 }
 
-/** Link de navegação com "pílula" ativa que desliza entre os itens (layoutId). */
+/** Link com "pílula" ativa que desliza entre os itens (layoutId). */
 export function AnimatedNavLink({ para, children, grupo, fim, aoClicar }: AnimatedNavLinkProps) {
   return (
     <NavLink
@@ -19,7 +20,7 @@ export function AnimatedNavLink({ para, children, grupo, fim, aoClicar }: Animat
       end={fim}
       onClick={aoClicar}
       className={({ isActive }) =>
-        `relative px-3 py-2 text-[15px] font-medium transition-colors ${isActive ? 'text-texto' : 'text-suave hover:text-texto'}`
+        `relative rounded-full px-4 py-2 text-sm font-medium transition-colors ${isActive ? 'text-texto' : 'text-suave hover:text-texto'}`
       }
     >
       {({ isActive }) => (
@@ -27,11 +28,11 @@ export function AnimatedNavLink({ para, children, grupo, fim, aoClicar }: Animat
           {isActive && (
             <motion.span
               layoutId={`indicador-${grupo}`}
-              className="absolute inset-x-3 -bottom-0.5 h-[3px] rounded-full bg-laranja-500"
+              className="absolute inset-0 rounded-full bg-superficie-2"
               transition={{ type: 'spring', stiffness: 380, damping: 30 }}
             />
           )}
-          {children}
+          <span className="relative">{children}</span>
         </>
       )}
     </NavLink>

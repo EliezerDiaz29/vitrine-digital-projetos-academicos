@@ -1,3 +1,4 @@
+/** Testes dos componentes de trabalho. */
 import { describe, expect, it } from 'vitest'
 import { screen, waitFor, within } from '@testing-library/react'
 import { TrabalhoCard } from './TrabalhoCard'
@@ -9,6 +10,7 @@ import { renderizar } from '@/test/utils'
 import { DETALHE, TRABALHOS } from '@/test/fixtures'
 import { FAVORITOS_KEY } from '@/contexts/FavoritesContext'
 
+// Grupo de casos relacionados.
 describe('TrabalhoCard', () => {
   it('exibe título, área, autores, instituição e link para os detalhes (RF19)', () => {
     renderizar(<TrabalhoCard trabalho={TRABALHOS[0]} />)

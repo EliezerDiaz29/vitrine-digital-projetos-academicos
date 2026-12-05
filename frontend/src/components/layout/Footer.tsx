@@ -1,14 +1,18 @@
+/** Rodapé das páginas públicas. */
 import { Link } from 'react-router-dom'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { Logo } from './Logo'
 import { LINKS_PUBLICOS } from './navegacao'
 import { config } from '@/config'
 
+// Ano calculado uma única vez para o aviso de direitos.
 const ANO_ATUAL = new Date().getFullYear()
 
+// Apresentação, links de navegação, contatos e aviso da LGPD.
 export function Footer() {
   return (
-    <footer className="relative mt-24 overflow-hidden bg-senac-950 text-senac-100">
+    <footer className="relative mt-24 overflow-hidden bg-senac-950 pb-24 text-senac-100 lg:pb-0">
+      {/* Filete laranja no topo do rodapé. */}
       <div aria-hidden className="absolute inset-x-0 top-0 h-1 bg-laranja-500" />
       <div className="container-app relative grid gap-10 py-14 md:grid-cols-2 lg:grid-cols-4">
         <div className="lg:col-span-2">

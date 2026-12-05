@@ -1,5 +1,6 @@
 /* Tipos compartilhados que espelham as respostas da API REST. */
 
+// Valores fixos usados pela API.
 export type Situacao = 'rascunho' | 'publicado' | 'arquivado'
 export type Papel = 'admin' | 'editor'
 export type TipoOrientador = 'responsavel' | 'colaborador'
@@ -7,6 +8,7 @@ export type TipoLink = 'video' | 'repositorio' | 'site' | 'artigo' | 'outro'
 export type Titulacao = 'especialista' | 'mestre' | 'doutor' | 'pos_doutor' | 'outro'
 export type NivelCurso = 'tecnico' | 'graduacao' | 'pos_graduacao' | 'livre'
 
+// Formatos das respostas.
 export interface Meta {
   total: number
   page: number
@@ -23,6 +25,7 @@ export interface Item<T> {
   data: T
 }
 
+// Subárea do conhecimento.
 export interface Subarea {
   id: number
   area_id: number
@@ -31,6 +34,7 @@ export interface Subarea {
   area?: Pick<Area, 'id' | 'nome' | 'cor'>
 }
 
+// Área do conhecimento.
 export interface Area {
   id: number
   nome: string
@@ -43,6 +47,7 @@ export interface Area {
   total_trabalhos?: number
 }
 
+// Edição da mostra.
 export interface Edicao {
   id: number
   nome: string
@@ -59,6 +64,7 @@ export interface Edicao {
   total_publicados?: number
 }
 
+// Instituição de ensino.
 export interface Instituicao {
   id: number
   nome: string
@@ -70,6 +76,7 @@ export interface Instituicao {
   total_trabalhos?: number
 }
 
+// Curso.
 export interface Curso {
   id: number
   nome: string
@@ -79,6 +86,7 @@ export interface Curso {
   total_trabalhos?: number
 }
 
+// Autor.
 export interface Autor {
   id: number
   nome: string
@@ -89,6 +97,7 @@ export interface Autor {
   total_trabalhos?: number
 }
 
+// Professor orientador.
 export interface Orientador {
   id: number
   nome: string
@@ -100,12 +109,14 @@ export interface Orientador {
   total_trabalhos?: number
 }
 
+// Palavra-chave.
 export interface PalavraChave {
   id: number
   termo: string
   total_trabalhos?: number
 }
 
+// Imagem ou documento anexado.
 export interface Arquivo {
   id: number
   trabalho_id: number
@@ -121,6 +132,7 @@ export interface Arquivo {
   miniatura_url: string
 }
 
+// Endereço externo.
 export interface Link {
   id: number
   tipo: TipoLink
@@ -128,6 +140,7 @@ export interface Link {
   url: string
 }
 
+// Imagem de capa.
 export interface Capa {
   url: string
   miniatura_url: string
@@ -135,6 +148,7 @@ export interface Capa {
 }
 
 /** Formato usado nos cards da vitrine. */
+// Trabalho resumido, usado nas listas.
 export interface TrabalhoCard {
   id: number
   titulo: string
@@ -156,6 +170,7 @@ export interface TrabalhoCard {
 }
 
 /** Formato completo da página de detalhes. */
+// Trabalho completo, usado na página de detalhes.
 export interface TrabalhoDetalhe extends Omit<TrabalhoCard, 'autores'> {
   unidade_curricular: string | null
   video_url: string | null
@@ -175,10 +190,12 @@ export interface TrabalhoDetalhe extends Omit<TrabalhoCard, 'autores'> {
   editor?: { id: number; nome: string } | null
 }
 
+// Paginação com a contagem por área.
 export interface MetaTrabalhos extends Meta {
   contagemPorArea: Record<string, number>
 }
 
+// Resposta da página inicial.
 export interface Resumo {
   edicao: Edicao | null
   estatisticas: {
@@ -194,14 +211,33 @@ export interface Resumo {
   recentes: TrabalhoCard[]
 }
 
+// Opções dos filtros da vitrine.
 export interface OpcoesFiltros {
   instituicoes: Pick<Instituicao, 'id' | 'nome' | 'sigla'>[]
   cursos: Pick<Curso, 'id' | 'nome' | 'instituicao_id'>[]
   anos: number[]
 }
 
+/** Autor com trabalhos publicados, como retornado pela API pública. */
+export interface AutorPublico {
+  id: number
+  nome: string
+  total: number
+}
+
+/** Instituição com trabalhos publicados, como retornada pela API pública. */
+export interface InstituicaoPublica {
+  id: number
+  nome: string
+  sigla: string | null
+  total: number
+}
+
+// Parâmetros de pesquisa.
 export interface FiltrosTrabalhos {
   q?: string
+  /** Ids de autores separados por vírgula: traz trabalhos de qualquer um deles. */
+  autores?: string
   area?: string
   edicao?: string
   autor?: string
@@ -215,6 +251,7 @@ export interface FiltrosTrabalhos {
   limit?: number
 }
 
+// Usuário da área restrita.
 export interface Usuario {
   id: number
   nome: string
@@ -225,6 +262,7 @@ export interface Usuario {
   created_at?: string
 }
 
+// Mensagem recebida.
 export interface Contato {
   id: number
   nome: string
@@ -236,6 +274,7 @@ export interface Contato {
   created_at: string
 }
 
+// Indicadores do painel.
 export interface Estatisticas {
   totais: {
     trabalhos: number
@@ -254,6 +293,7 @@ export interface Estatisticas {
   atualizadosRecentemente: TrabalhoCard[]
 }
 
+// Formato dos erros da API.
 export interface ErroApi {
   message: string
   errors?: { field: string; message: string }[]
