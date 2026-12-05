@@ -1,3 +1,5 @@
+/** Base de todos os cadastros simples do painel. */
+import { Atalho } from './Atalho'
 import { useMemo, useState, type ReactNode } from 'react'
 import { Plus } from 'lucide-react'
 import { toast } from 'sonner'
@@ -14,6 +16,7 @@ import { errosDeCampo, mensagemDeErro } from '@/services/api'
 import type { Colecao } from '@/types'
 import { pluralizar } from '@/utils/formatters'
 
+// Valores do formulário indexados pelo nome do campo.
 type Valores = Record<string, unknown>
 
 /** Contrato mínimo de um cliente REST usado pela página (ver recursoRest em adminService). */
@@ -24,6 +27,7 @@ export interface ClienteCrud<T> {
   remover(id: number): Promise<void>
 }
 
+// Descrição de um campo do formulário.
 export interface CampoForm {
   nome: string
   rotulo: string
@@ -37,6 +41,7 @@ export interface CampoForm {
   largo?: boolean
 }
 
+// Configuração completa de uma página de cadastro.
 export interface CrudPageProps<T extends { id: number }> {
   titulo: string
   descricao?: string
@@ -63,6 +68,7 @@ export interface CrudPageProps<T extends { id: number }> {
   aoMudar?: () => void
 }
 
+// A API espera nulo no lugar de texto vazio.
 const vazioParaNull = (valores: Valores) =>
   Object.fromEntries(Object.entries(valores).map(([k, v]) => [k, v === '' ? null : v]))
 
@@ -95,6 +101,7 @@ export function CrudPage<T extends { id: number }>(props: CrudPageProps<T>) {
   } = props
 
   useDocumentTitle(titulo)
+  // Estado da pesquisa, paginação, modal e exclusão.
   const [busca, setBusca] = useState('')
   const q = useDebounce(busca)
   const [pagina, setPagina] = useState(1)
@@ -113,17 +120,21 @@ export function CrudPage<T extends { id: number }>(props: CrudPageProps<T>) {
     setPagina(1)
   }
 
+  // Recarrega a lista quando a pesquisa, a página ou os filtros mudam.
   const { dados, carregando, recarregar } = useAsync(() => recurso.listar({ q, page: pagina, limit: 20, ...parametros }), [q, pagina, chaveParametros])
 
+  // Concordância dos textos conforme o gênero do item.
   const novo = feminino ? 'Nova' : 'Novo'
   const artigo = feminino ? 'a' : 'o'
 
+  // Abre o modal vazio (cadastro) ou preenchido (edição).
   const abrir = (item: T | null) => {
     setEditando(item)
     form.redefinir(item ? (paraFormulario?.(item) ?? { ...valoresIniciais, ...(item as Valores) }) : valoresIniciais)
     setModalAberto(true)
   }
 
+  // Valida, envia à API e mostra os erros por campo.
   const salvar = async (e?: React.FormEvent) => {
     e?.preventDefault()
     if (!form.validarTudo()) return
@@ -144,6 +155,7 @@ export function CrudPage<T extends { id: number }>(props: CrudPageProps<T>) {
     }
   }
 
+  // Exclui o item confirmado.
   const excluir = async () => {
     if (!excluindo) return
     setSalvando(true)
@@ -161,18 +173,22 @@ export function CrudPage<T extends { id: number }>(props: CrudPageProps<T>) {
     }
   }
 
+  // Acrescenta a coluna de ações às colunas configuradas.
   const todasColunas = useMemo<Coluna<T>[]>(() => {
     const acoes = (item: T): Acao[] => [...(acoesExtras?.(item) ?? []), ...(podeEscrever ? [acaoEditar(() => abrir(item)), acaoExcluir(() => setExcluindo(item))] : [])]
     return [...colunas, { chave: '__acoes', titulo: '', className: 'w-px', render: (item) => <RowActions acoes={acoes(item)} /> }]
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [colunas, podeEscrever, acoesExtras])
 
+  // Escolhe o controle de formulário conforme o tipo do campo.
   const renderCampo = (c: CampoForm) => {
     const props = { label: c.rotulo, obrigatorio: c.obrigatorio, placeholder: c.placeholder, ajuda: c.ajuda }
     const comum = form.campo(c.nome)
     switch (c.tipo) {
+      // Texto longo.
       case 'textarea':
         return <Textarea {...props} {...comum} rows={4} />
+      // Lista de opções.
       case 'select':
         return (
           <Select {...props} {...comum} value={String(form.valores[c.nome] ?? '')}>
@@ -184,8 +200,10 @@ export function CrudPage<T extends { id: number }>(props: CrudPageProps<T>) {
             ))}
           </Select>
         )
+      // Liga e desliga.
       case 'switch':
         return <Switch rotulo={c.rotulo} descricao={c.descricao} ativo={!!form.valores[c.nome]} aoMudar={(v) => form.definir(c.nome, v)} />
+      // Seletor de cor com o código ao lado.
       case 'color':
         return (
           <div>
@@ -202,6 +220,7 @@ export function CrudPage<T extends { id: number }>(props: CrudPageProps<T>) {
             </div>
           </div>
         )
+      // Campos de linha única.
       default:
         return <Input {...props} {...comum} type={c.tipo ?? 'text'} value={String(form.valores[c.nome] ?? '')} />
     }
@@ -211,7 +230,7 @@ export function CrudPage<T extends { id: number }>(props: CrudPageProps<T>) {
     <>
       <AdminPageHeader
         titulo={titulo}
-        descricao={dados ? `${pluralizar(dados.meta.total, singular.toLowerCase(), plural.toLowerCase())}${descricao ? ` · ${descricao}` : ''}` : descricao}
+        descricao={dados ? `${pluralizar(dados.meta.total, singular.toLowerCase(), plural.toLowerCase())}${descricao ? `, ${descricao}` : ''}` : descricao}
         acoes={
           podeEscrever && (
             <Button icone={<Plus className="size-4" />} onClick={() => abrir(null)}>
@@ -221,11 +240,13 @@ export function CrudPage<T extends { id: number }>(props: CrudPageProps<T>) {
         }
       />
 
+      {/* Pesquisa e filtros. */}
       <div className="mb-4 flex flex-col gap-3 md:flex-row">
-        <SearchInput valor={busca} aoMudar={setBusca} className="flex-1" placeholder={`Pesquisar ${plural.toLowerCase()}…`} aria-label={`Pesquisar ${plural.toLowerCase()}`} />
+        <SearchInput dica={<Atalho tecla="K" />} aria-keyshortcuts="Control+K" valor={busca} aoMudar={setBusca} className="flex-1" placeholder={`Pesquisar ${plural.toLowerCase()}…`} aria-label={`Pesquisar ${plural.toLowerCase()}`} />
         {filtrosExtras}
       </div>
 
+      {/* Tabela de resultados. */}
       <DataTable
         rotuloAcessivel={`Lista de ${plural.toLowerCase()}`}
         colunas={todasColunas}
@@ -247,6 +268,7 @@ export function CrudPage<T extends { id: number }>(props: CrudPageProps<T>) {
         </div>
       )}
 
+      {/* Formulário de cadastro e edição. */}
       <Modal
         aberto={modalAberto}
         aoFechar={() => setModalAberto(false)}
@@ -269,10 +291,12 @@ export function CrudPage<T extends { id: number }>(props: CrudPageProps<T>) {
               {renderCampo(c)}
             </div>
           ))}
+          {/* Botão invisível que permite enviar com Enter. */}
           <button type="submit" className="hidden" aria-hidden tabIndex={-1} />
         </form>
       </Modal>
 
+      {/* Confirmação de exclusão. */}
       <ConfirmDialog
         aberto={!!excluindo}
         titulo={`Excluir ${singular.toLowerCase()}?`}

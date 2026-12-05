@@ -1,3 +1,4 @@
+/** Testes dos favoritos. */
 import { describe, expect, it } from 'vitest'
 import { act, renderHook } from '@testing-library/react'
 import type { ReactNode } from 'react'
@@ -6,6 +7,7 @@ import { TRABALHOS } from '@/test/fixtures'
 
 const wrapper = ({ children }: { children: ReactNode }) => <FavoritesProvider>{children}</FavoritesProvider>
 
+// Inclusão, remoção e persistência.
 describe('FavoritesContext', () => {
   it('começa vazio', () => {
     const { result } = renderHook(() => useFavoritos(), { wrapper })

@@ -1,3 +1,4 @@
+/** Testes do contexto de autenticação. */
 import { describe, expect, it } from 'vitest'
 import { act, renderHook, waitFor } from '@testing-library/react'
 import type { ReactNode } from 'react'
@@ -6,6 +7,7 @@ import { TOKEN_KEY } from '@/services/api'
 
 const wrapper = ({ children }: { children: ReactNode }) => <AuthProvider>{children}</AuthProvider>
 
+// Login, sessão salva e encerramento.
 describe('AuthContext', () => {
   it('sem token salvo, começa deslogado e sem verificação pendente', () => {
     const { result } = renderHook(() => useAuth(), { wrapper })

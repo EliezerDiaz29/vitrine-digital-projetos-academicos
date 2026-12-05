@@ -1,3 +1,5 @@
+/** Listagem dos trabalhos no painel, com filtros e ações rápidas. */
+import { Atalho } from '@/components/admin/Atalho'
 import { useEffect, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { Eye, Plus, Star } from 'lucide-react'
@@ -18,6 +20,7 @@ import { mensagemDeErro } from '@/services/api'
 import type { FiltrosTrabalhos, Situacao, TrabalhoCard } from '@/types'
 import { formatarNumero, pluralizar } from '@/utils/formatters'
 
+// Situações e suas cores.
 const SITUACOES: { valor: Situacao; rotulo: string }[] = [
   { valor: 'publicado', rotulo: 'Publicado' },
   { valor: 'rascunho', rotulo: 'Rascunho' },
@@ -30,31 +33,37 @@ const CORES_SITUACAO: Record<Situacao, string> = {
   arquivado: 'border-red-200 bg-red-50 text-red-700 dark:border-red-500/30 dark:bg-red-500/10 dark:text-red-300',
 }
 
-/** Gerenciamento de trabalhos: lista, filtros, publicação/arquivamento e exclusão (RF32–RF35). */
+/** Gerenciamento de trabalhos: lista, filtros, publicação/arquivamento e exclusão (RF32-RF35). */
+// Filtros ficam na URL para poder voltar à mesma busca.
 export default function TrabalhosAdmin() {
   useDocumentTitle('Trabalhos')
   const navigate = useNavigate()
   const { temPapel } = useAuth()
   const { filtros, atualizar } = useFiltrosUrl(['q', 'situacao', 'area', 'edicao', 'page'] as const)
+  // Pesquisa com pequeno atraso e estado da exclusão.
   const [busca, setBusca] = useState(filtros.q)
   const buscaAtrasada = useDebounce(busca)
   const [excluindo, setExcluindo] = useState<TrabalhoCard | null>(null)
   const [processando, setProcessando] = useState(false)
 
+  // Envia o texto pesquisado para a URL.
   useEffect(() => {
     if (buscaAtrasada !== filtros.q) atualizar({ q: buscaAtrasada })
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [buscaAtrasada])
 
+  // Consulta à API e opções dos filtros.
   const consulta = { ...filtros, page: Number(filtros.page) || 1, limit: 10 } as FiltrosTrabalhos
   const { dados, carregando, setDados, recarregar } = useAsync(() => adminService.trabalhos.listar(consulta), [JSON.stringify(consulta)])
   const apoio = useAsync(() => Promise.all([publicService.areas(), adminService.edicoes.listar()]), [])
   const [areas, edicoes] = apoio.dados ?? [[], null]
 
+  // Altera uma linha localmente, sem recarregar a lista.
   const atualizarLinha = (id: number, campos: Partial<TrabalhoCard>) =>
     setDados((atual) => (atual ? { ...atual, data: atual.data.map((t) => (t.id === id ? { ...t, ...campos } : t)) } : atual))
 
   // Atualização parcial via PATCH (situação e destaque) com atualização otimista.
+  // Muda situação ou destaque na hora e desfaz se a API falhar.
   const alterar = async (t: TrabalhoCard, campos: { situacao?: Situacao; destaque?: boolean }) => {
     const anterior = { situacao: t.situacao, destaque: t.destaque }
     atualizarLinha(t.id, campos)
@@ -68,6 +77,7 @@ export default function TrabalhosAdmin() {
     }
   }
 
+  // Exclui o trabalho confirmado.
   const excluir = async () => {
     if (!excluindo) return
     setProcessando(true)
@@ -83,6 +93,7 @@ export default function TrabalhosAdmin() {
     }
   }
 
+  // Definição das colunas da tabela.
   const colunas: Coluna<TrabalhoCard>[] = [
     {
       chave: 'titulo',
@@ -90,7 +101,7 @@ export default function TrabalhosAdmin() {
       render: (t) => (
         <div className="flex min-w-64 items-center gap-3">
           {t.capa ? (
-            <img src={t.capa.miniatura_url} alt="" className="h-11 w-16 shrink-0 rounded-lg object-cover" />
+            <img src={t.capa.miniatura_url} alt="" className="h-11 w-16 shrink-0 rounded-sm object-cover" />
           ) : (
             <span className="h-11 w-16 shrink-0 rounded-lg" style={{ backgroundColor: t.area.cor }} />
           )}
@@ -99,7 +110,7 @@ export default function TrabalhosAdmin() {
               {t.titulo}
             </Link>
             <p className="line-clamp-1 text-xs text-suave">
-              {t.edicao.nome} · {t.autores.map((a) => a.nome).join(', ')}
+              {t.edicao.nome}, {t.autores.map((a) => a.nome).join(', ')}
             </p>
           </div>
         </div>
@@ -159,18 +170,22 @@ export default function TrabalhosAdmin() {
 
   return (
     <>
+      {/* Título e botão de novo trabalho. */}
       <AdminPageHeader
         titulo="Trabalhos"
         descricao={dados ? pluralizar(dados.meta.total, 'trabalho cadastrado', 'trabalhos cadastrados') : 'Gerencie os trabalhos da vitrine.'}
         acoes={
           <Link to="/admin/trabalhos/novo">
-            <Button icone={<Plus className="size-4" />}>Novo trabalho</Button>
+            <Button icone={<Plus className="size-4" />} aria-keyshortcuts="Control+I">
+              Novo trabalho <Atalho tecla="I" />
+            </Button>
           </Link>
         }
       />
 
+      {/* Pesquisa e filtros. */}
       <div className="mb-4 flex flex-col gap-3 lg:flex-row">
-        <SearchInput valor={busca} aoMudar={setBusca} className="flex-1" placeholder="Pesquisar por título, autor, palavra-chave…" aria-label="Pesquisar trabalhos" />
+        <SearchInput dica={<Atalho tecla="K" />} aria-keyshortcuts="Control+K" valor={busca} aoMudar={setBusca} className="flex-1" placeholder="Pesquisar por título, autor, palavra-chave…" aria-label="Pesquisar trabalhos" />
         <div className="grid grid-cols-3 gap-3 lg:flex">
           <select value={filtros.situacao} onChange={(e) => atualizar({ situacao: e.target.value })} className="campo h-11 lg:w-40" aria-label="Filtrar por situação">
             <option value="">Todas situações</option>
@@ -199,6 +214,7 @@ export default function TrabalhosAdmin() {
         </div>
       </div>
 
+      {/* Resultados. */}
       <DataTable
         rotuloAcessivel="Lista de trabalhos"
         colunas={colunas}
@@ -211,7 +227,9 @@ export default function TrabalhosAdmin() {
             descricao="Ajuste os filtros ou cadastre um novo trabalho."
             acao={
               <Link to="/admin/trabalhos/novo">
-                <Button icone={<Plus className="size-4" />}>Novo trabalho</Button>
+                <Button icone={<Plus className="size-4" />} aria-keyshortcuts="Control+I">
+              Novo trabalho <Atalho tecla="I" />
+            </Button>
               </Link>
             }
           />
@@ -224,6 +242,7 @@ export default function TrabalhosAdmin() {
         </div>
       )}
 
+      {/* Confirmação de exclusão. */}
       <ConfirmDialog
         aberto={!!excluindo}
         titulo="Excluir trabalho?"

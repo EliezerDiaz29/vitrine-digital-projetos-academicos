@@ -1,7 +1,9 @@
+/** Cliente HTTP e tratamento de erros. */
 import axios, { AxiosError } from 'axios'
 import { config } from '@/config'
 import type { ErroApi } from '@/types'
 
+// Chave do token no navegador.
 export const TOKEN_KEY = 'vitrine:token'
 
 /** Instância do axios apontando para a API REST (VITE_API_URL). */
@@ -22,7 +24,7 @@ api.interceptors.response.use(
   (response) => response,
   (error: AxiosError) => {
     const url = error.config?.url ?? ''
-    if (error.response?.status === 401 && !url.includes('/sessoes')) {
+    if (error.response?.status === 401 && url !== '/sessoes') {
       window.dispatchEvent(new CustomEvent('auth:expirada'))
     }
     return Promise.reject(error)

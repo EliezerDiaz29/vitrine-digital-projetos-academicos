@@ -1,3 +1,4 @@
+import { Atalho } from '@/components/admin/Atalho'
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Archive, CircleCheck, Eye, FolderKanban, Mail, PencilLine, Plus, Users } from 'lucide-react'
@@ -11,6 +12,7 @@ import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { adminService } from '@/services/adminService'
 import { formatarData, formatarNumero } from '@/utils/formatters'
 
+// Cumprimento conforme o horário.
 function saudacao() {
   const hora = new Date().getHours()
   if (hora < 12) return 'Bom dia'
@@ -22,6 +24,7 @@ function saudacao() {
 export default function Dashboard() {
   useDocumentTitle('Painel administrativo')
   const { usuario, temPapel } = useAuth()
+  // Indicadores buscados ao abrir a página.
   const { dados, carregando, erro, recarregar } = useAsync(() => adminService.estatisticas(), [])
   const totais = dados?.totais
 
@@ -32,13 +35,16 @@ export default function Dashboard() {
         descricao="Acompanhe os indicadores da vitrine e gerencie os trabalhos publicados."
         acoes={
           <Link to="/admin/trabalhos/novo">
-            <Button icone={<Plus className="size-4" />}>Novo trabalho</Button>
+            <Button icone={<Plus className="size-4" />} aria-keyshortcuts="Control+I">
+              Novo trabalho <Atalho tecla="I" />
+            </Button>
           </Link>
         }
       />
 
       {erro && !dados && <EmptyState titulo="Não foi possível carregar os indicadores" descricao={erro} acao={<Button onClick={recarregar}>Tentar novamente</Button>} />}
 
+      {/* Cartões com os totais principais. */}
       <div className="grid grid-cols-2 gap-4 xl:grid-cols-4">
         {carregando && !totais ? (
           Array.from({ length: 4 }, (_, i) => <Skeleton key={i} className="h-24 rounded-lg" />)
@@ -52,6 +58,7 @@ export default function Dashboard() {
         ) : null}
       </div>
 
+      {/* Gráficos e listas. */}
       {dados && (
         <div className="mt-6 grid gap-6 xl:grid-cols-3 [&>*]:min-w-0">
           <section className="card p-6 xl:col-span-2">
@@ -103,11 +110,11 @@ export default function Dashboard() {
               {dados.atualizadosRecentemente.map((t, i) => (
                 <motion.li key={t.id} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.05 }}>
                   <Link to={`/admin/trabalhos/${t.id}/editar`} className="flex items-center gap-4 py-3 transition hover:opacity-80">
-                    {t.capa && <img src={t.capa.miniatura_url} alt="" className="h-12 w-16 shrink-0 rounded-lg object-cover" />}
+                    {t.capa && <img src={t.capa.miniatura_url} alt="" className="h-12 w-16 shrink-0 rounded-sm object-cover" />}
                     <div className="min-w-0 flex-1">
                       <p className="truncate font-semibold">{t.titulo}</p>
                       <p className="text-xs text-suave">
-                        {t.area.nome} · atualizado em {formatarData(t.updated_at, { dateStyle: 'short', timeStyle: 'short' })}
+                        {t.area.nome}, atualizado em {formatarData(t.updated_at, { dateStyle: 'short', timeStyle: 'short' })}
                       </p>
                     </div>
                     <StatusBadge situacao={t.situacao} />

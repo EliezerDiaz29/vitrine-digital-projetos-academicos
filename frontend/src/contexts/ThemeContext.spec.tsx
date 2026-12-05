@@ -1,3 +1,4 @@
+/** Testes do tema. */
 import { describe, expect, it } from 'vitest'
 import { act, render, renderHook, screen } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -7,6 +8,7 @@ import { ThemeToggle } from '@/components/ui/ThemeToggle'
 
 const wrapper = ({ children }: { children: ReactNode }) => <ThemeProvider>{children}</ThemeProvider>
 
+// Alternância e persistência.
 describe('ThemeContext', () => {
   it('usa o tema claro por padrão (preferência do sistema = claro)', () => {
     const { result } = renderHook(() => useTheme(), { wrapper })
