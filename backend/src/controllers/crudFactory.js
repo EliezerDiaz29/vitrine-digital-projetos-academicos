@@ -19,7 +19,7 @@ const pick = (obj, fields) =>
  * @param {Function} [options.filters]     (query) => objeto where adicional.
  * @param {Function} [options.prepare]     (dados, { registro, req }) => dados ajustados antes de salvar.
  * @param {Function} [options.afterSave]   (registro, { req }) => efeitos após salvar.
- * @param {Function} [options.beforeDestroy] (registro) => validações antes de excluir.
+ * @param {Function} [options.beforeDestroy] (registro, { req }) => validações antes de excluir.
  * @param {string}   options.label         Nome amigável para mensagens.
  * @param {boolean}  [options.feminino]    Concordância das mensagens ("encontrada").
  */
@@ -84,7 +84,7 @@ export default function crudFactory(Model, options) {
 
     async destroy(req, res) {
       const registro = await buscar(req.params.id);
-      await beforeDestroy(registro);
+      await beforeDestroy(registro, { req });
       await registro.destroy();
       noContent(res);
     },

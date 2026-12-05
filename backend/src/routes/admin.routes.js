@@ -11,6 +11,11 @@ import InstituicaoController from '../controllers/InstituicaoController.js';
 import CursoController from '../controllers/CursoController.js';
 import AutorController from '../controllers/AutorController.js';
 import OrientadorController from '../controllers/OrientadorController.js';
+import UsuarioController from '../controllers/UsuarioController.js';
+import PalavraChaveController from '../controllers/PalavraChaveController.js';
+import ContatoController from '../controllers/ContatoController.js';
+import EstatisticaController from '../controllers/EstatisticaController.js';
+import { usuarioCreateRules, usuarioUpdateRules } from '../validators/usuarioValidator.js';
 import {
   areaRules,
   subareaRules,
@@ -19,6 +24,8 @@ import {
   cursoRules,
   autorRules,
   orientadorRules,
+  palavraChaveRules,
+  contatoPatchRules,
 } from '../validators/catalogoValidator.js';
 
 const router = Router();
@@ -28,6 +35,9 @@ router.use(autenticar);
 
 const admin = autorizar('admin');
 const equipe = autorizar('admin', 'editor');
+
+// Indicadores do painel (RF41).
+router.get('/estatisticas', equipe, EstatisticaController.index);
 
 // Trabalhos — editores cadastram, editam e publicam; somente admin exclui (RN09).
 router.get('/trabalhos', equipe, TrabalhoController.index);
@@ -42,11 +52,11 @@ router.delete('/trabalhos/:id', admin, validate(idParam), TrabalhoController.des
  * Leitura liberada para toda a equipe (necessária nos formulários);
  * escrita restrita aos papéis informados.
  */
-function recurso(caminho, controller, rules, escrita = admin) {
-  router.get(caminho, equipe, controller.index);
-  router.get(`${caminho}/:id`, equipe, validate(idParam), controller.show);
+function recurso(caminho, controller, rules, escrita = admin, { leitura = equipe, updateRules = rules } = {}) {
+  router.get(caminho, leitura, controller.index);
+  router.get(`${caminho}/:id`, leitura, validate(idParam), controller.show);
   router.post(caminho, escrita, validate(rules), controller.store);
-  router.put(`${caminho}/:id`, escrita, validate([...idParam, ...rules]), controller.update);
+  router.put(`${caminho}/:id`, escrita, validate([...idParam, ...updateRules]), controller.update);
   router.delete(`${caminho}/:id`, escrita, validate(idParam), controller.destroy);
 }
 
@@ -62,5 +72,15 @@ recurso('/cursos', CursoController, cursoRules);
 // Autores e orientadores — toda a equipe pode cadastrar ao montar um trabalho (RF38).
 recurso('/autores', AutorController, autorRules, equipe);
 recurso('/orientadores', OrientadorController, orientadorRules, equipe);
+recurso('/palavras-chave', PalavraChaveController, palavraChaveRules, equipe);
+
+// Usuários — somente administradores, inclusive para leitura.
+recurso('/usuarios', UsuarioController, usuarioCreateRules, admin, { leitura: admin, updateRules: usuarioUpdateRules });
+
+// Mensagens de contato — somente administradores.
+router.get('/contatos', admin, ContatoController.index);
+router.get('/contatos/:id', admin, validate(idParam), ContatoController.show);
+router.patch('/contatos/:id', admin, validate([...idParam, ...contatoPatchRules]), ContatoController.patch);
+router.delete('/contatos/:id', admin, validate(idParam), ContatoController.destroy);
 
 export default router;

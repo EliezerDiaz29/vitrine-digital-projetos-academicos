@@ -60,3 +60,9 @@ export const orientadorRules = [
     .withMessage('Titulação inválida.'),
   opcional('instituicao_id').isInt({ min: 1 }).withMessage('Instituição inválida.').toInt(),
 ];
+
+export const palavraChaveRules = [
+  body('termo').trim().isLength({ min: 2, max: 80 }).withMessage('O termo deve ter entre 2 e 80 caracteres.'),
+];
+
+export const contatoPatchRules = [body('lida').isBoolean().withMessage('Informe se a mensagem foi lida.').toBoolean()];
