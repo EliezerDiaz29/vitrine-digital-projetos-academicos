@@ -1,3 +1,4 @@
+/** Configuração dos testes do backend. */
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
@@ -11,6 +12,7 @@ export default defineConfig({
     testTimeout: 20000,
     hookTimeout: 120000,
     include: ['tests/**/*.spec.js'],
+    // Relatório de cobertura sobre o código da aplicação.
     coverage: {
       provider: 'v8',
       include: ['src/**/*.js'],

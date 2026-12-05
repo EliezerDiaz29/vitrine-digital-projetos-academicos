@@ -1,8 +1,11 @@
+/** Trabalho acadêmico, a entidade central da vitrine. */
 import { Model, DataTypes } from 'sequelize';
 
+// Ciclo de vida do trabalho.
 export const SITUACOES = ['rascunho', 'publicado', 'arquivado'];
 
 export default class Trabalho extends Model {
+  // Colunas da tabela "trabalhos".
   static init(sequelize) {
     return super.init(
       {
@@ -32,6 +35,7 @@ export default class Trabalho extends Model {
           // RN07 / RN08 / RN12: somente trabalhos publicados são públicos.
           publicados: { where: { situacao: 'publicado' } },
         },
+        // Registra a data na primeira vez em que o trabalho é publicado.
         hooks: {
           beforeSave(trabalho) {
             if (trabalho.changed('situacao') && trabalho.situacao === 'publicado' && !trabalho.publicado_em) {
@@ -43,6 +47,7 @@ export default class Trabalho extends Model {
     );
   }
 
+  // Relacionamentos com cadastros, pessoas, palavras-chave, arquivos e links.
   static associate(models) {
     this.belongsTo(models.Edicao, { as: 'edicao', foreignKey: 'edicao_id' });
     this.belongsTo(models.Area, { as: 'area', foreignKey: 'area_id' });

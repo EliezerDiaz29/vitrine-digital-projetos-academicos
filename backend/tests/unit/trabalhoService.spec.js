@@ -1,3 +1,4 @@
+/** Testes unitários das regras de negócio dos trabalhos. */
 import { describe, it, expect } from 'vitest';
 import { validarRegrasDeNegocio, LIMITES } from '../../src/services/trabalhoService.js';
 
@@ -14,6 +15,7 @@ const erros = (dados) => {
   }
 };
 
+// Grupo de casos relacionados.
 describe('Regras de negócio do trabalho', () => {
   it('aceita 1 a 5 autores e 1 responsável com até 3 colaboradores', () => {
     expect(erros({ autores: [1], orientadores: [responsavel] })).toEqual([]);

@@ -1,3 +1,4 @@
+/** Testes do cadastro, edição, publicação e exclusão de trabalhos. */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { api, BASE, tokenDe, bearer, unico } from '../helpers.js';
 import { Trabalho, Edicao, Area, Subarea, Curso, Autor, Orientador, Link, TrabalhoAutor } from '../../src/models/index.js';
@@ -12,6 +13,7 @@ const vitrineContem = async (slug) => {
   return res.status === 200;
 };
 
+// Prepara os dados antes dos casos.
 beforeAll(async () => {
   admin = await tokenDe('admin');
   editor = await tokenDe('editor');
@@ -26,6 +28,7 @@ beforeAll(async () => {
   base = { edicao, area, subarea, curso, autores, orientadores };
 });
 
+// Limpa o que os casos criaram.
 afterAll(async () => {
   await Trabalho.destroy({ where: { id: criados } });
 });
@@ -56,6 +59,7 @@ const criar = async (extra, token = admin) => {
   return res;
 };
 
+// Grupo de casos relacionados.
 describe('Cadastro de trabalhos (RF32, CA08)', () => {
   it('cria o trabalho com todos os vínculos e responde 201 + Location', async () => {
     const res = await criar();
@@ -149,6 +153,7 @@ describe('Cadastro de trabalhos (RF32, CA08)', () => {
   });
 });
 
+// Grupo de casos relacionados.
 describe('Edição de trabalhos (RF33, CA09)', () => {
   it('atualiza dados e substitui autores, orientadores, palavras e links', async () => {
     const { body } = await criar();
@@ -190,6 +195,7 @@ describe('Edição de trabalhos (RF33, CA09)', () => {
   });
 });
 
+// Grupo de casos relacionados.
 describe('Situação e destaque via PATCH (RF35, CA10)', () => {
   it('publicado aparece na vitrine; rascunho e arquivado somem (RN07, RN08)', async () => {
     const { body } = await criar();
@@ -227,6 +233,7 @@ describe('Situação e destaque via PATCH (RF35, CA10)', () => {
   });
 });
 
+// Grupo de casos relacionados.
 describe('Listagem administrativa', () => {
   it('lista todas as situações e filtra por situação e busca', async () => {
     const todos = await api().get(`${BASE}/admin/trabalhos?limit=100`).set(bearer(editor));
@@ -248,6 +255,7 @@ describe('Listagem administrativa', () => {
   });
 });
 
+// Grupo de casos relacionados.
 describe('Exclusão de trabalhos (RF34, RN09)', () => {
   it('editor não pode excluir (403)', async () => {
     const { body } = await criar();

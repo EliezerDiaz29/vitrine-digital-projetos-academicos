@@ -1,6 +1,8 @@
+/** Ligação entre trabalho e orientador, com o tipo de participação. */
 import { Model, DataTypes } from 'sequelize';
 
 export default class TrabalhoOrientador extends Model {
+  // Responsável ou colaborador.
   static init(sequelize) {
     return super.init(
       {

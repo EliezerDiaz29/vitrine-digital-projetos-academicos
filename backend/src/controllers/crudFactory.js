@@ -1,8 +1,10 @@
+/** Fábrica de controllers para os cadastros simples da área administrativa. */
 import { Op } from 'sequelize';
 import AppError from '../utils/AppError.js';
 import { parsePagination, paginationMeta } from '../utils/pagination.js';
 import { ok, created, noContent } from '../utils/http.js';
 
+// Mantém apenas os campos permitidos e converte texto vazio em nulo.
 const pick = (obj, fields) =>
   Object.fromEntries(fields.filter((f) => obj[f] !== undefined).map((f) => [f, obj[f] === '' ? null : obj[f]]));
 
@@ -24,6 +26,7 @@ const pick = (obj, fields) =>
  * @param {boolean}  [options.feminino]    Concordância das mensagens ("encontrada").
  */
 export default function crudFactory(Model, options) {
+  // Valores padrão das opções.
   const {
     fields,
     searchFields = ['nome'],
@@ -38,6 +41,7 @@ export default function crudFactory(Model, options) {
     feminino = false,
   } = options;
 
+  // Busca por id ou responde 404 com a mensagem no gênero correto.
   const buscar = async (id) => {
     const registro = await Model.findByPk(id, { include: include(), attributes: attributes?.() });
     if (!registro) throw AppError.notFound(`${label} não encontrad${feminino ? 'a' : 'o'}.`);
@@ -45,6 +49,7 @@ export default function crudFactory(Model, options) {
   };
 
   return {
+    // Listagem paginada, com pesquisa em ?q= e filtros próprios do recurso.
     async index(req, res) {
       const paginacao = parsePagination(req.query, { defaultLimit: 100, maxLimit: 500 });
       const where = { ...filters(req.query) };
@@ -63,10 +68,12 @@ export default function crudFactory(Model, options) {
       ok(res, rows, paginationMeta(count, paginacao));
     },
 
+    // Detalhe de um registro.
     async show(req, res) {
       ok(res, await buscar(req.params.id));
     },
 
+    // Cadastro, com ganchos antes e depois de salvar.
     async store(req, res) {
       const dados = await prepare(pick(req.body, fields), { req });
       const registro = await Model.create(dados);
@@ -74,6 +81,7 @@ export default function crudFactory(Model, options) {
       created(res, `${req.baseUrl}${req.path.replace(/\/$/, '')}/${registro.id}`, await buscar(registro.id));
     },
 
+    // Atualização de um registro existente.
     async update(req, res) {
       const registro = await buscar(req.params.id);
       const dados = await prepare(pick(req.body, fields), { registro, req });
@@ -82,6 +90,7 @@ export default function crudFactory(Model, options) {
       ok(res, await buscar(registro.id));
     },
 
+    // Exclusão, após as validações específicas.
     async destroy(req, res) {
       const registro = await buscar(req.params.id);
       await beforeDestroy(registro, { req });

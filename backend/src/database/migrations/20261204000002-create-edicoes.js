@@ -1,5 +1,6 @@
-/** Edições da mostra de trabalhos (RF42–RF47). */
+/** Edições da mostra de trabalhos (RF42-RF47). */
 export default {
+  // Cria a tabela "edicoes" com colunas, chaves e restrições.
   async up(queryInterface, Sequelize) {
     await queryInterface.createTable('edicoes', {
       id: { type: Sequelize.INTEGER.UNSIGNED, autoIncrement: true, primaryKey: true },
@@ -18,6 +19,7 @@ export default {
     await queryInterface.addIndex('edicoes', ['ano']);
   },
 
+  // Desfaz a migration removendo a tabela "edicoes".
   async down(queryInterface) {
     await queryInterface.dropTable('edicoes');
   },

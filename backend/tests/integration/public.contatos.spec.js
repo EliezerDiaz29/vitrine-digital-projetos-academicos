@@ -1,3 +1,4 @@
+/** Testes do formulário público de contato. */
 import { describe, it, expect, afterAll } from 'vitest';
 import { api, BASE } from '../helpers.js';
 import { Contato } from '../../src/models/index.js';
@@ -10,7 +11,9 @@ const valido = {
   consentimento_lgpd: true,
 };
 
+// Grupo de casos relacionados.
 describe('POST /public/contatos', () => {
+  // Limpa o que os casos criaram.
   afterAll(async () => {
     await Contato.destroy({ where: { email: valido.email } });
   });

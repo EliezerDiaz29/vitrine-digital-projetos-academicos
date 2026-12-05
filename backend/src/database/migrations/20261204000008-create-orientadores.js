@@ -1,5 +1,6 @@
 /** Professores orientadores (RF22, RF38, RN06, RN14). */
 export default {
+  // Cria a tabela "orientadores" com colunas, chaves e restrições.
   async up(queryInterface, Sequelize) {
     await queryInterface.createTable('orientadores', {
       id: { type: Sequelize.INTEGER.UNSIGNED, autoIncrement: true, primaryKey: true },
@@ -22,6 +23,7 @@ export default {
     await queryInterface.addIndex('orientadores', ['nome']);
   },
 
+  // Desfaz a migration removendo a tabela "orientadores".
   async down(queryInterface) {
     await queryInterface.dropTable('orientadores');
   },

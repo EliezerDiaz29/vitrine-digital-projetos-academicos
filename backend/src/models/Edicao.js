@@ -1,6 +1,8 @@
+/** Edição da mostra de projetos. */
 import { Model, DataTypes } from 'sequelize';
 
 export default class Edicao extends Model {
+  // Colunas da tabela "edicoes"; "ativa" indica a edição atual.
   static init(sequelize) {
     return super.init(
       {
@@ -18,6 +20,7 @@ export default class Edicao extends Model {
     );
   }
 
+  // Uma edição reúne vários trabalhos.
   static associate(models) {
     this.hasMany(models.Trabalho, { as: 'trabalhos', foreignKey: 'edicao_id' });
   }

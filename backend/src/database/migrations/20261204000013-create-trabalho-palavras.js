@@ -1,5 +1,6 @@
 /** Relação N:N entre trabalhos e palavras-chave. */
 export default {
+  // Cria a tabela "trabalho_palavras" com colunas, chaves e restrições.
   async up(queryInterface, Sequelize) {
     await queryInterface.createTable('trabalho_palavras', {
       trabalho_id: { ...{
@@ -21,6 +22,7 @@ export default {
     });
   },
 
+  // Desfaz a migration removendo a tabela "trabalho_palavras".
   async down(queryInterface) {
     await queryInterface.dropTable('trabalho_palavras');
   },

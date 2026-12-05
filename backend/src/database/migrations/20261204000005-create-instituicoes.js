@@ -1,5 +1,6 @@
 /** Instituições de ensino (RF23, RF37). */
 export default {
+  // Cria a tabela "instituicoes" com colunas, chaves e restrições.
   async up(queryInterface, Sequelize) {
     await queryInterface.createTable('instituicoes', {
       id: { type: Sequelize.INTEGER.UNSIGNED, autoIncrement: true, primaryKey: true },
@@ -13,6 +14,7 @@ export default {
     });
   },
 
+  // Desfaz a migration removendo a tabela "instituicoes".
   async down(queryInterface) {
     await queryInterface.dropTable('instituicoes');
   },

@@ -1,5 +1,6 @@
 /** Usuários da área administrativa (administradores e editores). */
 export default {
+  // Cria a tabela "usuarios" com colunas, chaves e restrições.
   async up(queryInterface, Sequelize) {
     await queryInterface.createTable('usuarios', {
       id: { type: Sequelize.INTEGER.UNSIGNED, autoIncrement: true, primaryKey: true },
@@ -18,6 +19,7 @@ export default {
     });
   },
 
+  // Desfaz a migration removendo a tabela "usuarios".
   async down(queryInterface) {
     await queryInterface.dropTable('usuarios');
   },

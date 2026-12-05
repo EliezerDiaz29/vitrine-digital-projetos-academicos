@@ -1,6 +1,8 @@
+/** Estudante ou pessoa autora de trabalhos. */
 import { Model, DataTypes } from 'sequelize';
 
 export default class Autor extends Model {
+  // Colunas da tabela "autores".
   static init(sequelize) {
     return super.init(
       {
@@ -12,6 +14,7 @@ export default class Autor extends Model {
     );
   }
 
+  // Pertence a um curso e participa de vários trabalhos.
   static associate(models) {
     this.belongsTo(models.Curso, { as: 'curso', foreignKey: 'curso_id' });
     this.belongsToMany(models.Trabalho, {

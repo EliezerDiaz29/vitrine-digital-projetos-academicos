@@ -1,8 +1,10 @@
+/** Cadastro das edições da mostra (RF42, RF43). */
 import { Op } from 'sequelize';
 import { sequelize, Edicao } from '../models/index.js';
 import crudFactory from './crudFactory.js';
 import { uniqueSlug } from '../utils/slugify.js';
 
+// Cada edição informa o total de trabalhos e quantos estão publicados.
 export default crudFactory(Edicao, {
   label: 'Edição',
   feminino: true,

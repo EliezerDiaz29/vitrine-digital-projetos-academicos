@@ -1,10 +1,13 @@
+/** Regras de validação dos cadastros auxiliares. */
 import { body } from 'express-validator';
 
+// Regras reaproveitadas: nome obrigatório e campos que aceitam nulo.
 const nome = (max = 120) =>
   body('nome').trim().isLength({ min: 2, max }).withMessage(`O nome deve ter entre 2 e ${max} caracteres.`);
 
 const opcional = (campo) => body(campo).optional({ values: 'null' });
 
+// Áreas e subáreas.
 export const areaRules = [
   nome(),
   opcional('descricao').isString().isLength({ max: 2000 }).withMessage('Descrição muito longa.'),
@@ -14,6 +17,7 @@ export const areaRules = [
 
 export const subareaRules = [nome(), body('area_id').isInt({ min: 1 }).withMessage('Selecione a área.').toInt()];
 
+// Edições: o término não pode ser anterior ao início.
 export const edicaoRules = [
   nome(),
   body('ano').isInt({ min: 2000, max: 2100 }).withMessage('Ano inválido.').toInt(),
@@ -29,9 +33,11 @@ export const edicaoRules = [
   opcional('ativa').isBoolean().toBoolean(),
 ];
 
+// E-mail opcional.
 const email = () =>
   body('email').optional({ values: 'falsy' }).trim().isEmail().withMessage('E-mail inválido.');
 
+// Instituições e cursos.
 export const instituicaoRules = [
   nome(180),
   opcional('sigla').isString().isLength({ max: 30 }).withMessage('Sigla muito longa.'),
@@ -46,6 +52,7 @@ export const cursoRules = [
   opcional('nivel').isIn(['tecnico', 'graduacao', 'pos_graduacao', 'livre']).withMessage('Nível inválido.'),
 ];
 
+// Autores, orientadores e palavras-chave.
 export const autorRules = [
   nome(160),
   email(),
@@ -65,4 +72,5 @@ export const palavraChaveRules = [
   body('termo').trim().isLength({ min: 2, max: 80 }).withMessage('O termo deve ter entre 2 e 80 caracteres.'),
 ];
 
+// Mensagens: somente a marcação de leitura.
 export const contatoPatchRules = [body('lida').isBoolean().withMessage('Informe se a mensagem foi lida.').toBoolean()];

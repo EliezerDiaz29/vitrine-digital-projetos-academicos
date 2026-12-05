@@ -19,6 +19,7 @@ const PASTA = (id) => `trabalhos/${id}`;
  * não-rascunho, gravando os arquivos em UPLOAD_DIR e os registros na tabela.
  */
 export default {
+  // Insere os registros no banco.
   async up(queryInterface) {
     const agora = new Date();
     const registros = [];
@@ -78,6 +79,7 @@ export default {
     );
   },
 
+  // Remove os registros inseridos por este seeder.
   async down(queryInterface) {
     await queryInterface.bulkDelete('arquivos', null, {});
     await Promise.all(

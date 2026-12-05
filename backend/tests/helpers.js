@@ -1,8 +1,10 @@
+/** Funções de apoio aos testes de integração. */
 import request from 'supertest';
 import app from '../src/app.js';
 import { Usuario } from '../src/models/index.js';
 import { gerarToken } from '../src/utils/jwt.js';
 
+// Cliente HTTP ligado à aplicação, sem abrir porta.
 export const api = () => request(app);
 
 export const BASE = '/api/v1';

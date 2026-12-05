@@ -1,3 +1,4 @@
+/** Testes dos cadastros auxiliares da área administrativa. */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { Op } from 'sequelize';
 import { api, BASE, tokenDe, bearer, unico } from '../helpers.js';
@@ -7,11 +8,13 @@ let admin;
 let editor;
 const sufixo = unico();
 
+// Prepara os dados antes dos casos.
 beforeAll(async () => {
   admin = await tokenDe('admin');
   editor = await tokenDe('editor');
 });
 
+// Limpa o que os casos criaram.
 afterAll(async () => {
   const like = { [Op.like]: `%${sufixo}%` };
   await Autor.destroy({ where: { nome: like } });
@@ -30,6 +33,7 @@ const req = (token = admin) => ({
   del: (url) => api().delete(`${BASE}/admin${url}`).set(bearer(token)),
 });
 
+// Grupo de casos relacionados.
 describe('Áreas e subáreas (RF36)', () => {
   let areaId;
 
@@ -91,6 +95,7 @@ describe('Áreas e subáreas (RF36)', () => {
   });
 });
 
+// Grupo de casos relacionados.
 describe('Edições (RF42, RF43, CA11)', () => {
   it('cadastra nova edição que fica disponível para associação de trabalhos', async () => {
     const res = await req().post('/edicoes', { nome: `Edição Teste ${sufixo}`, ano: 2027, tema: 'Futuro' });
@@ -136,6 +141,7 @@ describe('Edições (RF42, RF43, CA11)', () => {
   });
 });
 
+// Grupo de casos relacionados.
 describe('Instituições e cursos (RF37)', () => {
   let instituicaoId;
 
@@ -177,6 +183,7 @@ describe('Instituições e cursos (RF37)', () => {
   });
 });
 
+// Grupo de casos relacionados.
 describe('Autores, orientadores e palavras-chave (RF38)', () => {
   it('editor cadastra e edita autor', async () => {
     const curso = await Curso.findOne();

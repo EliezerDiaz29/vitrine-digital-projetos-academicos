@@ -1,6 +1,8 @@
+/** Ligação entre trabalho e autor, guardando a ordem de autoria. */
 import { Model, DataTypes } from 'sequelize';
 
 export default class TrabalhoAutor extends Model {
+  // Chave primária composta.
   static init(sequelize) {
     return super.init(
       {
@@ -12,6 +14,7 @@ export default class TrabalhoAutor extends Model {
     );
   }
 
+  // Permite carregar o autor a partir do vínculo.
   static associate(models) {
     this.belongsTo(models.Autor, { as: 'autor', foreignKey: 'autor_id' });
   }

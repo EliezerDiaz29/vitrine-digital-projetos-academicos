@@ -1,3 +1,4 @@
+/** Envio, otimização e remoção de imagens e PDFs. */
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import crypto from 'node:crypto';
@@ -10,19 +11,23 @@ import AppError from '../utils/AppError.js';
 // Sem cache de arquivos no libvips: evita travar arquivos no Windows (EBUSY ao excluir).
 sharp.cache(false);
 
+// Larguras, em pixels, da imagem principal e da miniatura.
 const LARGURA_MAXIMA = 1600;
 const LARGURA_MINIATURA = 480;
 
+// Cada trabalho tem sua pasta e os arquivos recebem nomes aleatórios.
 const pastaDoTrabalho = (trabalhoId) => path.join('trabalhos', String(trabalhoId));
 const absoluto = (relativo) => path.join(env.upload.dir, relativo);
 const nomeAleatorio = () => crypto.randomUUID();
 
+// Cria a pasta de destino se ainda não existir.
 async function garantirPasta(relativo) {
   await fs.mkdir(absoluto(relativo), { recursive: true });
 }
 
 /** Redimensiona e converte para WebP, gerando também uma miniatura. */
 export async function otimizarImagem(buffer, destinoRelativo) {
+  // Lê os metadados para recusar conteúdo que não seja imagem; rotate() corrige fotos de celular.
   let imagem;
   try {
     imagem = sharp(buffer, { animated: false }).rotate();
@@ -30,6 +35,7 @@ export async function otimizarImagem(buffer, destinoRelativo) {
   } catch {
     throw AppError.badRequest('Imagem inválida ou corrompida.');
   }
+  // Gera a versão grande e a miniatura em WebP.
   const nome = nomeAleatorio();
   const caminho = path.join(destinoRelativo, `${nome}.webp`);
   const miniatura = path.join(destinoRelativo, `${nome}-thumb.webp`);
@@ -48,6 +54,7 @@ export async function otimizarImagem(buffer, destinoRelativo) {
   return { caminho, miniatura, tamanho: info.size, mime_type: 'image/webp' };
 }
 
+// Grava o PDF depois de conferir o conteúdo.
 async function salvarPdf(buffer, destinoRelativo) {
   // Confere a assinatura real do arquivo, não apenas o mimetype informado.
   if (buffer.subarray(0, 5).toString() !== '%PDF-') {
@@ -58,6 +65,7 @@ async function salvarPdf(buffer, destinoRelativo) {
   return { caminho, miniatura: null, tamanho: buffer.length, mime_type: 'application/pdf' };
 }
 
+// Tentativas extras de exclusão por causa de bloqueios do Windows.
 const OPCOES_RM = { force: true, maxRetries: 5, retryDelay: 100 };
 
 /** Remove os arquivos físicos. Falhas são registradas, mas não interrompem a operação. */
@@ -72,12 +80,14 @@ async function removerFisico(arquivo) {
   }
 }
 
+// Garante que o trabalho existe.
 async function buscarTrabalho(trabalhoId) {
   const trabalho = await Trabalho.findByPk(trabalhoId, { attributes: ['id', 'titulo'] });
   if (!trabalho) throw AppError.notFound('Trabalho não encontrado.');
   return trabalho;
 }
 
+// Imagens e documentos na ordem de exibição.
 export async function listar(trabalhoId) {
   await buscarTrabalho(trabalhoId);
   return Arquivo.findAll({ where: { trabalho_id: trabalhoId }, order: [['tipo', 'ASC'], ['ordem', 'ASC'], ['id', 'ASC']] });
@@ -88,6 +98,7 @@ export async function enviar(trabalhoId, arquivos, { legenda, texto_alternativo 
   const trabalho = await buscarTrabalho(trabalhoId);
   if (!arquivos?.length) throw AppError.badRequest('Nenhum arquivo enviado.');
 
+  // Os novos arquivos entram no fim da ordenação.
   const pasta = pastaDoTrabalho(trabalho.id);
   await garantirPasta(pasta);
 
@@ -110,18 +121,21 @@ export async function enviar(trabalhoId, arquivos, { legenda, texto_alternativo 
       });
     }
     return await Arquivo.bulkCreate(gravados);
+  // Desfaz as gravações em disco quando algo falha no meio do lote.
   } catch (error) {
     await Promise.all(gravados.map(removerFisico));
     throw error;
   }
 }
 
+// Só encontra o arquivo se ele pertencer ao trabalho informado.
 async function buscarArquivo(trabalhoId, arquivoId) {
   const arquivo = await Arquivo.findOne({ where: { id: arquivoId, trabalho_id: trabalhoId } });
   if (!arquivo) throw AppError.notFound('Arquivo não encontrado.');
   return arquivo;
 }
 
+// Altera apenas os metadados editáveis.
 export async function atualizar(trabalhoId, arquivoId, dados) {
   const arquivo = await buscarArquivo(trabalhoId, arquivoId);
   const campos = {};
@@ -132,6 +146,7 @@ export async function atualizar(trabalhoId, arquivoId, dados) {
   return arquivo;
 }
 
+// Apaga do banco e do disco.
 export async function remover(trabalhoId, arquivoId) {
   const arquivo = await buscarArquivo(trabalhoId, arquivoId);
   await arquivo.destroy();

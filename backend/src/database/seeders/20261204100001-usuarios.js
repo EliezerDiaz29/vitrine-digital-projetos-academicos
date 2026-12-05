@@ -1,8 +1,9 @@
 import bcrypt from 'bcryptjs';
 import { USUARIOS } from '../seed-data/dados.js';
 
-/** Usuários de demonstração (senhas com hash bcrypt — RNF05). */
+/** Usuários de demonstração (senhas com hash bcrypt - RNF05). */
 export default {
+  // Insere os registros no banco.
   async up(queryInterface) {
     const agora = new Date();
     const registros = await Promise.all(
@@ -17,6 +18,7 @@ export default {
     await queryInterface.bulkInsert('usuarios', registros);
   },
 
+  // Remove os registros inseridos por este seeder.
   async down(queryInterface) {
     await queryInterface.bulkDelete('usuarios', { id: USUARIOS.map((u) => u.id) });
   },

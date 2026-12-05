@@ -1,5 +1,6 @@
 /** Cursos ofertados pelas instituições (RN01). */
 export default {
+  // Cria a tabela "cursos" com colunas, chaves e restrições.
   async up(queryInterface, Sequelize) {
     await queryInterface.createTable('cursos', {
       id: { type: Sequelize.INTEGER.UNSIGNED, autoIncrement: true, primaryKey: true },
@@ -22,6 +23,7 @@ export default {
     await queryInterface.addIndex('cursos', ['instituicao_id', 'nome'], { unique: true });
   },
 
+  // Desfaz a migration removendo a tabela "cursos".
   async down(queryInterface) {
     await queryInterface.dropTable('cursos');
   },

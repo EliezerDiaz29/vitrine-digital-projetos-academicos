@@ -1,7 +1,9 @@
+/** Testes dos indicadores do painel. */
 import { describe, it, expect } from 'vitest';
 import { api, BASE, tokenDe, bearer } from '../helpers.js';
 import { Trabalho, Contato } from '../../src/models/index.js';
 
+// Grupo de casos relacionados.
 describe('GET /admin/estatisticas (RF41)', () => {
   it('apresenta totais coerentes com o banco de dados', async () => {
     const res = await api().get(`${BASE}/admin/estatisticas`).set(bearer(await tokenDe('editor')));

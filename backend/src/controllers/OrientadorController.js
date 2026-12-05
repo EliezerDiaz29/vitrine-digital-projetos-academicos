@@ -1,6 +1,8 @@
+/** Cadastro de professores orientadores (RF38). */
 import { sequelize, Orientador, Instituicao } from '../models/index.js';
 import crudFactory from './crudFactory.js';
 
+// Inclui a instituição e a quantidade de trabalhos orientados.
 export default crudFactory(Orientador, {
   label: 'Orientador',
   fields: ['nome', 'email', 'titulacao', 'instituicao_id'],

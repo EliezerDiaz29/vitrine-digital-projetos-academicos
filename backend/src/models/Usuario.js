@@ -1,6 +1,8 @@
+/** Usuário da área restrita (administrador ou editor). */
 import { Model, DataTypes } from 'sequelize';
 import bcrypt from 'bcryptjs';
 
+// Custo do bcrypt.
 const SALT_ROUNDS = 10;
 
 /** Gera o hash quando uma nova senha foi informada (evita refazer o hash da mesma senha). */
@@ -51,14 +53,17 @@ export default class Usuario extends Model {
     );
   }
 
+  // Trabalhos cadastrados pelo usuário.
   static associate(models) {
     this.hasMany(models.Trabalho, { as: 'trabalhosCriados', foreignKey: 'criado_por' });
   }
 
+  // Compara a senha informada com o hash salvo.
   verificarSenha(senha) {
     return bcrypt.compare(senha, this.senha_hash);
   }
 
+  // Nunca envia a senha nem o hash nas respostas.
   toJSON() {
     const { senha_hash, senha, ...dados } = this.get();
     return dados;

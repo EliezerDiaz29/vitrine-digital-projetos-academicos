@@ -1,6 +1,8 @@
+/** Palavra-chave usada para classificar e pesquisar trabalhos. */
 import { Model, DataTypes } from 'sequelize';
 
 export default class PalavraChave extends Model {
+  // O termo é sempre gravado em minúsculas e sem espaços nas pontas.
   static init(sequelize) {
     return super.init(
       {
@@ -17,6 +19,7 @@ export default class PalavraChave extends Model {
     );
   }
 
+  // Relação de muitos para muitos com os trabalhos.
   static associate(models) {
     this.belongsToMany(models.Trabalho, {
       through: models.TrabalhoPalavra,

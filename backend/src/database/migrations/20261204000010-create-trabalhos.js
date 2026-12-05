@@ -1,5 +1,6 @@
-/** Trabalhos acadêmicos — entidade central do sistema (RN01–RN03, RN07, RN10). */
+/** Trabalhos acadêmicos - entidade central do sistema (RN01-RN03, RN07, RN10). */
 export default {
+  // Cria a tabela "trabalhos" com colunas, chaves e restrições.
   async up(queryInterface, Sequelize) {
     await queryInterface.createTable('trabalhos', {
       id: { type: Sequelize.INTEGER.UNSIGNED, autoIncrement: true, primaryKey: true },
@@ -75,6 +76,7 @@ export default {
     await queryInterface.addIndex('trabalhos', ['titulo']);
   },
 
+  // Desfaz a migration removendo a tabela "trabalhos".
   async down(queryInterface) {
     await queryInterface.dropTable('trabalhos');
   },

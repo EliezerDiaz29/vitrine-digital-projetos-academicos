@@ -1,5 +1,7 @@
+/** Regras de validação dos usuários. */
 import { body } from 'express-validator';
 
+// Política de senha.
 const senha = (campo) =>
   campo
     .isLength({ min: 8 })
@@ -9,6 +11,7 @@ const senha = (campo) =>
     .matches(/\d/)
     .withMessage('A senha deve conter números.');
 
+// Campos comuns ao cadastro e à edição.
 const base = [
   body('nome').trim().isLength({ min: 3, max: 120 }).withMessage('O nome deve ter entre 3 e 120 caracteres.'),
   body('email').trim().isEmail().withMessage('E-mail inválido.'),
@@ -16,5 +19,6 @@ const base = [
   body('ativo').optional().isBoolean().toBoolean(),
 ];
 
+// A senha é obrigatória só no cadastro.
 export const usuarioCreateRules = [...base, senha(body('senha'))];
 export const usuarioUpdateRules = [...base, senha(body('senha').optional({ values: 'falsy' }))];

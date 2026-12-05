@@ -1,5 +1,6 @@
 /** Autores (estudantes) dos trabalhos (RF38, RN05). */
 export default {
+  // Cria a tabela "autores" com colunas, chaves e restrições.
   async up(queryInterface, Sequelize) {
     await queryInterface.createTable('autores', {
       id: { type: Sequelize.INTEGER.UNSIGNED, autoIncrement: true, primaryKey: true },
@@ -18,6 +19,7 @@ export default {
     await queryInterface.addIndex('autores', ['nome']);
   },
 
+  // Desfaz a migration removendo a tabela "autores".
   async down(queryInterface) {
     await queryInterface.dropTable('autores');
   },

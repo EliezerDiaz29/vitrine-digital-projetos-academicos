@@ -1,3 +1,4 @@
+/** Testes unitários do tratador central de erros. */
 import { describe, it, expect, vi } from 'vitest';
 import multer from 'multer';
 import errorHandler from '../../src/middlewares/errorHandler.js';
@@ -9,6 +10,7 @@ const executar = (erro) => {
   return { status: res.status.mock.calls[0][0], body: res.json.mock.calls[0][0] };
 };
 
+// Grupo de casos relacionados.
 describe('errorHandler (RNF13)', () => {
   it('repassa status e mensagem de AppError', () => {
     const { status, body } = executar(AppError.unprocessable('Dados inválidos.', [{ field: 'x', message: 'y' }]));

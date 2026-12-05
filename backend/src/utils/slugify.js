@@ -1,4 +1,4 @@
-/** Converte um texto em slug: "Robótica & IA" → "robotica-ia". */
+/** Converte um texto em slug: "Robótica & IA" vira "robotica-ia". */
 export default function slugify(text) {
   return String(text ?? '')
     .normalize('NFD')

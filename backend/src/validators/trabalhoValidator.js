@@ -1,9 +1,12 @@
+/** Regras de formato dos trabalhos; as regras de negócio ficam no serviço. */
 import { body } from 'express-validator';
 import { SITUACOES } from '../models/Trabalho.js';
 import { TIPOS_LINK } from '../models/Link.js';
 
+// Permite cadastrar até o ano seguinte.
 const anoAtual = new Date().getFullYear();
 
+// Cadastro e substituição completa.
 export const trabalhoRules = [
   body('titulo').trim().isLength({ min: 5, max: 255 }).withMessage('O título deve ter entre 5 e 255 caracteres.'),
   body('resumo').trim().isLength({ min: 20 }).withMessage('O resumo deve ter ao menos 20 caracteres.'),
@@ -32,6 +35,7 @@ export const trabalhoRules = [
   body('links.*.tipo').optional().isIn(TIPOS_LINK).withMessage('Tipo de link inválido.'),
 ];
 
+// Atualização parcial: situação e destaque.
 export const patchTrabalhoRules = [
   body().custom((b) => b && (b.situacao !== undefined || b.destaque !== undefined)).withMessage('Informe "situacao" e/ou "destaque".'),
   body('situacao').optional().isIn(SITUACOES).withMessage('Situação inválida.'),

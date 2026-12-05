@@ -1,7 +1,9 @@
+/** Cadastro das áreas do conhecimento (RF36). */
 import { sequelize, Area, Subarea } from '../models/index.js';
 import crudFactory from './crudFactory.js';
 import { uniqueSlug } from '../utils/slugify.js';
 
+// Cada área traz suas subáreas e o total de trabalhos.
 export default crudFactory(Area, {
   label: 'Área',
   feminino: true,

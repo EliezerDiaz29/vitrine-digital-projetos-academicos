@@ -8,6 +8,7 @@ import AppError from '../utils/AppError.js';
 export default function validate(rules) {
   return [
     ...rules,
+    // Último passo da cadeia: reúne as falhas, uma por campo.
     (req, res, next) => {
       const result = validationResult(req);
       if (result.isEmpty()) return next();

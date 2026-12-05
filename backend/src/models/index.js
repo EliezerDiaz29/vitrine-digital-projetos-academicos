@@ -1,3 +1,4 @@
+/** Inicializa todos os models e seus relacionamentos. */
 import sequelize from '../config/sequelize.js';
 import Usuario from './Usuario.js';
 import Edicao from './Edicao.js';
@@ -16,6 +17,7 @@ import Arquivo from './Arquivo.js';
 import Link from './Link.js';
 import Contato from './Contato.js';
 
+// Lista completa de models.
 const models = {
   Usuario,
   Edicao,
@@ -35,9 +37,11 @@ const models = {
   Contato,
 };
 
+// Primeiro define todos; só depois cria as associações.
 Object.values(models).forEach((model) => model.init(sequelize));
 Object.values(models).forEach((model) => model.associate?.(models));
 
+// Exportação nomeada para uso nos serviços e controllers.
 export {
   sequelize,
   Usuario,

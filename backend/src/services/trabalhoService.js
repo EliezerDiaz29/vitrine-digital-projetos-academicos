@@ -1,3 +1,4 @@
+/** Regras de negócio e persistência dos trabalhos na área administrativa. */
 import {
   sequelize,
   Trabalho,
@@ -20,11 +21,13 @@ import { montarFiltros, includesCard, hidratarCards, ORDENACOES } from './trabal
 import { includesDetalhe, formatarDetalhe } from './publicService.js';
 import { removerPastaDoTrabalho } from './arquivoService.js';
 
+// Quantidades máximas definidas pelas regras de negócio.
 export const LIMITES = {
   MAX_AUTORES: 5, // RN04
   MAX_COLABORADORES: 3, // RN14
 };
 
+// Verifica se não há itens repetidos.
 const unicos = (lista) => new Set(lista).size === lista.length;
 
 /**
@@ -96,9 +99,11 @@ async function validarReferencias(dados, transaction) {
   return { curso };
 }
 
+// Regrava autores, orientadores, palavras-chave e links dentro da mesma transação.
 async function sincronizarVinculos(trabalho, dados, transaction) {
   const trabalho_id = trabalho.id;
 
+  // A posição na lista define a ordem de autoria.
   await TrabalhoAutor.destroy({ where: { trabalho_id }, transaction });
   await TrabalhoAutor.bulkCreate(
     dados.autores.map((autor_id, index) => ({ trabalho_id, autor_id: Number(autor_id), ordem: index + 1 })),
@@ -125,6 +130,7 @@ async function sincronizarVinculos(trabalho, dados, transaction) {
   }
   await trabalho.setPalavrasChave(palavras, { transaction });
 
+  // Links só são substituídos quando o campo é enviado.
   if (Array.isArray(dados.links)) {
     await Link.destroy({ where: { trabalho_id }, transaction });
     await Link.bulkCreate(
@@ -134,6 +140,7 @@ async function sincronizarVinculos(trabalho, dados, transaction) {
   }
 }
 
+// Converte o corpo da requisição nas colunas do trabalho.
 const camposBasicos = (dados, curso) => ({
   titulo: dados.titulo.trim(),
   resumo: dados.resumo.trim(),
@@ -150,6 +157,7 @@ const camposBasicos = (dados, curso) => ({
   instituicao_id: curso.instituicao_id,
 });
 
+// Detalhe completo, incluindo quem criou e quem editou.
 export async function obterTrabalhoAdmin(id) {
   const trabalho = await Trabalho.findByPk(id, {
     include: [
@@ -162,6 +170,7 @@ export async function obterTrabalhoAdmin(id) {
   return formatarDetalhe(trabalho);
 }
 
+// Valida, grava em transação e devolve o registro completo (RF33).
 export async function criarTrabalho(dados, usuario) {
   validarRegrasDeNegocio(dados);
   const id = await sequelize.transaction(async (transaction) => {
@@ -181,6 +190,7 @@ export async function criarTrabalho(dados, usuario) {
   return obterTrabalhoAdmin(id);
 }
 
+// Substitui os dados do trabalho; o slug muda junto com o título (RF34).
 export async function atualizarTrabalho(id, dados, usuario) {
   const trabalho = await Trabalho.findByPk(id);
   if (!trabalho) throw AppError.notFound('Trabalho não encontrado.');
@@ -214,6 +224,7 @@ export async function atualizarParcial(id, dados, usuario) {
   };
 }
 
+// Remove o trabalho e a pasta de arquivos.
 export async function excluirTrabalho(id) {
   const trabalho = await Trabalho.findByPk(id);
   if (!trabalho) throw AppError.notFound('Trabalho não encontrado.');
@@ -222,6 +233,7 @@ export async function excluirTrabalho(id) {
   return trabalho;
 }
 
+// Listagem de todas as situações para a equipe.
 export async function listarTrabalhosAdmin(query) {
   const paginacao = parsePagination(query, { defaultLimit: 10, maxLimit: 100 });
   const where = await montarFiltros(query, { publico: false });

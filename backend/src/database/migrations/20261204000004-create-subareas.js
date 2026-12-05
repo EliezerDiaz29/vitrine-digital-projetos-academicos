@@ -1,5 +1,6 @@
 /** Subáreas do conhecimento, sempre vinculadas a uma área (RF24). */
 export default {
+  // Cria a tabela "subareas" com colunas, chaves e restrições.
   async up(queryInterface, Sequelize) {
     await queryInterface.createTable('subareas', {
       id: { type: Sequelize.INTEGER.UNSIGNED, autoIncrement: true, primaryKey: true },
@@ -18,6 +19,7 @@ export default {
     await queryInterface.addIndex('subareas', ['area_id', 'slug'], { unique: true });
   },
 
+  // Desfaz a migration removendo a tabela "subareas".
   async down(queryInterface) {
     await queryInterface.dropTable('subareas');
   },

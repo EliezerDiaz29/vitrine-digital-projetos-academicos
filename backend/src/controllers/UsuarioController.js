@@ -2,7 +2,8 @@ import { Usuario } from '../models/index.js';
 import crudFactory from './crudFactory.js';
 import AppError from '../utils/AppError.js';
 
-/** Gerenciamento de usuários — exclusivo de administradores. */
+/** Gerenciamento de usuários - exclusivo de administradores. */
+// Senha vazia na edição significa manter a atual.
 export default crudFactory(Usuario, {
   label: 'Usuário',
   fields: ['nome', 'email', 'senha', 'papel', 'ativo'],
@@ -18,6 +19,7 @@ export default crudFactory(Usuario, {
     }
     return dados;
   },
+  // Protege a própria conta e o último administrador.
   async beforeDestroy(registro, { req }) {
     if (registro.id === req.usuario.id) throw AppError.unprocessable('Você não pode excluir o seu próprio usuário.');
     if (registro.papel === 'admin' && (await Usuario.count({ where: { papel: 'admin' } })) <= 1) {

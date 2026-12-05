@@ -1,6 +1,8 @@
+/** Subdivisão de uma área do conhecimento. */
 import { Model, DataTypes } from 'sequelize';
 
 export default class Subarea extends Model {
+  // Colunas da tabela "subareas".
   static init(sequelize) {
     return super.init(
       {
@@ -12,6 +14,7 @@ export default class Subarea extends Model {
     );
   }
 
+  // Pertence a uma área.
   static associate(models) {
     this.belongsTo(models.Area, { as: 'area', foreignKey: 'area_id' });
     this.hasMany(models.Trabalho, { as: 'trabalhos', foreignKey: 'subarea_id' });

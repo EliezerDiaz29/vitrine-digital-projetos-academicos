@@ -1,6 +1,8 @@
+/** Professor orientador. */
 import { Model, DataTypes } from 'sequelize';
 
 export default class Orientador extends Model {
+  // Colunas da tabela "orientadores".
   static init(sequelize) {
     return super.init(
       {
@@ -13,6 +15,7 @@ export default class Orientador extends Model {
     );
   }
 
+  // Pertence a uma instituição e orienta vários trabalhos.
   static associate(models) {
     this.belongsTo(models.Instituicao, { as: 'instituicao', foreignKey: 'instituicao_id' });
     this.belongsToMany(models.Trabalho, {

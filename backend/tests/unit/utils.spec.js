@@ -1,8 +1,10 @@
+/** Testes unitários das funções utilitárias. */
 import { describe, it, expect } from 'vitest';
 import slugify from '../../src/utils/slugify.js';
 import { parsePagination, paginationMeta } from '../../src/utils/pagination.js';
 import AppError from '../../src/utils/AppError.js';
 
+// Grupo de casos relacionados.
 describe('slugify', () => {
   it('remove acentos, símbolos e espaços', () => {
     expect(slugify('Robótica & Inteligência Artificial!')).toBe('robotica-inteligencia-artificial');
@@ -14,6 +16,7 @@ describe('slugify', () => {
   });
 });
 
+// Grupo de casos relacionados.
 describe('paginação', () => {
   it('usa valores padrão quando a query está vazia', () => {
     expect(parsePagination({})).toEqual({ page: 1, limit: 12, offset: 0 });
@@ -30,6 +33,7 @@ describe('paginação', () => {
   });
 });
 
+// Grupo de casos relacionados.
 describe('AppError', () => {
   it('cria erros com o status HTTP adequado', () => {
     expect(AppError.notFound().statusCode).toBe(404);

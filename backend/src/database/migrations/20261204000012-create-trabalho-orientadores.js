@@ -1,5 +1,6 @@
 /** Relação N:N entre trabalhos e orientadores (RN06; RN14: 1 responsável + até 3 colaboradores). */
 export default {
+  // Cria a tabela "trabalho_orientadores" com colunas, chaves e restrições.
   async up(queryInterface, Sequelize) {
     await queryInterface.createTable('trabalho_orientadores', {
       trabalho_id: { ...{
@@ -26,6 +27,7 @@ export default {
     });
   },
 
+  // Desfaz a migration removendo a tabela "trabalho_orientadores".
   async down(queryInterface) {
     await queryInterface.dropTable('trabalho_orientadores');
   },

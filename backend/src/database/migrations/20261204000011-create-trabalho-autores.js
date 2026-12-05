@@ -1,5 +1,6 @@
 /** Relação N:N entre trabalhos e autores (RN04: máx. 5 por trabalho; RN05). */
 export default {
+  // Cria a tabela "trabalho_autores" com colunas, chaves e restrições.
   async up(queryInterface, Sequelize) {
     await queryInterface.createTable('trabalho_autores', {
       trabalho_id: { ...{
@@ -22,6 +23,7 @@ export default {
     });
   },
 
+  // Desfaz a migration removendo a tabela "trabalho_autores".
   async down(queryInterface) {
     await queryInterface.dropTable('trabalho_autores');
   },

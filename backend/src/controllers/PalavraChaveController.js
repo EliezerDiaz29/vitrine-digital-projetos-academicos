@@ -1,6 +1,8 @@
+/** Cadastro de palavras-chave. */
 import { sequelize, PalavraChave } from '../models/index.js';
 import crudFactory from './crudFactory.js';
 
+// Ordenadas pelo termo, com a quantidade de trabalhos que usam cada uma.
 export default crudFactory(PalavraChave, {
   label: 'Palavra-chave',
   feminino: true,

@@ -1,5 +1,6 @@
-/** Áreas do conhecimento (RF04, RF09–RF11). */
+/** Áreas do conhecimento (RF04, RF09-RF11). */
 export default {
+  // Cria a tabela "areas" com colunas, chaves e restrições.
   async up(queryInterface, Sequelize) {
     await queryInterface.createTable('areas', {
       id: { type: Sequelize.INTEGER.UNSIGNED, autoIncrement: true, primaryKey: true },
@@ -13,6 +14,7 @@ export default {
     });
   },
 
+  // Desfaz a migration removendo a tabela "areas".
   async down(queryInterface) {
     await queryInterface.dropTable('areas');
   },

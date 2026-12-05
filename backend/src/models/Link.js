@@ -1,8 +1,11 @@
+/** Endereços externos de um trabalho (vídeo, repositório, artigo). */
 import { Model, DataTypes } from 'sequelize';
 
+// Tipos aceitos, usados também na validação.
 export const TIPOS_LINK = ['video', 'repositorio', 'site', 'artigo', 'outro'];
 
 export default class Link extends Model {
+  // Colunas da tabela "links".
   static init(sequelize) {
     return super.init(
       {
@@ -15,6 +18,7 @@ export default class Link extends Model {
     );
   }
 
+  // Cada link pertence a um trabalho.
   static associate(models) {
     this.belongsTo(models.Trabalho, { as: 'trabalho', foreignKey: 'trabalho_id' });
   }

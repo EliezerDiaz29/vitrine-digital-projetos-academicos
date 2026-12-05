@@ -1,6 +1,8 @@
+/** Curso oferecido por uma instituição. */
 import { Model, DataTypes } from 'sequelize';
 
 export default class Curso extends Model {
+  // Colunas da tabela "cursos".
   static init(sequelize) {
     return super.init(
       {
@@ -16,6 +18,7 @@ export default class Curso extends Model {
     );
   }
 
+  // Pertence a uma instituição; tem autores e trabalhos.
   static associate(models) {
     this.belongsTo(models.Instituicao, { as: 'instituicao', foreignKey: 'instituicao_id' });
     this.hasMany(models.Autor, { as: 'autores', foreignKey: 'curso_id' });

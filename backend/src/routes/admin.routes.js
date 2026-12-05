@@ -1,3 +1,4 @@
+/** Rotas da área administrativa (prefixo /api/v1/admin). */
 import { Router } from 'express';
 import { autenticar, autorizar } from '../middlewares/auth.js';
 import validate from '../middlewares/validate.js';
@@ -36,13 +37,14 @@ const router = Router();
 // Toda a área administrativa exige autenticação (RF31 / CA07).
 router.use(autenticar);
 
+// Dois níveis de acesso: somente administrador ou toda a equipe.
 const admin = autorizar('admin');
 const equipe = autorizar('admin', 'editor');
 
 // Indicadores do painel (RF41).
 router.get('/estatisticas', equipe, EstatisticaController.index);
 
-// Trabalhos — editores cadastram, editam e publicam; somente admin exclui (RN09).
+// Trabalhos - editores cadastram, editam e publicam; somente admin exclui (RN09).
 router.get('/trabalhos', equipe, TrabalhoController.index);
 router.get('/trabalhos/:id', equipe, validate(idParam), TrabalhoController.show);
 router.post('/trabalhos', equipe, validate(trabalhoRules), TrabalhoController.store);
@@ -50,7 +52,7 @@ router.put('/trabalhos/:id', equipe, validate([...idParam, ...trabalhoRules]), T
 router.patch('/trabalhos/:id', equipe, validate([...idParam, ...patchTrabalhoRules]), TrabalhoController.patch);
 router.delete('/trabalhos/:id', admin, validate(idParam), TrabalhoController.destroy);
 
-// Arquivos do trabalho (imagens e PDFs) — sub-recurso (RF39).
+// Arquivos do trabalho (imagens e PDFs) - sub-recurso (RF39).
 const arquivoPath = '/trabalhos/:id/arquivos/:arquivoId';
 router.get('/trabalhos/:id/arquivos', equipe, validate(idParam), ArquivoController.index);
 router.post(
@@ -76,24 +78,24 @@ function recurso(caminho, controller, rules, escrita = admin, { leitura = equipe
   router.delete(`${caminho}/:id`, escrita, validate(idParam), controller.destroy);
 }
 
-// Categorias e edições — somente administradores (RF36, RF42, RF43).
+// Categorias e edições - somente administradores (RF36, RF42, RF43).
 recurso('/areas', AreaController, areaRules);
 recurso('/subareas', SubareaController, subareaRules);
 recurso('/edicoes', EdicaoController, edicaoRules);
 
-// Instituições e cursos — somente administradores (RF37).
+// Instituições e cursos - somente administradores (RF37).
 recurso('/instituicoes', InstituicaoController, instituicaoRules);
 recurso('/cursos', CursoController, cursoRules);
 
-// Autores e orientadores — toda a equipe pode cadastrar ao montar um trabalho (RF38).
+// Autores e orientadores - toda a equipe pode cadastrar ao montar um trabalho (RF38).
 recurso('/autores', AutorController, autorRules, equipe);
 recurso('/orientadores', OrientadorController, orientadorRules, equipe);
 recurso('/palavras-chave', PalavraChaveController, palavraChaveRules, equipe);
 
-// Usuários — somente administradores, inclusive para leitura.
+// Usuários - somente administradores, inclusive para leitura.
 recurso('/usuarios', UsuarioController, usuarioCreateRules, admin, { leitura: admin, updateRules: usuarioUpdateRules });
 
-// Mensagens de contato — somente administradores.
+// Mensagens de contato - somente administradores.
 router.get('/contatos', admin, ContatoController.index);
 router.get('/contatos/:id', admin, validate(idParam), ContatoController.show);
 router.patch('/contatos/:id', admin, validate([...idParam, ...contatoPatchRules]), ContatoController.patch);

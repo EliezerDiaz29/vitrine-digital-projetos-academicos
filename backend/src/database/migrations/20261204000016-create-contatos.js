@@ -1,5 +1,6 @@
-/** Mensagens enviadas pela página de Contato (com consentimento LGPD — RNF16). */
+/** Mensagens enviadas pela página de Contato (com consentimento LGPD - RNF16). */
 export default {
+  // Cria a tabela "contatos" com colunas, chaves e restrições.
   async up(queryInterface, Sequelize) {
     await queryInterface.createTable('contatos', {
       id: { type: Sequelize.INTEGER.UNSIGNED, autoIncrement: true, primaryKey: true },
@@ -15,6 +16,7 @@ export default {
     await queryInterface.addIndex('contatos', ['lida']);
   },
 
+  // Desfaz a migration removendo a tabela "contatos".
   async down(queryInterface) {
     await queryInterface.dropTable('contatos');
   },

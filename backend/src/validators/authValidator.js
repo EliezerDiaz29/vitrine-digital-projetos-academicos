@@ -1,10 +1,13 @@
+/** Regras de validação do login e da troca de senha. */
 import { body } from 'express-validator';
 
+// Login.
 export const loginRules = [
   body('email').trim().notEmpty().withMessage('Informe o e-mail.').bail().isEmail().withMessage('E-mail inválido.'),
   body('senha').notEmpty().withMessage('Informe a senha.'),
 ];
 
+// A nova senha exige oito caracteres, com letras e números.
 export const alterarSenhaRules = [
   body('senhaAtual').notEmpty().withMessage('Informe a senha atual.'),
   body('novaSenha')

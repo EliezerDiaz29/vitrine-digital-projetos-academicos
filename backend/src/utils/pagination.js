@@ -5,6 +5,7 @@ export function parsePagination(query, { defaultLimit = 12, maxLimit = 48 } = {}
   return { page, limit, offset: (page - 1) * limit };
 }
 
+// Metadados de paginação devolvidos junto com as listas.
 export function paginationMeta(total, { page, limit }) {
   return {
     total,

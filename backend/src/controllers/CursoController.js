@@ -1,6 +1,8 @@
+/** Cadastro de cursos (RF37). */
 import { sequelize, Curso, Instituicao } from '../models/index.js';
 import crudFactory from './crudFactory.js';
 
+// Inclui a instituição e a quantidade de trabalhos de cada curso.
 export default crudFactory(Curso, {
   label: 'Curso',
   fields: ['nome', 'nivel', 'instituicao_id'],

@@ -1,7 +1,9 @@
+/** Configuração de conexão com o MariaDB. */
 // Configuração usada tanto pela aplicação quanto pelo sequelize-cli
 // (migrations e seeders). Os valores vêm do .env / .env.test.
 import env from './env.js';
 
+// Opções comuns a todos os ambientes (nomes em snake_case, fuso de Brasília e utf8mb4).
 const base = {
   username: env.db.username,
   password: env.db.password,
@@ -28,6 +30,7 @@ const base = {
   seederStorageTableName: 'sequelize_data',
 };
 
+// Em produção o registro de SQL fica sempre desligado.
 export default {
   development: base,
   test: base,

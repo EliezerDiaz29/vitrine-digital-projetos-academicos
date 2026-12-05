@@ -1,5 +1,6 @@
 /** Imagens e documentos (PDF) dos trabalhos (RF27, RF29, RF39, RN11). */
 export default {
+  // Cria a tabela "arquivos" com colunas, chaves e restrições.
   async up(queryInterface, Sequelize) {
     await queryInterface.createTable('arquivos', {
       id: { type: Sequelize.INTEGER.UNSIGNED, autoIncrement: true, primaryKey: true },
@@ -25,6 +26,7 @@ export default {
     await queryInterface.addIndex('arquivos', ['trabalho_id', 'tipo']);
   },
 
+  // Desfaz a migration removendo a tabela "arquivos".
   async down(queryInterface) {
     await queryInterface.dropTable('arquivos');
   },

@@ -1,7 +1,9 @@
+/** Regras de recebimento de arquivos (multer). */
 import multer from 'multer';
 import env from './env.js';
 import AppError from '../utils/AppError.js';
 
+// Tipos aceitos e limite de arquivos por envio.
 export const MIME_IMAGENS = ['image/jpeg', 'image/png', 'image/webp', 'image/gif'];
 export const MIME_DOCUMENTOS = ['application/pdf'];
 export const MAX_ARQUIVOS_POR_ENVIO = 10;

@@ -1,6 +1,8 @@
+/** Mensagem recebida pelo formulário de contato. */
 import { Model, DataTypes } from 'sequelize';
 
 export default class Contato extends Model {
+  // Guarda o consentimento da LGPD e se a mensagem já foi lida.
   static init(sequelize) {
     return super.init(
       {

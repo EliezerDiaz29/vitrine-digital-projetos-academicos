@@ -1,6 +1,8 @@
+/** Cadastro de autores (RF38). */
 import { sequelize, Autor, Curso } from '../models/index.js';
 import crudFactory from './crudFactory.js';
 
+// Inclui o curso e a quantidade de trabalhos; permite filtrar por curso.
 export default crudFactory(Autor, {
   label: 'Autor',
   fields: ['nome', 'email', 'curso_id'],

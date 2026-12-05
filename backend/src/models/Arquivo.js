@@ -1,10 +1,13 @@
+/** Imagens e documentos anexados a um trabalho. */
 import { Model, DataTypes } from 'sequelize';
 import env from '../config/env.js';
 
+// Converte o caminho salvo (inclusive com barras do Windows) em endereço público.
 const toUrl = (relativePath) =>
   relativePath ? `${env.appUrl}/uploads/${relativePath.replace(/\\/g, '/')}` : null;
 
 export default class Arquivo extends Model {
+  // Colunas da tabela "arquivos".
   static init(sequelize) {
     return super.init(
       {
@@ -36,6 +39,7 @@ export default class Arquivo extends Model {
     );
   }
 
+  // Cada arquivo pertence a um trabalho.
   static associate(models) {
     this.belongsTo(models.Trabalho, { as: 'trabalho', foreignKey: 'trabalho_id' });
   }

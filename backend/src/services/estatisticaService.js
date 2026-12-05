@@ -1,6 +1,8 @@
+/** Números exibidos no painel administrativo. */
 import { sequelize, Trabalho, Area, Edicao, Usuario, Autor, Orientador, Contato } from '../models/index.js';
 import { includesCard, hidratarCards } from './trabalhoQueryService.js';
 
+// Conta trabalhos agrupados por uma coluna.
 const contarPor = async (coluna, where = {}) => {
   const linhas = await Trabalho.findAll({
     where,
@@ -13,6 +15,7 @@ const contarPor = async (coluna, where = {}) => {
 
 /** Indicadores do painel administrativo (RF41). */
 export async function indicadores() {
+  // Todas as consultas rodam em paralelo.
   const [porSituacao, porArea, porEdicao, areas, edicoes, totais, maisVistosRaw, recentesRaw] = await Promise.all([
     contarPor('situacao'),
     contarPor('area_id', { situacao: 'publicado' }),
@@ -38,6 +41,7 @@ export async function indicadores() {
 
   const [totalTrabalhos, totalAutores, totalOrientadores, totalUsuarios, mensagensNaoLidas, totalVisualizacoes] = totais;
 
+  // Formato consumido pelos cartões e gráficos do painel.
   return {
     totais: {
       trabalhos: totalTrabalhos,

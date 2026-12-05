@@ -1,3 +1,4 @@
+/** Testes do gerenciamento de usuários. */
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
 import { api, BASE, tokenDe, bearer, CREDENCIAIS } from '../helpers.js';
 import { Usuario } from '../../src/models/index.js';
@@ -5,10 +6,12 @@ import { Usuario } from '../../src/models/index.js';
 let admin;
 const EMAIL = 'novo.editor.teste@senac.br';
 
+// Prepara os dados antes dos casos.
 beforeAll(async () => {
   admin = await tokenDe('admin');
 });
 
+// Limpa o que os casos criaram.
 afterAll(async () => {
   await Usuario.destroy({ where: { email: EMAIL } });
 });
@@ -21,6 +24,7 @@ const req = () => ({
 
 const login = (senha) => api().post(`${BASE}/sessoes`).send({ email: EMAIL, senha });
 
+// Grupo de casos relacionados.
 describe('Gerenciamento de usuários (perfil Administrador)', () => {
   let id;
 

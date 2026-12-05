@@ -1,5 +1,7 @@
+/** Caminhos usados pelo sequelize-cli para configuração, models, migrations e seeders. */
 const path = require('path');
 
+// Todos os caminhos são relativos à pasta backend.
 module.exports = {
   config: path.resolve('src', 'config', 'database.js'),
   'models-path': path.resolve('src', 'models'),

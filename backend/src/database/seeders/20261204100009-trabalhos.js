@@ -8,6 +8,7 @@ import {
 
 /** Trabalhos com autores, orientadores, palavras-chave e links. */
 export default {
+  // Insere os registros no banco.
   async up(queryInterface) {
     const agora = new Date();
     const comDatas = (r) => ({ ...r, created_at: agora, updated_at: agora });
@@ -24,6 +25,7 @@ export default {
     await queryInterface.bulkInsert('links', LINKS.map(comDatas));
   },
 
+  // Remove os registros inseridos por este seeder.
   async down(queryInterface) {
     await queryInterface.bulkDelete('links', null, {});
     await queryInterface.bulkDelete('trabalho_palavras', null, {});

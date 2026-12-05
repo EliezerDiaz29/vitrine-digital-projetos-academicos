@@ -1,6 +1,8 @@
+/** Testes da verificação de disponibilidade e do tratamento de rotas inexistentes. */
 import { describe, it, expect } from 'vitest';
 import { api, BASE } from '../helpers.js';
 
+// Grupo de casos relacionados.
 describe('Infraestrutura da API', () => {
   it('GET /health responde 200 com status ok', async () => {
     const res = await api().get(`${BASE}/health`);

@@ -1,13 +1,16 @@
+/** Testes da caixa de mensagens do painel. */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { api, BASE, tokenDe, bearer } from '../helpers.js';
 import { Contato } from '../../src/models/index.js';
 
 let admin;
 
+// Prepara os dados antes dos casos.
 beforeAll(async () => {
   admin = await tokenDe('admin');
 });
 
+// Grupo de casos relacionados.
 describe('Mensagens de contato (admin)', () => {
   it('lista mensagens com as não lidas primeiro e filtra por lida', async () => {
     const todas = await api().get(`${BASE}/admin/contatos`).set(bearer(admin));
