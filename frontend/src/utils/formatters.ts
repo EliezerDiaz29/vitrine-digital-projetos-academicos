@@ -25,7 +25,8 @@ export function resumir(texto: string, limite = 160) {
 
 export function iniciais(nome: string) {
   return nome
-    .replace(/^(Prof(a)?\.|Dr(a)?\.|Me\.|Ma\.|Esp\.)\s*/gi, '')
+    // Remove todos os títulos do início: "Prof. Dr. Fulano" → "Fulano".
+    .replace(/^((Prof|Profa|Dr|Dra|Me|Ma|Esp)\.\s*)+/i, '')
     .split(/\s+/)
     .filter(Boolean)
     .slice(0, 2)
