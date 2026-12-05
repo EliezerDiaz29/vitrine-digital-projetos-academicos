@@ -1,10 +1,12 @@
+/** Testes da página de detalhes de um trabalho. */
 import { describe, it, expect } from 'vitest';
 import { api, BASE } from '../helpers.js';
 import { Trabalho } from '../../src/models/index.js';
 
 const SLUG = 'assistente-virtual-para-atendimento-academico-com-ia';
 
-describe('GET /public/trabalhos/:slug — detalhes (RF19 a RF30, CA06)', () => {
+// Grupo de casos relacionados.
+describe('GET /public/trabalhos/:slug - detalhes (RF19 a RF30, CA06)', () => {
   it('apresenta todas as informações cadastradas do trabalho', async () => {
     const res = await api().get(`${BASE}/public/trabalhos/${SLUG}`);
     expect(res.status).toBe(200);

@@ -7,6 +7,7 @@ import sharp from 'sharp';
 
 sharp.cache(false);
 
+// Evita que caracteres do título quebrem o SVG.
 const escaparXml = (texto) =>
   String(texto).replace(/[<>&'"]/g, (c) => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', "'": '&apos;', '"': '&quot;' })[c]);
 
@@ -72,7 +73,7 @@ function svgCapa({ titulo, area, cor, variante }) {
   <rect x="80" y="170" rx="22" width="${Math.min(620, 40 + area.length * 19)}" height="56" fill="#ffffff" fill-opacity="0.18"/>
   <text x="104" y="208" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="600" fill="#ffffff">${escaparXml(area)}</text>
   ${texto}
-  <text x="80" y="740" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#ffffff" fill-opacity="0.8">Mostra de Projetos Acadêmicos · Senac</text>
+  <text x="80" y="740" font-family="Segoe UI, Arial, sans-serif" font-size="26" fill="#ffffff" fill-opacity="0.8">Mostra de Projetos Acadêmicos, Senac</text>
 </svg>`;
 }
 

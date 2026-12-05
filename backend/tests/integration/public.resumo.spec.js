@@ -1,8 +1,10 @@
+/** Testes dos dados da página inicial e das listas públicas. */
 import { describe, it, expect } from 'vitest';
 import { api, BASE } from '../helpers.js';
 import { Trabalho, Edicao, Area } from '../../src/models/index.js';
 
-describe('GET /public/resumo (página inicial — RF01 a RF06, CA01)', () => {
+// Grupo de casos relacionados.
+describe('GET /public/resumo (página inicial - RF01 a RF06, CA01)', () => {
   it('apresenta a edição ativa e as estatísticas gerais', async () => {
     const res = await api().get(`${BASE}/public/resumo`);
     expect(res.status).toBe(200);
@@ -44,6 +46,7 @@ describe('GET /public/resumo (página inicial — RF01 a RF06, CA01)', () => {
   });
 });
 
+// Grupo de casos relacionados.
 describe('GET /public/areas e /public/edicoes', () => {
   it('lista áreas com subáreas e total de publicados', async () => {
     const res = await api().get(`${BASE}/public/areas`);

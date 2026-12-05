@@ -1,3 +1,4 @@
+/** Testes do envio e da remoção de imagens e documentos. */
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
@@ -17,6 +18,7 @@ const pdf = Buffer.from('%PDF-1.4\n1 0 obj<<>>endobj\ntrailer<<>>\n%%EOF');
 const caminhoAbsoluto = (relativo) => path.join(env.upload.dir, relativo);
 const urlArquivos = () => `${BASE}/admin/trabalhos/${trabalho.id}/arquivos`;
 
+// Prepara os dados antes dos casos.
 beforeAll(async () => {
   admin = await tokenDe('admin');
   editor = await tokenDe('editor');
@@ -34,13 +36,15 @@ beforeAll(async () => {
   png = await sharp({ create: { width: 2400, height: 1600, channels: 3, background: '#004A8D' } }).png().toBuffer();
 });
 
+// Limpa o que os casos criaram.
 afterAll(async () => {
   if (trabalho) {
     await api().delete(`${BASE}/admin/trabalhos/${trabalho.id}`).set(bearer(admin));
   }
 });
 
-describe('Upload de arquivos — /admin/trabalhos/:id/arquivos (RF39)', () => {
+// Grupo de casos relacionados.
+describe('Upload de arquivos - /admin/trabalhos/:id/arquivos (RF39)', () => {
   let imagem;
   let documento;
 

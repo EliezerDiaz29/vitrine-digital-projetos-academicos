@@ -1,3 +1,4 @@
+/** Testes de permissão: o que administrador, editor e visitante podem acessar. */
 import { describe, it, expect, beforeAll } from 'vitest';
 import { api, BASE, tokenDe, bearer } from '../helpers.js';
 
@@ -11,17 +12,20 @@ const ROTAS_ADMIN = [
   ['delete', '/admin/trabalhos/1'],
 ];
 
+// Grupo de casos relacionados.
 describe('Área administrativa sem autenticação (CA07)', () => {
-  it.each(ROTAS_ADMIN)('%s %s → 401', async (metodo, rota) => {
+  it.each(ROTAS_ADMIN)('%s %s responde 401', async (metodo, rota) => {
     const res = await api()[metodo](`${BASE}${rota}`);
     expect(res.status).toBe(401);
   });
 });
 
+// Grupo de casos relacionados.
 describe('Controle de acesso por perfil', () => {
   let editor;
   let admin;
 
+  // Prepara os dados antes dos casos.
   beforeAll(async () => {
     editor = await tokenDe('editor');
     admin = await tokenDe('admin');

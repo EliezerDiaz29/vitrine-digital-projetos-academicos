@@ -3,12 +3,14 @@
  * Os IDs são fixos para que os relacionamentos (e os testes) sejam previsíveis.
  */
 
+// Contas de demonstração: administrador, editor e usuário inativo.
 export const USUARIOS = [
   { id: 1, nome: 'Administrador Senac', email: 'admin@senac.br', senha: 'Admin@123', papel: 'admin' },
   { id: 2, nome: 'Editora da Mostra', email: 'editor@senac.br', senha: 'Editor@123', papel: 'editor' },
   { id: 3, nome: 'Usuário Inativo', email: 'inativo@senac.br', senha: 'Inativo@123', papel: 'editor', ativo: false },
 ];
 
+// Três edições da mostra.
 export const EDICOES = [
   {
     id: 1,
@@ -19,7 +21,7 @@ export const EDICOES = [
     descricao: 'Primeira edição da mostra, reunindo projetos integradores dos cursos de graduação e técnicos.',
     data_inicio: '2024-11-18',
     data_fim: '2024-11-22',
-    local: 'Faculdade Senac Joinville — Auditório principal',
+    local: 'Faculdade Senac Joinville - Auditório principal',
     ativa: false,
   },
   {
@@ -31,7 +33,7 @@ export const EDICOES = [
     descricao: 'Segunda edição, com participação das unidades de Blumenau e Florianópolis.',
     data_inicio: '2025-11-17',
     data_fim: '2025-11-21',
-    local: 'Faculdade Senac Joinville — Espaço de Convivência',
+    local: 'Faculdade Senac Joinville - Espaço de Convivência',
     ativa: false,
   },
   {
@@ -44,11 +46,12 @@ export const EDICOES = [
       'A terceira edição celebra projetos que conectam sala de aula, mercado e sociedade, com trabalhos de todas as áreas do conhecimento.',
     data_inicio: '2026-11-16',
     data_fim: '2026-11-20',
-    local: 'Faculdade Senac Joinville — Rua Visconde de Taunay, 427, Centro',
+    local: 'Faculdade Senac Joinville - Rua Visconde de Taunay, 427, Centro',
     ativa: true,
   },
 ];
 
+// Áreas do conhecimento com cor, ícone e subáreas.
 export const AREAS = [
   {
     id: 1,
@@ -106,6 +109,7 @@ export const AREAS = [
   },
 ];
 
+// Instituições participantes.
 export const INSTITUICOES = [
   { id: 1, nome: 'Faculdade Senac Joinville', sigla: 'Senac Joinville', cidade: 'Joinville', estado: 'SC', site: 'https://portal.sc.senac.br' },
   { id: 2, nome: 'Faculdade Senac Blumenau', sigla: 'Senac Blumenau', cidade: 'Blumenau', estado: 'SC', site: 'https://portal.sc.senac.br' },
@@ -113,6 +117,7 @@ export const INSTITUICOES = [
   { id: 4, nome: 'Escola Técnica Senac Joinville', sigla: 'ETS Joinville', cidade: 'Joinville', estado: 'SC', site: null },
 ];
 
+// Cursos de cada instituição.
 export const CURSOS = [
   { id: 1, instituicao_id: 1, nome: 'Análise e Desenvolvimento de Sistemas', nivel: 'graduacao' },
   { id: 2, instituicao_id: 1, nome: 'Gestão de Recursos Humanos', nivel: 'graduacao' },
@@ -128,6 +133,7 @@ export const CURSOS = [
   { id: 12, instituicao_id: 4, nome: 'Técnico em Informática', nivel: 'tecnico' },
 ];
 
+// Nomes fictícios dos autores.
 const NOMES = [
   'Ana Clara Martins', 'Bruno Henrique Costa', 'Camila Ferreira Lopes', 'Diego Almeida Santos', 'Eduarda Ribeiro',
   'Felipe Augusto Moreira', 'Gabriela Nunes Rocha', 'Henrique Lima Barbosa', 'Isabela Cristina Souza', 'João Pedro Carvalho',
@@ -147,6 +153,7 @@ export const AUTORES = NOMES.map((nome, index) => ({
   curso_id: (index % CURSOS.length) + 1,
 }));
 
+// Professores orientadores fictícios.
 export const ORIENTADORES = [
   { id: 1, nome: 'Prof. Dr. Ricardo Albuquerque', titulacao: 'doutor', instituicao_id: 1 },
   { id: 2, nome: 'Profa. Ma. Juliana Kowalski', titulacao: 'mestre', instituicao_id: 1 },
@@ -169,8 +176,10 @@ export const ORIENTADORES = [
  * Trabalhos: [titulo, areaId, subarea (nome), cursoId, unidade curricular, edicaoId,
  *             situacao, destaque, palavras-chave, resumo, video]
  */
+// Vídeo público usado como exemplo.
 const VIDEO_IA = 'https://www.youtube.com/watch?v=aircAruvnKk';
 
+// Descrição resumida de cada trabalho; os vínculos são calculados abaixo.
 const BRUTOS = [
   ['Assistente virtual para atendimento acadêmico com IA', 1, 'Inteligência Artificial', 1, 'Projeto Integrador IV', 3, 'publicado', true,
     ['inteligência artificial', 'chatbot', 'atendimento'],
@@ -275,6 +284,7 @@ function criarRandom(semente) {
   };
 }
 
+// Gera o identificador usado nas URLs.
 const slugify = (t) =>
   t
     .normalize('NFD')
@@ -288,10 +298,13 @@ export const SUBAREAS = AREAS.flatMap((a) => a.subareas.map((nome) => ({ area_id
   (s, index) => ({ id: index + 1, ...s }),
 );
 
+// Atalho para localizar o id de uma subárea.
 const subareaId = (areaId, nome) => SUBAREAS.find((s) => s.area_id === areaId && s.nome === nome)?.id ?? null;
 
+// Semente fixa: os dados gerados são sempre iguais.
 const rand = criarRandom(2026);
 
+// Completa cada trabalho com ids, slug, datas e visualizações.
 export const TRABALHOS = BRUTOS.map(
   ([titulo, areaId, subarea, cursoId, uc, edicaoId, situacao, destaque, palavras, resumo, video], index) => {
     const edicao = EDICOES.find((e) => e.id === edicaoId);
@@ -341,10 +354,12 @@ export const TRABALHO_ORIENTADORES = TRABALHOS.flatMap((t) => {
   ];
 });
 
+// Lista sem repetição de todas as palavras-chave.
 export const PALAVRAS_CHAVE = [...new Set(TRABALHOS.flatMap((t) => t.palavras))]
   .sort()
   .map((termo, index) => ({ id: index + 1, termo }));
 
+// Vínculos entre trabalhos e palavras-chave.
 export const TRABALHO_PALAVRAS = TRABALHOS.flatMap((t) =>
   t.palavras.map((termo) => ({
     trabalho_id: t.id,
@@ -363,6 +378,7 @@ export const LINKS = TRABALHOS.flatMap((t) => {
   return links.map((l, i) => ({ id: t.id * 10 + i, ...l }));
 });
 
+// Mensagens de contato de exemplo.
 export const CONTATOS = [
   {
     id: 1,
