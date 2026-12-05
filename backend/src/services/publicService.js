@@ -1,4 +1,19 @@
-import { sequelize, Trabalho, Area, Edicao, Instituicao, Curso } from '../models/index.js';
+import { Op } from 'sequelize';
+import {
+  sequelize,
+  Trabalho,
+  Area,
+  Edicao,
+  Instituicao,
+  Curso,
+  Autor,
+  Orientador,
+  PalavraChave,
+  Arquivo,
+  Link,
+  Contato,
+} from '../models/index.js';
+import AppError from '../utils/AppError.js';
 import {
   montarFiltros,
   includesCard,
@@ -10,6 +25,8 @@ import {
 import { parsePagination, paginationMeta } from '../utils/pagination.js';
 
 const PUBLICADO = { situacao: 'publicado' };
+// Campos de auditoria que não devem ser expostos na API pública.
+const CAMPOS_INTERNOS = ['criado_por', 'atualizado_por'];
 
 /** Áreas com a quantidade de trabalhos publicados (opcionalmente por edição). */
 export async function areasComContagem(edicaoId) {
@@ -128,4 +145,77 @@ export async function opcoesFiltros() {
     }),
   ]);
   return { instituicoes, cursos, anos: anos.map((a) => a.ano) };
+}
+
+/** Includes completos da página de detalhes (RF19–RF30). */
+export const includesDetalhe = () => [
+  ...includesCard(),
+  {
+    model: Autor,
+    as: 'autores',
+    attributes: ['id', 'nome'],
+    through: { attributes: ['ordem'] },
+    include: [{ model: Curso, as: 'curso', attributes: ['id', 'nome'] }],
+  },
+  {
+    model: Orientador,
+    as: 'orientadores',
+    attributes: ['id', 'nome', 'titulacao'],
+    through: { attributes: ['tipo'] },
+  },
+  { model: PalavraChave, as: 'palavrasChave', attributes: ['id', 'termo'], through: { attributes: [] } },
+  { model: Arquivo, as: 'arquivos' },
+  { model: Link, as: 'links' },
+];
+
+/** Normaliza a ordem de autores/orientadores/arquivos para o JSON de resposta. */
+export function formatarDetalhe(trabalho) {
+  const json = trabalho.toJSON();
+  json.autores = (json.autores || [])
+    .sort((a, b) => (a.TrabalhoAutor?.ordem ?? 0) - (b.TrabalhoAutor?.ordem ?? 0))
+    .map(({ TrabalhoAutor: vinculo, ...autor }) => ({ ...autor, ordem: vinculo?.ordem ?? 1 }));
+  json.orientadores = (json.orientadores || [])
+    .map(({ TrabalhoOrientador: vinculo, ...o }) => ({ ...o, tipo: vinculo?.tipo ?? 'colaborador' }))
+    .sort((a, b) => (a.tipo === 'responsavel' ? -1 : b.tipo === 'responsavel' ? 1 : a.nome.localeCompare(b.nome)));
+  const arquivos = (json.arquivos || []).sort((a, b) => a.ordem - b.ordem || a.id - b.id);
+  json.imagens = arquivos.filter((a) => a.tipo === 'imagem');
+  json.documentos = arquivos.filter((a) => a.tipo === 'documento');
+  delete json.arquivos;
+  return json;
+}
+
+export async function detalheTrabalhoPublico(slugOuId) {
+  const where = /^\d+$/.test(slugOuId) ? { id: Number(slugOuId) } : { slug: slugOuId };
+  const trabalho = await Trabalho.findOne({
+    where: { ...where, ...PUBLICADO },
+    attributes: { exclude: CAMPOS_INTERNOS },
+    include: includesDetalhe(),
+  });
+  if (!trabalho) throw AppError.notFound('Trabalho não encontrado ou não está disponível.');
+
+  // Estatística de visualizações (funcionalidade adicional recomendada).
+  await Trabalho.increment('visualizacoes', { where: { id: trabalho.id }, silent: true });
+
+  const relacionadosRaw = await Trabalho.findAll({
+    where: { ...PUBLICADO, area_id: trabalho.area_id, id: { [Op.ne]: trabalho.id } },
+    include: includesCard(),
+    order: [['destaque', 'DESC'], ['visualizacoes', 'DESC']],
+    limit: 3,
+  });
+
+  const detalhe = formatarDetalhe(trabalho);
+  detalhe.visualizacoes += 1;
+  detalhe.relacionados = await hidratarCards(relacionadosRaw);
+  return detalhe;
+}
+
+export async function registrarContato(dados) {
+  const contato = await Contato.create({
+    nome: dados.nome,
+    email: dados.email,
+    assunto: dados.assunto,
+    mensagem: dados.mensagem,
+    consentimento_lgpd: dados.consentimento_lgpd === true || dados.consentimento_lgpd === 'true',
+  });
+  return { id: contato.id };
 }

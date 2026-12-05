@@ -23,4 +23,13 @@ export default {
   async filtros(req, res) {
     res.json(await publicService.opcoesFiltros());
   },
+
+  async detalhe(req, res) {
+    res.json(await publicService.detalheTrabalhoPublico(req.params.slug));
+  },
+
+  async contato(req, res) {
+    const resultado = await publicService.registrarContato(req.body);
+    res.status(201).json({ message: 'Mensagem enviada com sucesso! Retornaremos em breve.', ...resultado });
+  },
 };
