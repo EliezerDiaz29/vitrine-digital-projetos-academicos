@@ -1,3 +1,4 @@
+/** Gerenciador dos anexos de um trabalho. */
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { FileText, Trash2 } from 'lucide-react'
@@ -9,6 +10,7 @@ import { mensagemDeErro } from '@/services/api'
 import type { Arquivo } from '@/types'
 import { formatarTamanho } from '@/utils/formatters'
 
+// Lista atual e aviso de mudança para o formulário.
 interface ArquivosManagerProps {
   trabalhoId: number
   arquivos: Arquivo[]
@@ -17,9 +19,11 @@ interface ArquivosManagerProps {
 
 /** Upload, edição do texto alternativo/legenda e remoção de imagens e PDFs (RF39). */
 export function ArquivosManager({ trabalhoId, arquivos, aoMudar }: ArquivosManagerProps) {
+  // Percentual do envio e arquivo aguardando confirmação de exclusão.
   const [progresso, setProgresso] = useState<number | null>(null)
   const [removendo, setRemovendo] = useState<Arquivo | null>(null)
 
+  // Envia os arquivos selecionados e acrescenta à lista.
   const enviar = async (selecionados: File[]) => {
     setProgresso(0)
     try {
@@ -33,6 +37,7 @@ export function ArquivosManager({ trabalhoId, arquivos, aoMudar }: ArquivosManag
     }
   }
 
+  // Salva legenda ou texto alternativo ao sair do campo, se mudou.
   const salvarCampo = async (arquivo: Arquivo, campo: 'legenda' | 'texto_alternativo', valor: string) => {
     if ((arquivo[campo] ?? '') === valor) return
     try {
@@ -44,6 +49,7 @@ export function ArquivosManager({ trabalhoId, arquivos, aoMudar }: ArquivosManag
     }
   }
 
+  // Exclui o arquivo confirmado.
   const remover = async () => {
     if (!removendo) return
     try {
@@ -59,6 +65,7 @@ export function ArquivosManager({ trabalhoId, arquivos, aoMudar }: ArquivosManag
 
   return (
     <div className="space-y-5">
+      {/* Área de envio. */}
       <FileDropzone aoSelecionar={enviar} desabilitado={progresso !== null} progresso={progresso} />
 
       {arquivos.length > 0 && (
@@ -85,7 +92,7 @@ export function ArquivosManager({ trabalhoId, arquivos, aoMudar }: ArquivosManag
                 </div>
                 <div className="space-y-2 p-3">
                   <p className="truncate text-xs text-suave" title={a.nome_original}>
-                    {a.nome_original} · {formatarTamanho(a.tamanho)}
+                    {a.nome_original}, {formatarTamanho(a.tamanho)}
                   </p>
                   <input
                     defaultValue={a.legenda ?? ''}
@@ -110,6 +117,7 @@ export function ArquivosManager({ trabalhoId, arquivos, aoMudar }: ArquivosManag
         </ul>
       )}
 
+      {/* Confirmação antes de excluir. */}
       <ConfirmDialog
         aberto={!!removendo}
         titulo="Remover arquivo?"

@@ -1,3 +1,4 @@
+/** Documentos anexados a um trabalho. */
 import { useState } from 'react'
 import { Eye, FileText } from 'lucide-react'
 import { Modal } from '@/components/ui/Modal'
@@ -6,6 +7,7 @@ import { formatarTamanho } from '@/utils/formatters'
 
 /** Lista de documentos PDF com visualização embutida e download (RF29). */
 export function DocumentList({ documentos }: { documentos: Arquivo[] }) {
+  // Documento aberto no visualizador.
   const [aberto, setAberto] = useState<Arquivo | null>(null)
   if (!documentos.length) return null
 
@@ -20,7 +22,7 @@ export function DocumentList({ documentos }: { documentos: Arquivo[] }) {
             <div className="min-w-0 flex-1">
               <p className="truncate font-semibold">{doc.legenda || doc.nome_original}</p>
               <p className="text-xs text-suave">
-                PDF · {formatarTamanho(doc.tamanho)} · {doc.nome_original}
+                PDF, {formatarTamanho(doc.tamanho)}, {doc.nome_original}
               </p>
             </div>
             <div className="flex gap-2">
@@ -45,6 +47,7 @@ export function DocumentList({ documentos }: { documentos: Arquivo[] }) {
         ))}
       </ul>
 
+      {/* Leitor embutido, com link de reserva para navegadores sem suporte. */}
       <Modal aberto={!!aberto} aoFechar={() => setAberto(null)} titulo={aberto?.legenda || 'Documento'} largura="xl">
         {aberto && (
           <object data={aberto.url} type="application/pdf" className="h-[70vh] w-full rounded-md" aria-label={aberto.nome_original}>

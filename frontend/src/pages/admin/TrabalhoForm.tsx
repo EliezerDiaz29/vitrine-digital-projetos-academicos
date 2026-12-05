@@ -1,3 +1,4 @@
+/** Cadastro e edição de um trabalho acadêmico (RF33, RF34, RF39, RF40). */
 import { useState } from 'react'
 import { Link, useNavigate, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
@@ -15,6 +16,7 @@ import { adminService, type TrabalhoPayload } from '@/services/adminService'
 import { errosDeCampo, mensagemDeErro } from '@/services/api'
 import type { Arquivo, Situacao, TipoLink, TrabalhoDetalhe } from '@/types'
 
+// Limites definidos pelas regras de negócio.
 const ANO_ATUAL = new Date().getFullYear()
 const MAX_AUTORES = 5 // RN04
 const MAX_COLABORADORES = 3 // RN14
@@ -38,6 +40,7 @@ type Valores = {
   links: { tipo: TipoLink; titulo: string; url: string }[]
 }
 
+// Valores de um trabalho novo.
 const VAZIO: Valores = {
   titulo: '',
   resumo: '',
@@ -57,6 +60,7 @@ const VAZIO: Valores = {
   links: [],
 }
 
+// Converte o trabalho vindo da API em valores do formulário.
 function paraValores(t: TrabalhoDetalhe): Valores {
   return {
     titulo: t.titulo,
@@ -78,6 +82,7 @@ function paraValores(t: TrabalhoDetalhe): Valores {
   }
 }
 
+// Validações feitas antes do envio.
 const REGRAS = {
   titulo: [validar.obrigatorio('Informe o título.'), validar.minimo(5), validar.maximo(255)],
   resumo: [validar.obrigatorio('Informe o resumo.'), validar.minimo(20, 'O resumo deve ter ao menos 20 caracteres.')],
@@ -92,12 +97,14 @@ const REGRAS = {
 }
 
 /** Cadastro e edição de trabalhos (RF32, RF33, RF35, RF39, RF40). */
+// Com "id" na URL o formulário edita; sem ele, cadastra.
 export default function TrabalhoForm() {
   const { id } = useParams()
   const editando = !!id
   const navigate = useNavigate()
   useDocumentTitle(editando ? 'Editar trabalho' : 'Novo trabalho')
 
+  // Estado do formulário, anexos e janelas auxiliares.
   const form = useForm<Valores>(VAZIO, REGRAS)
   const [carregado, setCarregado] = useState(!editando)
   const [salvando, setSalvando] = useState(false)
@@ -105,6 +112,7 @@ export default function TrabalhoForm() {
   const [slug, setSlug] = useState('')
   const [modalAutor, setModalAutor] = useState(false)
 
+  // Listas usadas nos campos de seleção.
   const apoio = useAsync(
     () =>
       Promise.all([
@@ -125,8 +133,10 @@ export default function TrabalhoForm() {
   const orientadores = rOrientadores?.data
   const palavras = rPalavras?.data
 
+  // Trabalho em edição.
   const existente = useAsync(async () => (id ? adminService.trabalhos.obter(Number(id)) : null), [id])
   const t = existente.dados
+  // Preenche o formulário uma única vez, quando os dados chegam.
   if (t && !carregado) {
     setCarregado(true)
     form.redefinir(paraValores(t))
@@ -135,17 +145,20 @@ export default function TrabalhoForm() {
   }
 
   const v = form.valores
+  // Opções que dependem da área escolhida e das pessoas cadastradas.
   const subareas = areas?.find((a) => String(a.id) === v.area_id)?.subareas ?? []
 
   const opcoesAutores = (autores ?? []).map((a) => ({ valor: a.id, rotulo: a.nome, detalhe: a.curso?.nome }))
   const opcoesOrientadores = (orientadores ?? []).map((o) => ({ valor: o.id, rotulo: o.nome, detalhe: o.instituicao?.sigla ?? undefined }))
 
+  // Valida, monta o corpo e cria ou atualiza o trabalho.
   const salvar = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!form.validarTudo()) {
       toast.error('Verifique os campos destacados.')
       return
     }
+    // O professor responsável vem primeiro, seguido dos colaboradores.
     const payload: TrabalhoPayload = {
       titulo: v.titulo.trim(),
       resumo: v.resumo.trim(),
@@ -180,6 +193,7 @@ export default function TrabalhoForm() {
         navigate(`/admin/trabalhos/${criado.id}/editar`, { replace: true })
       }
     } catch (erro) {
+      // Leva os erros da API para os campos correspondentes.
       const campos = errosDeCampo(erro)
       if (campos.orientadores) campos.responsavel = campos.orientadores
       form.setErros(campos)
@@ -189,9 +203,11 @@ export default function TrabalhoForm() {
     }
   }
 
+  // Altera um campo de um dos links.
   const definirLink = (i: number, campo: 'tipo' | 'titulo' | 'url', valor: string) =>
     form.definir('links', v.links.map((l, idx) => (idx === i ? { ...l, [campo]: valor } : l)))
 
+  // Estados de erro e carregamento.
   if (editando && existente.status === 404) {
     return <EmptyState titulo="Trabalho não encontrado" acao={<Link to="/admin/trabalhos" className="font-semibold text-primaria">Voltar para a lista</Link>} />
   }
@@ -199,6 +215,7 @@ export default function TrabalhoForm() {
 
   return (
     <form onSubmit={salvar} noValidate>
+      {/* Título e botões de salvar. */}
       <AdminPageHeader
         titulo={editando ? 'Editar trabalho' : 'Novo trabalho'}
         descricao={editando ? <span className="inline-flex items-center gap-2">Situação atual: <StatusBadge situacao={t?.situacao ?? v.situacao} /></span> : 'Preencha as informações do projeto. Campos com * são obrigatórios.'}
@@ -220,8 +237,10 @@ export default function TrabalhoForm() {
         }
       />
 
+      {/* Conteúdo à esquerda e publicação à direita. */}
       <div className="grid gap-6 xl:grid-cols-[1fr_340px] [&>*]:min-w-0">
         <div className="space-y-6">
+          {/* Dados principais. */}
           <FormSection titulo="Informações básicas" icone={<FileText className="size-5" />}>
             <div className="grid gap-5 md:grid-cols-2">
               <div className="md:col-span-2">
@@ -234,7 +253,7 @@ export default function TrabalhoForm() {
                 <option value="">Selecione…</option>
                 {edicoes?.map((e) => (
                   <option key={e.id} value={e.id}>
-                    {e.nome} ({e.ano}){e.ativa ? ' — atual' : ''}
+                    {e.nome} ({e.ano}){e.ativa ? ' - atual' : ''}
                   </option>
                 ))}
               </Select>
@@ -267,7 +286,7 @@ export default function TrabalhoForm() {
                 <option value="">Selecione…</option>
                 {cursos?.map((c) => (
                   <option key={c.id} value={c.id}>
-                    {c.nome} — {c.instituicao?.sigla ?? c.instituicao?.nome}
+                    {c.nome} - {c.instituicao?.sigla ?? c.instituicao?.nome}
                   </option>
                 ))}
               </Select>
@@ -275,6 +294,7 @@ export default function TrabalhoForm() {
             </div>
           </FormSection>
 
+          {/* Pessoas envolvidas. */}
           <FormSection titulo="Autores e orientação" descricao="Até 5 autores, 1 professor responsável e até 3 colaboradores." icone={<Users className="size-5" />}>
             <div className="space-y-5">
               <MultiSelect
@@ -314,6 +334,7 @@ export default function TrabalhoForm() {
             </div>
           </FormSection>
 
+          {/* Materiais complementares. */}
           <FormSection titulo="Palavras-chave, vídeo e links" icone={<Tags className="size-5" />}>
             <div className="space-y-5">
               <TagInput rotulo="Palavras-chave" valores={v.palavras_chave} aoMudar={(p) => form.definir('palavras_chave', p)} sugestoes={palavras?.map((p) => p.termo)} />
@@ -365,6 +386,7 @@ export default function TrabalhoForm() {
             </div>
           </FormSection>
 
+          {/* Anexos, disponíveis depois do primeiro salvamento. */}
           <FormSection titulo="Imagens e documentos" descricao="Imagens são convertidas para WebP automaticamente." icone={<UploadCloud className="size-5" />}>
             {editando ? (
               <ArquivosManager trabalhoId={Number(id)} arquivos={arquivos} aoMudar={setArquivos} />
@@ -377,6 +399,7 @@ export default function TrabalhoForm() {
         </div>
 
         <div className="space-y-6 xl:sticky xl:top-24 xl:self-start">
+          {/* Situação e destaque. */}
           <FormSection titulo="Publicação" icone={<UserRound className="size-5" />}>
             <div className="space-y-5">
               <RadioCards<Situacao>
@@ -402,7 +425,7 @@ export default function TrabalhoForm() {
           {editando && t?.criador && (
             <p className="text-center text-xs text-suave">
               Cadastrado por {t.criador.nome}
-              {t.editor && ` · última edição por ${t.editor.nome}`}
+              {t.editor && `, última edição por ${t.editor.nome}`}
             </p>
           )}
         </div>
@@ -427,6 +450,7 @@ export default function TrabalhoForm() {
 }
 
 /** Cadastro rápido de autor sem sair do formulário do trabalho. */
+// Cadastro rápido de autor sem sair do formulário.
 function NovoAutorModal({
   aberto,
   aoFechar,
@@ -441,6 +465,7 @@ function NovoAutorModal({
   const form = useForm({ nome: '', email: '', curso_id: '' }, { nome: [validar.obrigatorio('Informe o nome.'), validar.minimo(2)], email: [validar.email()] })
   const [salvando, setSalvando] = useState(false)
 
+  // Cria o autor e o devolve para ser selecionado.
   const salvar = async () => {
     if (!form.validarTudo()) return
     setSalvando(true)

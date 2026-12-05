@@ -1,3 +1,4 @@
+/** Página institucional sobre a mostra. */
 import { Link } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import { Eye, Lightbulb, LockKeyhole, PenSquare, Rocket, Search, ShieldCheck, Target, Users } from 'lucide-react'
@@ -7,25 +8,29 @@ import { Accordion, Reveal, Timeline } from '@/components/ui'
 import { useDocumentTitle } from '@/hooks/useDocumentTitle'
 import { config } from '@/config'
 
+// Missão, visão e valores.
 const PILARES = [
   { icone: Target, titulo: 'Missão', texto: 'Divulgar a produção acadêmica de estudantes e professores, aproximando a instituição da comunidade e do mercado de trabalho.' },
   { icone: Eye, titulo: 'Visão', texto: 'Ser a principal referência de consulta aos projetos desenvolvidos nas unidades do Senac em Santa Catarina.' },
   { icone: Lightbulb, titulo: 'Valores', texto: 'Inovação, colaboração, ética, acessibilidade e valorização do conhecimento aplicado.' },
 ]
 
+// Caminho de um projeto até a vitrine.
 const ETAPAS = [
   { titulo: 'Desenvolvimento', texto: 'Estudantes desenvolvem projetos integradores nas unidades curriculares, com orientação de professores.' },
   { titulo: 'Cadastro', texto: 'Editores cadastram o trabalho com resumo, autores, orientadores, imagens, vídeo e pôster em PDF.' },
   { titulo: 'Revisão e publicação', texto: 'Após revisão, o trabalho é publicado e passa a aparecer na vitrine pública.' },
-  { titulo: 'Divulgação', texto: 'Visitantes pesquisam, favoritam e compartilham os projetos — inclusive via QR Code nos pôsteres.' },
+  { titulo: 'Divulgação', texto: 'Visitantes pesquisam, favoritam e compartilham os projetos - inclusive via QR Code nos pôsteres.' },
 ]
 
+// Tipos de usuário.
 const PERFIS = [
   { icone: Search, titulo: 'Visitante', texto: 'Consulta, pesquisa e visualiza os trabalhos publicados, sem necessidade de cadastro.' },
   { icone: PenSquare, titulo: 'Editor', texto: 'Cadastra, edita, publica e atualiza os trabalhos e seus materiais.' },
   { icone: ShieldCheck, titulo: 'Administrador', texto: 'Gerencia usuários, áreas do conhecimento, edições, instituições e todos os trabalhos.' },
 ]
 
+// Perguntas frequentes.
 const PERGUNTAS = [
   { titulo: 'Preciso me cadastrar para ver os trabalhos?', conteudo: 'Não. A vitrine é pública: qualquer pessoa pode pesquisar e visualizar os trabalhos publicados.' },
   { titulo: 'Como encontro um trabalho específico?', conteudo: 'Na Vitrine, pesquise pelo título, nome de um autor, instituição, curso ou palavra-chave. Também é possível filtrar por área do conhecimento, edição e ano.' },
@@ -34,6 +39,7 @@ const PERGUNTAS = [
   { titulo: 'Como meus dados são tratados?', conteudo: 'Os dados enviados pelo formulário de contato são usados apenas para responder à sua mensagem, conforme a Lei Geral de Proteção de Dados (LGPD).' },
 ]
 
+// Apresentação, etapas, perfis, perguntas e convite.
 export default function Sobre() {
   useDocumentTitle('Sobre a mostra')
   return (
@@ -46,6 +52,7 @@ export default function Sobre() {
         subtitulo={`A Mostra de Projetos Acadêmicos da ${config.instituicao} reúne, organiza e divulga os trabalhos desenvolvidos por estudantes e professores.`}
       />
 
+      {/* Apresentação e pilares. */}
       <section className="container-app grid items-center gap-12 py-20 lg:grid-cols-2">
         <Reveal direcao="direita">
           <h2 className="mt-3 text-3xl font-extrabold md:text-4xl">Conhecimento que sai da sala de aula</h2>
@@ -80,6 +87,7 @@ export default function Sobre() {
         </div>
       </section>
 
+      {/* Etapas e perfis. */}
       <section className="bg-gradient-to-b from-transparent via-senac-50/70 to-transparent py-20 dark:via-senac-950/40">
         <div className="container-app grid gap-12 lg:grid-cols-2">
           <div>
@@ -122,11 +130,13 @@ export default function Sobre() {
         </div>
       </section>
 
+      {/* Perguntas frequentes. */}
       <section className="container-app max-w-4xl py-20">
         <SectionHeading centralizado titulo="Perguntas frequentes" />
         <Accordion itens={PERGUNTAS} />
       </section>
 
+      {/* Convite para participar. */}
       <section className="container-app">
         <Reveal>
           <div className="card flex flex-col items-center gap-4 p-10 text-center">

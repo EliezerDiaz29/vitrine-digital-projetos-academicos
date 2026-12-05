@@ -1,13 +1,16 @@
+/** Seleção de vários itens, usada no cadastro de trabalhos. */
 import { useEffect, useId, useMemo, useRef, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { Check, ChevronDown, GripVertical, Search, X } from 'lucide-react'
+import { Check, ChevronDown, ChevronLeft, ChevronRight, GripVertical, Search, X } from 'lucide-react'
 
+// Uma opção da lista.
 export interface OpcaoMulti {
   valor: number
   rotulo: string
   detalhe?: string
 }
 
+// Configuração do campo.
 interface MultiSelectProps {
   rotulo: string
   opcoes: OpcaoMulti[]
@@ -17,7 +20,7 @@ interface MultiSelectProps {
   erro?: string
   ajuda?: ReactNode
   placeholder?: string
-  /** Exibe a posição (1º, 2º...) — útil para a ordem dos autores. */
+  /** Exibe a posição (1º, 2º...) - útil para a ordem dos autores. */
   ordenado?: boolean
   obrigatorio?: boolean
   acaoExtra?: ReactNode
@@ -31,6 +34,7 @@ export function MultiSelect({ rotulo, opcoes, selecionados, aoMudar, maximo, err
   const id = useId()
   const limiteAtingido = maximo !== undefined && selecionados.length >= maximo
 
+  // Fecha a lista ao clicar fora.
   useEffect(() => {
     if (!aberto) return
     const fechar = (e: MouseEvent) => !container.current?.contains(e.target as Node) && setAberto(false)
@@ -38,16 +42,19 @@ export function MultiSelect({ rotulo, opcoes, selecionados, aoMudar, maximo, err
     return () => document.removeEventListener('mousedown', fechar)
   }, [aberto])
 
+  // Filtra pelo nome ou detalhe, limitando a 50 resultados.
   const filtradas = useMemo(() => {
     const termo = busca.trim().toLowerCase()
     return opcoes.filter((o) => !termo || o.rotulo.toLowerCase().includes(termo) || o.detalhe?.toLowerCase().includes(termo)).slice(0, 50)
   }, [opcoes, busca])
 
+  // Inclui ou remove, respeitando o limite.
   const alternar = (valor: number) => {
     if (selecionados.includes(valor)) aoMudar(selecionados.filter((v) => v !== valor))
     else if (!limiteAtingido) aoMudar([...selecionados, valor])
   }
 
+  // Troca a posição de um item (ordem de autoria).
   const mover = (indice: number, passo: number) => {
     const destino = indice + passo
     if (destino < 0 || destino >= selecionados.length) return
@@ -73,6 +80,7 @@ export function MultiSelect({ rotulo, opcoes, selecionados, aoMudar, maximo, err
         {acaoExtra}
       </div>
 
+      {/* Etiquetas dos itens escolhidos. */}
       {selecionados.length > 0 && (
         <ul className="mb-2 flex flex-wrap gap-2" aria-label={`${rotulo} selecionados`}>
           <AnimatePresence initial={false}>
@@ -95,10 +103,10 @@ export function MultiSelect({ rotulo, opcoes, selecionados, aoMudar, maximo, err
                 {ordenado && selecionados.length > 1 && (
                   <span className="flex">
                     <button type="button" onClick={() => mover(i, -1)} disabled={i === 0} className="rounded px-1 text-xs disabled:opacity-30" aria-label={`Mover ${nome(v)} para cima`}>
-                      ←
+                      <ChevronLeft className="size-3.5" aria-hidden />
                     </button>
                     <button type="button" onClick={() => mover(i, 1)} disabled={i === selecionados.length - 1} className="rounded px-1 text-xs disabled:opacity-30" aria-label={`Mover ${nome(v)} para baixo`}>
-                      →
+                      <ChevronRight className="size-3.5" aria-hidden />
                     </button>
                   </span>
                 )}
@@ -124,6 +132,7 @@ export function MultiSelect({ rotulo, opcoes, selecionados, aoMudar, maximo, err
         <ChevronDown className={`size-4 text-suave transition-transform ${aberto ? 'rotate-180' : ''}`} />
       </button>
 
+      {/* Lista pesquisável. */}
       <AnimatePresence>
         {aberto && (
           <motion.div

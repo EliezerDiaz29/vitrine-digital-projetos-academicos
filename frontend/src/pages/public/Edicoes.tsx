@@ -10,6 +10,7 @@ import { formatarData, pluralizar } from '@/utils/formatters'
 /** Edições anteriores e atual (RF45, RF46, RF47). */
 export default function Edicoes() {
   useDocumentTitle('Edições')
+  // Edições com a indicação de qual é a atual.
   const { dados, carregando, erro, recarregar } = useAsync(() => publicService.edicoes(), [])
   const atualId = dados?.meta.atualId
 
@@ -33,6 +34,7 @@ export default function Edicoes() {
         ) : !dados?.data.length ? (
           <EmptyState titulo="Nenhuma edição cadastrada" />
         ) : (
+          // Uma entrada por edição, destacando a vigente.
           <Timeline
             itens={dados.data.map((e) => {
               const atual = e.id === atualId
@@ -61,7 +63,7 @@ export default function Edicoes() {
                           {e.data_inicio && (
                             <li className="flex items-center gap-1.5">
                               <CalendarDays className="size-4" />
-                              {formatarData(e.data_inicio, { day: '2-digit', month: 'short' })} – {formatarData(e.data_fim, { day: '2-digit', month: 'short', year: 'numeric' })}
+                              {formatarData(e.data_inicio, { day: '2-digit', month: 'short' })} - {formatarData(e.data_fim, { day: '2-digit', month: 'short', year: 'numeric' })}
                             </li>
                           )}
                           {e.local && (
@@ -75,6 +77,7 @@ export default function Edicoes() {
                         </ul>
                       </div>
                     </div>
+                    {/* Atalho para a vitrine filtrada. */}
                     <Link
                       to={`/vitrine?edicao=${e.slug}`}
                       className="flex items-center justify-between border-t border-borda bg-superficie-2/50 px-6 py-3 text-sm font-semibold text-primaria transition group-hover:bg-senac-50 dark:group-hover:bg-senac-500/10"

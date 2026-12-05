@@ -1,7 +1,9 @@
+/** Seleção de arquivos para envio. */
 import { useRef, useState } from 'react'
 import { motion } from 'framer-motion'
 import { UploadCloud } from 'lucide-react'
 
+// Restrições e andamento do envio.
 interface FileDropzoneProps {
   aoSelecionar: (arquivos: File[]) => void
   aceitar?: string
@@ -13,10 +15,12 @@ interface FileDropzoneProps {
 
 /** Área de upload com arrastar-e-soltar, validação de tamanho e barra de progresso. */
 export function FileDropzone({ aoSelecionar, aceitar = 'image/jpeg,image/png,image/webp,image/gif,application/pdf', tamanhoMaxMb = 10, desabilitado, progresso, descricao }: FileDropzoneProps) {
+  // Destaque visual durante o arraste e aviso de arquivos recusados.
   const [arrastando, setArrastando] = useState(false)
   const [aviso, setAviso] = useState('')
   const input = useRef<HTMLInputElement>(null)
 
+  // Separa os arquivos válidos, limitados a dez por vez.
   const processar = (lista: FileList | null) => {
     if (!lista?.length) return
     const tipos = aceitar.split(',')
@@ -51,13 +55,14 @@ export function FileDropzone({ aoSelecionar, aceitar = 'image/jpeg,image/png,ima
           <UploadCloud className="size-7" />
         </motion.span>
         <span className="font-semibold">{arrastando ? 'Solte os arquivos aqui' : 'Arraste arquivos ou clique para selecionar'}</span>
-        <span className="mt-1 text-xs text-suave">{descricao ?? `JPG, PNG, WEBP, GIF ou PDF · até ${tamanhoMaxMb} MB cada · máx. 10 por vez`}</span>
+        <span className="mt-1 text-xs text-suave">{descricao ?? `JPG, PNG, WEBP, GIF ou PDF, até ${tamanhoMaxMb} MB cada, máx. 10 por vez`}</span>
         {typeof progresso === 'number' && (
           <span className="absolute inset-x-0 bottom-0 h-1.5 bg-superficie-2">
             <motion.span className="block h-full bg-gradient-to-r from-senac-500 to-laranja-500" animate={{ width: `${progresso}%` }} />
           </span>
         )}
       </motion.button>
+      {/* Campo nativo escondido, aberto pelo botão acima. */}
       <input ref={input} type="file" multiple accept={aceitar} className="hidden" onChange={(e) => { processar(e.target.files); e.target.value = '' }} aria-label="Selecionar arquivos" />
       {aviso && <p role="alert" className="mt-2 text-xs font-medium text-laranja-600">{aviso}</p>}
     </div>

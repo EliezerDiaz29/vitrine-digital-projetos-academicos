@@ -1,3 +1,4 @@
+/** Página completa de um trabalho (RF19 a RF30). */
 import { Link, useParams } from 'react-router-dom'
 import { motion } from 'framer-motion'
 import {
@@ -14,7 +15,7 @@ import {
   PlayCircle,
   Tags,
   UserRound,
-  Users,
+  Star, Users,
 } from 'lucide-react'
 import { Breadcrumbs } from '@/components/layout/Breadcrumbs'
 import { SectionHeading } from '@/components/layout/SectionHeading'
@@ -34,6 +35,7 @@ import { publicService } from '@/services/publicService'
 import { formatarData, formatarNumero, formatarTitulacao } from '@/utils/formatters'
 import type { TipoLink } from '@/types'
 
+// Nome exibido para cada tipo de link.
 const ROTULO_LINK: Record<TipoLink, string> = {
   video: 'Vídeo',
   repositorio: 'Repositório',
@@ -42,6 +44,7 @@ const ROTULO_LINK: Record<TipoLink, string> = {
   outro: 'Link',
 }
 
+// Esqueleto exibido durante o carregamento.
 function CarregandoDetalhe() {
   return (
     <div className="container-app py-12" aria-busy="true">
@@ -56,11 +59,13 @@ function CarregandoDetalhe() {
   )
 }
 
+// Busca o trabalho pelo endereço e monta as seções disponíveis.
 export default function TrabalhoDetalhe() {
   const { slug = '' } = useParams()
   const { dados: t, carregando, erro, status, recarregar } = useAsync(() => publicService.trabalho(slug), [slug])
   useDocumentTitle(t?.titulo ?? (status === 404 ? 'Trabalho não encontrado' : 'Carregando trabalho'))
 
+  // Carregamento, erro e trabalho inexistente.
   if (carregando && !t) return <CarregandoDetalhe />
 
   if (!t || erro) {
@@ -83,6 +88,7 @@ export default function TrabalhoDetalhe() {
     )
   }
 
+  // Dados derivados usados na página.
   const capa = t.imagens[0]
   const responsavel = t.orientadores.filter((o) => o.tipo === 'responsavel')
   const colaboradores = t.orientadores.filter((o) => o.tipo !== 'responsavel')
@@ -121,10 +127,10 @@ export default function TrabalhoDetalhe() {
               <Link to={`/vitrine?edicao=${t.edicao.slug}`}>
                 <Badge tom="laranja">{t.edicao.nome}</Badge>
               </Link>
-              {t.destaque && <Badge tom="laranja">★ Destaque</Badge>}
+              {t.destaque && <Badge tom="laranja"><Star className="size-3.5 fill-current" aria-hidden /> Destaque</Badge>}
             </div>
 
-            {/* RF20 — título completo */}
+            {/* RF20 - título completo */}
             <h1 className="mt-5 max-w-4xl text-3xl leading-tight font-extrabold md:text-5xl">{t.titulo}</h1>
 
             <div className="mt-5 flex flex-wrap gap-x-6 gap-y-2 text-sm text-suave">
@@ -153,13 +159,14 @@ export default function TrabalhoDetalhe() {
       </header>
 
       <div className="container-app grid gap-10 py-12 lg:grid-cols-[1fr_340px]">
+        {/* Conteúdo principal. */}
         <div className="min-w-0 space-y-12">
-          {/* RF25 — resumo */}
+          {/* RF25 - resumo */}
           <ContentSection id="resumo" titulo="Resumo" icone={<BookOpen className="size-5" />}>
             <p className="text-base leading-relaxed whitespace-pre-line text-texto/90 md:text-lg">{t.resumo}</p>
           </ContentSection>
 
-          {/* RF26 — palavras-chave */}
+          {/* RF26 - palavras-chave */}
           {t.palavrasChave.length > 0 && (
             <ContentSection id="palavras" titulo="Palavras-chave" icone={<Tags className="size-5" />}>
               <ul className="flex flex-wrap gap-2">
@@ -177,28 +184,28 @@ export default function TrabalhoDetalhe() {
             </ContentSection>
           )}
 
-          {/* RF27 — imagens */}
+          {/* RF27 - imagens */}
           {t.imagens.length > 0 && (
             <ContentSection id="galeria" titulo="Galeria de imagens" icone={<Images className="size-5" />}>
               <Gallery imagens={t.imagens} />
             </ContentSection>
           )}
 
-          {/* RF28 — vídeo */}
+          {/* RF28 - vídeo */}
           {t.video_url && (
             <ContentSection id="video" titulo="Vídeo de apresentação" icone={<PlayCircle className="size-5" />}>
               <VideoEmbed url={t.video_url} titulo={t.titulo} capa={capa?.url} />
             </ContentSection>
           )}
 
-          {/* RF29 — documentos */}
+          {/* RF29 - documentos */}
           {t.documentos.length > 0 && (
             <ContentSection id="documentos" titulo="Pôster e documentos" icone={<FileText className="size-5" />}>
               <DocumentList documentos={t.documentos} />
             </ContentSection>
           )}
 
-          {/* RF30 — links externos */}
+          {/* RF30 - links externos */}
           {links.length > 0 && (
             <ContentSection id="links" titulo="Links relacionados" icone={<LinkIcon className="size-5" />}>
               <ul className="grid gap-3 sm:grid-cols-2">
@@ -225,8 +232,9 @@ export default function TrabalhoDetalhe() {
           )}
         </div>
 
+        {/* Informações complementares. */}
         <aside className="space-y-6 lg:sticky lg:top-24 lg:self-start">
-          {/* RF21 — autores */}
+          {/* RF21 - autores */}
           <div className="card p-5">
             <h2 className="mb-3 flex items-center gap-2 text-2xl">
               <Users className="size-4" /> Autores ({t.autores.length})
@@ -238,7 +246,7 @@ export default function TrabalhoDetalhe() {
             </ul>
           </div>
 
-          {/* RF22 — orientadores */}
+          {/* RF22 - orientadores */}
           <div className="card p-5">
             <h2 className="mb-3 flex items-center gap-2 text-2xl">
               <UserRound className="size-4" /> Orientação
@@ -255,7 +263,7 @@ export default function TrabalhoDetalhe() {
             </ul>
           </div>
 
-          {/* RF23 / RF24 — instituição, curso e área */}
+          {/* RF23 / RF24 - instituição, curso e área */}
           <div className="card space-y-4 p-5 text-sm">
             <div className="flex gap-3">
               <Building2 className="mt-0.5 size-5 shrink-0 text-laranja-500" />
@@ -295,6 +303,7 @@ export default function TrabalhoDetalhe() {
         </aside>
       </div>
 
+      {/* Sugestões da mesma área. */}
       {!!t.relacionados?.length && (
         <section className="container-app pt-4">
           <SectionHeading titulo={`Mais trabalhos de ${t.area.nome}`} />
