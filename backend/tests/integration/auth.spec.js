@@ -1,9 +1,11 @@
+/** Testes de login, sessão, perfil e troca de senha. */
 import { describe, it, expect, afterAll } from 'vitest';
 import jwt from 'jsonwebtoken';
 import { api, BASE, CREDENCIAIS, tokenDe, bearer } from '../helpers.js';
 import { Usuario } from '../../src/models/index.js';
 import env from '../../src/config/env.js';
 
+// Grupo de casos relacionados.
 describe('POST /sessoes (login)', () => {
   it('autentica com credenciais válidas e devolve token + usuário sem a senha', async () => {
     const res = await api().post(`${BASE}/sessoes`).send(CREDENCIAIS.admin);
@@ -50,6 +52,7 @@ describe('POST /sessoes (login)', () => {
   });
 });
 
+// Grupo de casos relacionados.
 describe('GET /perfil', () => {
   it('retorna o usuário autenticado', async () => {
     const res = await api().get(`${BASE}/perfil`).set(bearer(await tokenDe('editor')));
@@ -92,9 +95,11 @@ describe('GET /perfil', () => {
   });
 });
 
+// Grupo de casos relacionados.
 describe('PATCH /perfil/senha', () => {
   const email = 'troca.senha@senac.br';
 
+  // Limpa o que os casos criaram.
   afterAll(async () => {
     await Usuario.destroy({ where: { email } });
   });
@@ -133,6 +138,7 @@ describe('PATCH /perfil/senha', () => {
   });
 });
 
+// Grupo de casos relacionados.
 describe('Armazenamento seguro de senhas (RNF05)', () => {
   it('salva somente o hash bcrypt, nunca a senha em texto puro', async () => {
     const admin = await Usuario.scope('comSenha').findOne({ where: { email: CREDENCIAIS.admin.email } });
@@ -141,9 +147,11 @@ describe('Armazenamento seguro de senhas (RNF05)', () => {
   });
 });
 
+// Grupo de casos relacionados.
 describe('Atualização de senha pelo model', () => {
   const email = 'hash.update@senac.br';
 
+  // Limpa o que os casos criaram.
   afterAll(async () => {
     await Usuario.destroy({ where: { email } });
   });
@@ -167,5 +175,30 @@ describe('Atualização de senha pelo model', () => {
     await antes.update({ nome: 'Hash Update Renomeado' });
     const depois = await Usuario.scope('comSenha').findOne({ where: { email } });
     expect(depois.senha_hash).toBe(antes.senha_hash);
+  });
+});
+
+// Sessão curta, renovada enquanto há uso.
+describe('Encerramento da sessão por inatividade', () => {
+  const entrar = () => api().post(`${BASE}/sessoes`).send(CREDENCIAIS.admin);
+
+  it('o token vale somente pelo período de inatividade', async () => {
+    const { body } = await entrar();
+    const { exp, iat } = jwt.decode(body.data.token);
+    expect(body.data.inatividadeMinutos).toBe(env.session.idleMinutes);
+    expect(exp - iat).toBe(env.session.idleMinutes * 60 + 60);
+  });
+
+  it('renova o token de quem está autenticado, mantendo o início da sessão', async () => {
+    const { body } = await entrar();
+    const res = await api().post(`${BASE}/sessoes/renovacao`).set(bearer(body.data.token));
+    expect(res.status).toBe(201);
+    expect(jwt.decode(res.body.data.token).inicio).toBe(jwt.decode(body.data.token).inicio);
+  });
+
+  it('não renova sem token nem depois da duração máxima', async () => {
+    expect((await api().post(`${BASE}/sessoes/renovacao`)).status).toBe(401);
+    const antigo = jwt.sign({ sub: 1, papel: 'admin', inicio: 1000 }, env.jwt.secret, { expiresIn: 60 });
+    expect((await api().post(`${BASE}/sessoes/renovacao`).set(bearer(antigo))).status).toBe(401);
   });
 });

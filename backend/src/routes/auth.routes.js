@@ -1,3 +1,4 @@
+/** Rotas de sessão e perfil do usuário. */
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import AuthController from '../controllers/AuthController.js';
@@ -17,7 +18,9 @@ const loginLimiter = rateLimit({
   message: { message: 'Muitas tentativas de login. Tente novamente em alguns minutos.' },
 });
 
+// Login (público) e rotas do próprio usuário (exigem token).
 router.post('/sessoes', loginLimiter, validate(loginRules), AuthController.criarSessao);
+router.post('/sessoes/renovacao', autenticar, AuthController.renovarSessao);
 router.get('/perfil', autenticar, AuthController.perfil);
 router.patch('/perfil/senha', autenticar, validate(alterarSenhaRules), AuthController.alterarSenha);
 
