@@ -195,3 +195,10 @@
     scrollbar-width: none;
   }
 }
+
+/* Transição de tema (View Transitions API): desativa o crossfade padrão. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
