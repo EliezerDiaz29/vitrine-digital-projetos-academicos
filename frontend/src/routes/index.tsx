@@ -16,6 +16,8 @@ const Contato = lazy(() => import('@/pages/public/Contato'))
 const Favoritos = lazy(() => import('@/pages/public/Favoritos'))
 const Login = lazy(() => import('@/pages/admin/Login'))
 const Dashboard = lazy(() => import('@/pages/admin/Dashboard'))
+const TrabalhosAdmin = lazy(() => import('@/pages/admin/TrabalhosAdmin'))
+const TrabalhoForm = lazy(() => import('@/pages/admin/TrabalhoForm'))
 const NotFound = lazy(() => import('@/pages/public/NotFound'))
 
 const carregar = (pagina: ReactNode) => <Suspense fallback={<Spinner />}>{pagina}</Suspense>
@@ -28,7 +30,12 @@ export const router = createBrowserRouter([
     children: [
       {
         element: <AdminLayout />,
-        children: [{ index: true, element: carregar(<Dashboard />) }],
+        children: [
+          { index: true, element: carregar(<Dashboard />) },
+          { path: 'trabalhos', element: carregar(<TrabalhosAdmin />) },
+          { path: 'trabalhos/novo', element: carregar(<TrabalhoForm />) },
+          { path: 'trabalhos/:id/editar', element: carregar(<TrabalhoForm />) },
+        ],
       },
     ],
   },
