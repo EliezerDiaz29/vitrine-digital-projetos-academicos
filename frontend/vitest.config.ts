@@ -11,6 +11,8 @@ export default mergeConfig(
       include: ['src/**/*.spec.{ts,tsx}'],
       css: false,
       restoreMocks: true,
+      // Alguns testes simulam a digitação de textos longos.
+      testTimeout: 15000,
       coverage: {
         provider: 'v8',
         include: ['src/**/*.{ts,tsx}'],
