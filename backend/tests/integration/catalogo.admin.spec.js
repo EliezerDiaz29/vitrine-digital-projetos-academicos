@@ -110,6 +110,14 @@ describe('Edições (RF42, RF43, CA11)', () => {
     expect((await Edicao.findOne({ where: { ativa: true } })).id).toBe(atualAntes.id);
   });
 
+  it('mantém o slug (links públicos) ao editar sem mudar o nome', async () => {
+    const edicao = await Edicao.findOne({ where: { slug: 'mostra-2025' } });
+    const res = await req().put(`/edicoes/${edicao.id}`, { nome: edicao.nome, ano: edicao.ano, tema: 'Tema atualizado' });
+    expect(res.status).toBe(200);
+    expect(res.body.data.slug).toBe('mostra-2025');
+    expect(res.body.data.tema).toBe('Tema atualizado');
+  });
+
   it('valida o período (término após início)', async () => {
     const res = await req().post('/edicoes', {
       nome: 'Período inválido',
