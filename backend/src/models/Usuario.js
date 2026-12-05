@@ -3,6 +3,14 @@ import bcrypt from 'bcryptjs';
 
 const SALT_ROUNDS = 10;
 
+/** Gera o hash quando uma nova senha foi informada (evita refazer o hash da mesma senha). */
+async function aplicarHash(usuario) {
+  if (usuario.senha && usuario.senhaComHash !== usuario.senha) {
+    usuario.senha_hash = await bcrypt.hash(usuario.senha, SALT_ROUNDS);
+    usuario.senhaComHash = usuario.senha;
+  }
+}
+
 export default class Usuario extends Model {
   static init(sequelize) {
     return super.init(
@@ -31,11 +39,13 @@ export default class Usuario extends Model {
         defaultScope: { attributes: { exclude: ['senha_hash'] } },
         scopes: { comSenha: { attributes: { include: ['senha_hash'] } } },
         hooks: {
+          // Na criação o hash precisa existir antes da validação (senha_hash é obrigatório).
           async beforeValidate(usuario) {
-            if (usuario.senha) {
-              usuario.senha_hash = await bcrypt.hash(usuario.senha, SALT_ROUNDS);
-            }
+            if (usuario.isNewRecord) await aplicarHash(usuario);
           },
+          // Nas atualizações o hash é gerado no beforeSave: o Sequelize só inclui no UPDATE
+          // os campos alterados neste hook (alterações feitas no beforeValidate seriam ignoradas).
+          beforeSave: aplicarHash,
         },
       },
     );
