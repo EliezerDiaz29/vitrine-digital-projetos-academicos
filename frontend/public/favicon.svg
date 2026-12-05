@@ -1,12 +1,7 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#0060B6"/>
-      <stop offset="1" stop-color="#003366"/>
-    </linearGradient>
-  </defs>
-  <rect width="64" height="64" rx="16" fill="url(#g)"/>
-  <path d="M18 22l14-7 14 7-14 7z" fill="#fff"/>
-  <path d="M24 27v9c0 3 4 6 8 6s8-3 8-6v-9l-8 4z" fill="#fff" fill-opacity=".85"/>
-  <circle cx="48" cy="46" r="7" fill="#F7941D"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48">
+  <!-- Marca da Vitrine Digital: livro aberto em "V" atrás do reflexo de um vidro de vitrine -->
+  <rect width="48" height="48" rx="12" fill="#004A8D"/>
+  <path d="M23 17.5C17.5 13 12 12 6 13v20c6-1 11.5 0 17 4.5Z" fill="#fff"/>
+  <path d="M25 17.5C30.5 13 36 12 42 13v20c-6-1-11.5 0-17 4.5Z" fill="#F7941D"/>
+  <path d="M34.5 4.5 43.5 13.5M39 3.5 44.5 9" stroke="#fff" stroke-opacity=".45" stroke-width="1.6" stroke-linecap="round" fill="none"/>
 </svg>
