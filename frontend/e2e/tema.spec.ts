@@ -1,5 +1,7 @@
+/** Teste ponta a ponta do tema. */
 import { expect, test } from '@playwright/test'
 
+// Alterna, recarrega e confere a persistência.
 test('alterna o modo escuro e mantém a escolha após recarregar', async ({ page }) => {
   await page.goto('/')
   const html = page.locator('html')

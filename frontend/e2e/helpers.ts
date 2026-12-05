@@ -1,5 +1,7 @@
+/** Apoio aos testes ponta a ponta. */
 import { expect, type Page } from '@playwright/test'
 
+// Contas criadas pelos seeders.
 export const ADMIN = { email: 'admin@senac.br', senha: 'Admin@123' }
 export const EDITOR = { email: 'editor@senac.br', senha: 'Editor@123' }
 

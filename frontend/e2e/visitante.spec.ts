@@ -1,5 +1,7 @@
+/** Testes ponta a ponta da área pública. */
 import { expect, test } from '@playwright/test'
 
+// Percurso de quem visita a vitrine.
 test.describe('Fluxo do visitante', () => {
   test('página inicial apresenta o evento, números e destaques (CA01)', async ({ page }) => {
     await page.goto('/')
@@ -9,11 +11,11 @@ test.describe('Fluxo do visitante', () => {
     await expect(page.getByRole('heading', { name: 'Em destaque' })).toBeVisible()
   })
 
-  test('vitrine → filtro por área → pesquisa → detalhes → favoritos (CA02–CA06)', async ({ page }) => {
+  test('vitrine, filtro por área, pesquisa, detalhes, favoritos (CA02-CA06)', async ({ page }) => {
     await page.goto('/vitrine')
     await expect(page.getByText(/26 trabalhos encontrados/)).toBeVisible()
 
-    // CA03 — filtrar por área
+    // CA03 - filtrar por área
     await page.getByRole('tab', { name: /Tecnologia da Informação/ }).click()
     await expect(page).toHaveURL(/area=tecnologia-da-informacao/)
     const cards = page.getByRole('article')
@@ -22,11 +24,11 @@ test.describe('Fluxo do visitante', () => {
       await expect(badge).toBeVisible()
     }
 
-    // CA04 — pesquisar pelo título
+    // CA04 - pesquisar pelo título
     await page.getByRole('searchbox', { name: 'Pesquisar trabalhos' }).fill('phishing')
     await expect(page.getByText('1 trabalho encontrado')).toBeVisible()
 
-    // CA06 — abrir o trabalho
+    // CA06 - abrir o trabalho
     await page.getByRole('link', { name: /Ver detalhes de Detecção de phishing/ }).click()
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('Detecção de phishing em e-mails com aprendizado de máquina')
     await expect(page.getByRole('heading', { name: 'Resumo' })).toBeVisible()
@@ -58,7 +60,7 @@ test.describe('Fluxo do visitante', () => {
     await expect(page.getByText(/26 trabalhos encontrados/)).toBeVisible()
   })
 
-  test('edições anteriores continuam disponíveis (RF45–RF47)', async ({ page }) => {
+  test('edições anteriores continuam disponíveis (RF45-RF47)', async ({ page }) => {
     await page.goto('/edicoes')
     await page.getByRole('link', { name: 'Ver trabalhos desta edição' }).last().click()
     await expect(page).toHaveURL(/edicao=mostra-2024/)

@@ -1,6 +1,8 @@
+/** Testes ponta a ponta da área administrativa. */
 import { expect, test } from '@playwright/test'
 import { EDITOR, entrar } from './helpers'
 
+// Acesso, ciclo de um trabalho, edições, permissões e saída.
 test.describe('Área administrativa', () => {
   test('bloqueia o acesso sem autenticação (CA07)', async ({ page }) => {
     await page.goto('/admin/trabalhos')
@@ -16,11 +18,11 @@ test.describe('Área administrativa', () => {
     await expect(page.getByRole('alert')).toContainText('E-mail ou senha inválidos.')
   })
 
-  test('ciclo completo do trabalho: cadastrar → upload → publicar → vitrine → arquivar → excluir (CA08–CA10)', async ({ page, context }) => {
+  test('ciclo completo do trabalho: cadastrar, upload, publicar, vitrine, arquivar, excluir (CA08-CA10)', async ({ page, context }) => {
     await entrar(page)
     await expect(page.getByText('Trabalhos cadastrados')).toBeVisible()
 
-    // CA08 — cadastrar
+    // CA08 - cadastrar
     const titulo = `Projeto E2E ${Date.now()}`
     await page.goto('/admin/trabalhos/novo')
     await page.getByLabel('Título').fill(titulo)
@@ -47,7 +49,7 @@ test.describe('Área administrativa', () => {
     })
     await expect(page.getByText(/arquivo\(s\) enviado/)).toBeVisible()
 
-    // Publicar (CA09 — editar)
+    // Publicar (CA09 - editar)
     await page.getByText('Publicado', { exact: true }).click()
     await page.getByRole('button', { name: 'Salvar alterações' }).click()
     await expect(page.getByText('Trabalho atualizado com sucesso!')).toBeVisible()
@@ -57,7 +59,7 @@ test.describe('Área administrativa', () => {
     await vitrine.goto(`/vitrine?q=${encodeURIComponent(titulo)}`)
     await expect(vitrine.getByRole('heading', { name: titulo })).toBeVisible()
 
-    // CA10 — arquivar pela listagem → some da vitrine
+    // CA10 - arquivar pela listagem, some da vitrine
     await page.goto(`/admin/trabalhos?q=${encodeURIComponent(titulo)}`)
     await page.getByRole('combobox', { name: `Situação de ${titulo}` }).selectOption('arquivado')
     await expect(page.getByText('agora está arquivado')).toBeVisible()
@@ -88,6 +90,27 @@ test.describe('Área administrativa', () => {
     await expect(page.getByRole('link', { name: 'Usuários' })).toHaveCount(0)
     await page.goto('/admin/usuarios')
     await expect(page.getByText('Acesso restrito')).toBeVisible()
+  })
+
+  test('depois do login o painel responde ao teclado', async ({ page }) => {
+    await entrar(page)
+    await expect(page.getByText('Trabalhos cadastrados')).toBeVisible()
+    await page.keyboard.press('Control+/')
+    await expect(page.getByRole('dialog', { name: 'Atalhos de teclado' })).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(page.getByRole('dialog')).toBeHidden()
+    // Ctrl + B recolhe e volta a expandir o menu lateral.
+    await page.keyboard.press('Control+b')
+    await expect(page.getByRole('button', { name: 'Expandir menu' })).toBeVisible()
+    await page.keyboard.press('Control+b')
+    await expect(page.getByRole('button', { name: 'Recolher menu' })).toBeVisible()
+    // Ctrl + L troca o tema com a animação em círculo.
+    await page.keyboard.press('Control+l')
+    await expect(page.locator('html')).toHaveClass(/dark/)
+    await page.keyboard.press('Control+2')
+    await expect(page).toHaveURL(/\/admin\/trabalhos$/)
+    await page.keyboard.press('Control+q')
+    await expect(page).toHaveURL(/\/admin\/login/)
   })
 
   test('logout encerra a sessão', async ({ page }) => {
