@@ -58,11 +58,18 @@ export async function dadosHome() {
       areasComContagem(edicao?.id),
       Trabalho.findAll({
         where: { ...PUBLICADO, destaque: true },
+        attributes: { exclude: CAMPOS_INTERNOS },
         include: includesCard(),
         order: ORDENACOES.recentes,
         limit: 6,
       }),
-      Trabalho.findAll({ where: PUBLICADO, include: includesCard(), order: ORDENACOES.recentes, limit: 4 }),
+      Trabalho.findAll({
+        where: PUBLICADO,
+        attributes: { exclude: CAMPOS_INTERNOS },
+        include: includesCard(),
+        order: ORDENACOES.recentes,
+        limit: 4,
+      }),
     ]);
 
   return {
@@ -93,6 +100,7 @@ export async function listarTrabalhosPublicos(query) {
   const [{ rows, count }, contagemAreas] = await Promise.all([
     Trabalho.findAndCountAll({
       where,
+      attributes: { exclude: CAMPOS_INTERNOS },
       include: includesCard(),
       order: ordem,
       limit: paginacao.limit,
@@ -198,6 +206,7 @@ export async function detalheTrabalhoPublico(slugOuId) {
 
   const relacionadosRaw = await Trabalho.findAll({
     where: { ...PUBLICADO, area_id: trabalho.area_id, id: { [Op.ne]: trabalho.id } },
+    attributes: { exclude: CAMPOS_INTERNOS },
     include: includesCard(),
     order: [['destaque', 'DESC'], ['visualizacoes', 'DESC']],
     limit: 3,
