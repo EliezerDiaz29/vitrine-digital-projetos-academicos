@@ -1,0 +1,12 @@
+{
+  "name": "Vitrine Digital de Projetos Acadêmicos",
+  "short_name": "Vitrine",
+  "lang": "pt-BR",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0B1B2E",
+  "theme_color": "#16315F",
+  "icons": [
+    { "src": "/8-icone-app-512-escuro.png", "sizes": "512x512", "type": "image/png" }
+  ]
+}
