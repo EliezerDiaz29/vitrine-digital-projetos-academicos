@@ -158,7 +158,7 @@ export default function Home() {
           >
             <Scene3D className="absolute inset-0" />
             <motion.div
-              className="vidro absolute bottom-6 left-0 hidden rounded-2xl px-4 py-3 shadow-elevada sm:block"
+              className="vidro absolute bottom-28 -left-2 hidden rounded-2xl px-4 py-3 shadow-elevada sm:block"
               animate={{ y: [0, -10, 0] }}
               transition={{ duration: 5, repeat: Infinity, ease: 'easeInOut' }}
             >
@@ -166,7 +166,7 @@ export default function Home() {
               <p className="font-display text-2xl font-extrabold text-primaria">{stats?.totalPublicados ?? '—'}</p>
             </motion.div>
             <motion.div
-              className="vidro absolute top-8 right-0 hidden rounded-2xl px-4 py-3 shadow-elevada sm:block"
+              className="vidro absolute top-4 -right-2 hidden rounded-2xl px-4 py-3 shadow-elevada sm:block"
               animate={{ y: [0, 10, 0] }}
               transition={{ duration: 6, repeat: Infinity, ease: 'easeInOut' }}
             >

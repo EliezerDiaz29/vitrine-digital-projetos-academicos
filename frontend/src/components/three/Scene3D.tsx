@@ -24,13 +24,22 @@ class LimiteDeErro extends Component<{ fallback: ReactNode; children: ReactNode 
   }
 }
 
-/** Fallback estático (gradientes animados via CSS) para quem não tem WebGL ou prefere menos movimento. */
-function FallbackEstatico() {
+/** Fallback estático (estante em CSS) para quem não tem WebGL ou prefere menos movimento. */
+const LOMBADAS = [
+  ['#f7941d', 70], ['#0a58aa', 92], ['#16a34a', 64], ['#9333ea', 84], ['#0891b2', 88],
+  ['#0a58aa', 72], ['#dc2626', 80], ['#9333ea', 95], ['#f7941d', 66], ['#16a34a', 86],
+] as const
+
+function FallbackEstatico({ compacta = false }: { compacta?: boolean }) {
   return (
-    <div className="relative size-full" aria-hidden>
-      <div className="absolute top-1/2 left-1/2 size-56 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gradient-to-br from-senac-500 to-senac-800 opacity-80 blur-sm" />
-      <div className="absolute top-1/2 left-1/2 size-72 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-laranja-400/70" />
-      <div className="absolute top-[18%] left-[22%] size-10 rotate-12 rounded-lg bg-laranja-500/80" />
+    <div className="flex size-full items-center justify-center" aria-hidden>
+      <div className={`rounded-xl border-x-[10px] border-b-[14px] border-[#9a6a40] bg-[#e9dcc8] px-3 pt-6 shadow-elevada dark:bg-[#2a1f17] ${compacta ? 'scale-75' : ''}`}>
+        <div className="flex items-end gap-1">
+          {LOMBADAS.map(([cor, altura], i) => (
+            <span key={i} className="block w-5 rounded-t-sm" style={{ backgroundColor: cor, height: `${altura * 1.6}px` }} />
+          ))}
+        </div>
+      </div>
     </div>
   )
 }
@@ -43,13 +52,13 @@ export function Scene3D({ compacta = false, className = '' }: { compacta?: boole
   return (
     <div className={className}>
       {usar3D ? (
-        <LimiteDeErro fallback={<FallbackEstatico />}>
-          <Suspense fallback={<FallbackEstatico />}>
+        <LimiteDeErro fallback={<FallbackEstatico compacta={compacta} />}>
+          <Suspense fallback={<FallbackEstatico compacta={compacta} />}>
             <HeroScene compacta={compacta} />
           </Suspense>
         </LimiteDeErro>
       ) : (
-        <FallbackEstatico />
+        <FallbackEstatico compacta={compacta} />
       )}
     </div>
   )
