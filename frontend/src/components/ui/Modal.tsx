@@ -1,4 +1,4 @@
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
@@ -18,6 +18,13 @@ const LARGURAS = { sm: 'max-w-md', md: 'max-w-lg', lg: 'max-w-2xl', xl: 'max-w-4
 /** Modal acessível: fecha com ESC/clique fora, prende o foco e bloqueia a rolagem. */
 export function Modal({ aberto, aoFechar, titulo, descricao, children, rodape, largura = 'md' }: ModalProps) {
   const painel = useRef<HTMLDivElement>(null)
+  // Guarda o callback mais recente: o efeito abaixo depende apenas de "aberto".
+  // (Se dependesse de aoFechar, que muda a cada render do pai, o foco voltaria
+  // ao primeiro campo a cada tecla digitada.)
+  const aoFecharRef = useRef(aoFechar)
+  useLayoutEffect(() => {
+    aoFecharRef.current = aoFechar
+  })
 
   useEffect(() => {
     if (!aberto) return
@@ -34,7 +41,7 @@ export function Modal({ aberto, aoFechar, titulo, descricao, children, rodape, l
     }, 50)
 
     const aoTeclar = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') aoFechar()
+      if (e.key === 'Escape') aoFecharRef.current()
       if (e.key === 'Tab') {
         const lista = Array.from(focaveis())
         if (!lista.length) return
@@ -55,7 +62,7 @@ export function Modal({ aberto, aoFechar, titulo, descricao, children, rodape, l
       document.body.style.overflow = overflow
       focoAnterior?.focus?.()
     }
-  }, [aberto, aoFechar])
+  }, [aberto])
 
   return createPortal(
     <AnimatePresence>
