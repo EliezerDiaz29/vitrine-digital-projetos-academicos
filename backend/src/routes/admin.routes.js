@@ -7,7 +7,19 @@ import TrabalhoController from '../controllers/TrabalhoController.js';
 import AreaController from '../controllers/AreaController.js';
 import SubareaController from '../controllers/SubareaController.js';
 import EdicaoController from '../controllers/EdicaoController.js';
-import { areaRules, subareaRules, edicaoRules } from '../validators/catalogoValidator.js';
+import InstituicaoController from '../controllers/InstituicaoController.js';
+import CursoController from '../controllers/CursoController.js';
+import AutorController from '../controllers/AutorController.js';
+import OrientadorController from '../controllers/OrientadorController.js';
+import {
+  areaRules,
+  subareaRules,
+  edicaoRules,
+  instituicaoRules,
+  cursoRules,
+  autorRules,
+  orientadorRules,
+} from '../validators/catalogoValidator.js';
 
 const router = Router();
 
@@ -42,5 +54,13 @@ function recurso(caminho, controller, rules, escrita = admin) {
 recurso('/areas', AreaController, areaRules);
 recurso('/subareas', SubareaController, subareaRules);
 recurso('/edicoes', EdicaoController, edicaoRules);
+
+// Instituições e cursos — somente administradores (RF37).
+recurso('/instituicoes', InstituicaoController, instituicaoRules);
+recurso('/cursos', CursoController, cursoRules);
+
+// Autores e orientadores — toda a equipe pode cadastrar ao montar um trabalho (RF38).
+recurso('/autores', AutorController, autorRules, equipe);
+recurso('/orientadores', OrientadorController, orientadorRules, equipe);
 
 export default router;

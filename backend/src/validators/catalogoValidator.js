@@ -28,3 +28,35 @@ export const edicaoRules = [
     .withMessage('A data de término deve ser posterior à data de início.'),
   opcional('ativa').isBoolean().toBoolean(),
 ];
+
+const email = () =>
+  body('email').optional({ values: 'falsy' }).trim().isEmail().withMessage('E-mail inválido.');
+
+export const instituicaoRules = [
+  nome(180),
+  opcional('sigla').isString().isLength({ max: 30 }).withMessage('Sigla muito longa.'),
+  opcional('cidade').isString().isLength({ max: 120 }),
+  opcional('estado').isAlpha().isLength({ min: 2, max: 2 }).withMessage('UF deve ter 2 letras.'),
+  body('site').optional({ values: 'falsy' }).isURL().withMessage('URL do site inválida.'),
+];
+
+export const cursoRules = [
+  nome(160),
+  body('instituicao_id').isInt({ min: 1 }).withMessage('Selecione a instituição.').toInt(),
+  opcional('nivel').isIn(['tecnico', 'graduacao', 'pos_graduacao', 'livre']).withMessage('Nível inválido.'),
+];
+
+export const autorRules = [
+  nome(160),
+  email(),
+  opcional('curso_id').isInt({ min: 1 }).withMessage('Curso inválido.').toInt(),
+];
+
+export const orientadorRules = [
+  nome(160),
+  email(),
+  opcional('titulacao')
+    .isIn(['especialista', 'mestre', 'doutor', 'pos_doutor', 'outro'])
+    .withMessage('Titulação inválida.'),
+  opcional('instituicao_id').isInt({ min: 1 }).withMessage('Instituição inválida.').toInt(),
+];
