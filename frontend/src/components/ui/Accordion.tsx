@@ -1,7 +1,9 @@
+/** Perguntas e respostas expansíveis. */
 import { useId, useState, type ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 
+// Um item da lista.
 export interface AccordionItem {
   titulo: string
   conteudo: ReactNode
@@ -9,7 +11,9 @@ export interface AccordionItem {
 
 /** Lista expansível (perguntas frequentes) com animação de altura. */
 export function Accordion({ itens }: { itens: AccordionItem[] }) {
+  // Apenas um item aberto por vez; o primeiro começa visível.
   const [aberto, setAberto] = useState<number | null>(0)
+  // Prefixo dos ids que ligam cada botão ao seu painel.
   const base = useId()
 
   return (

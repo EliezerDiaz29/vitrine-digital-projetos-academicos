@@ -1,7 +1,9 @@
+/** Janela de confirmação para ações sensíveis. */
 import { AlertTriangle } from 'lucide-react'
 import { Modal } from './Modal'
 import { Button } from './Button'
 
+// Textos e respostas da confirmação.
 interface ConfirmDialogProps {
   aberto: boolean
   titulo: string
@@ -13,6 +15,7 @@ interface ConfirmDialogProps {
   aoCancelar: () => void
 }
 
+// O foco começa em "Cancelar" para evitar confirmações acidentais.
 export function ConfirmDialog({
   aberto,
   titulo,

@@ -1,3 +1,4 @@
+/** Layout compartilhado pelas páginas públicas. */
 import { Navbar } from './Navbar'
 import { Footer } from './Footer'
 import { ScrollProgress } from './ScrollProgress'

@@ -1,5 +1,7 @@
+/** Etiqueta colorida. */
 import type { ReactNode } from 'react'
 
+// Tons disponíveis.
 type Tom = 'azul' | 'laranja' | 'verde' | 'cinza' | 'vermelho' | 'roxo'
 
 const TONS: Record<Tom, string> = {

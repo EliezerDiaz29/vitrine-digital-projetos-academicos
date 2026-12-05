@@ -1,3 +1,4 @@
+/* TypeScript dos arquivos de configuração executados pelo Node. */
 {
   "compilerOptions": {
     "tsBuildInfoFile": "./node_modules/.tmp/tsconfig.node.tsbuildinfo",

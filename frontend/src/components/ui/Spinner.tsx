@@ -1,3 +1,5 @@
+/** Indicador de carregamento. */
+// Texto anunciado por leitores de tela.
 export function Spinner({ texto = 'Carregando…' }: { texto?: string }) {
   return (
     <div role="status" className="flex flex-col items-center justify-center gap-3 py-16 text-suave">

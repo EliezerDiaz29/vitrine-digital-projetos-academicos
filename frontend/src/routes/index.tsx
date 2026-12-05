@@ -32,6 +32,7 @@ const NotFound = lazy(() => import('@/pages/public/NotFound'))
 
 const carregar = (pagina: ReactNode) => <Suspense fallback={<Spinner />}>{pagina}</Suspense>
 
+// O login fica fora dos layouts; o painel exige sessão; o restante é público.
 export const router = createBrowserRouter([
   { path: '/admin/login', element: carregar(<Login />) },
   {

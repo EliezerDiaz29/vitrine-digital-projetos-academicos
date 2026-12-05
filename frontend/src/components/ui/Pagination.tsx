@@ -1,4 +1,6 @@
+/** Navegação entre páginas de resultados. */
 
+// Página atual, total e aviso de troca.
 interface PaginationProps {
   pagina: number
   totalPaginas: number
@@ -13,6 +15,7 @@ function sequencia(atual: number, total: number): (number | '…')[] {
   return ordenadas.flatMap((p, i) => (i > 0 && p - ordenadas[i - 1] > 1 ? (['…', p] as const) : [p]))
 }
 
+// Não aparece quando há uma única página.
 export function Pagination({ pagina, totalPaginas, aoMudar }: PaginationProps) {
   if (totalPaginas <= 1) return null
   const botao =

@@ -1,8 +1,10 @@
+/** Tabela reutilizável. */
 import type { ReactNode } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Skeleton } from '@/components/ui/Skeleton'
 import { EmptyState } from '@/components/ui/EmptyState'
 
+// Definição de uma coluna.
 export interface Coluna<T> {
   chave: string
   titulo: string
@@ -12,6 +14,7 @@ export interface Coluna<T> {
   ocultarNoCelular?: boolean
 }
 
+// Dados, estado de carregamento e conteúdo para lista vazia.
 interface DataTableProps<T> {
   colunas: Coluna<T>[]
   dados: T[]
@@ -23,12 +26,14 @@ interface DataTableProps<T> {
 
 /** Tabela genérica do painel: esqueleto, estado vazio e animação das linhas. */
 export function DataTable<T>({ colunas, dados, chave, carregando = false, vazio, rotuloAcessivel }: DataTableProps<T>) {
+  // Sem dados: mostra o estado vazio.
   if (!carregando && !dados.length) return <>{vazio ?? <EmptyState titulo="Nenhum registro encontrado" />}</>
 
   return (
     <div className="card overflow-hidden">
       <div className="overflow-x-auto">
         <table className="w-full text-left text-sm" aria-label={rotuloAcessivel} aria-busy={carregando}>
+          {/* Cabeçalho. */}
           <thead className="border-b border-borda bg-superficie-2/60 text-[13px] text-suave">
             <tr>
               {colunas.map((c) => (
@@ -38,6 +43,7 @@ export function DataTable<T>({ colunas, dados, chave, carregando = false, vazio,
               ))}
             </tr>
           </thead>
+          {/* Linhas esqueleto na primeira carga; depois os dados. */}
           <tbody className={`divide-y divide-borda transition-opacity ${carregando && dados.length ? 'opacity-50' : ''}`}>
             {carregando && !dados.length
               ? Array.from({ length: 6 }, (_, i) => (

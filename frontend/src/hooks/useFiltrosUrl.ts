@@ -1,3 +1,4 @@
+/** Filtros guardados na barra de endereço. */
 import { useCallback, useMemo } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
@@ -8,6 +9,7 @@ import { useSearchParams } from 'react-router-dom'
 export function useFiltrosUrl<T extends string>(chaves: readonly T[]) {
   const [params, setParams] = useSearchParams()
 
+  // Um objeto com todas as chaves, mesmo as vazias.
   const filtros = useMemo(
     () => Object.fromEntries(chaves.map((c) => [c, params.get(c) ?? ''])) as Record<T, string>,
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -34,6 +36,7 @@ export function useFiltrosUrl<T extends string>(chaves: readonly T[]) {
     [setParams],
   )
 
+  // Remove todos os filtros, preservando os informados.
   const limpar = useCallback((manter: T[] = []) => {
     setParams((atual) => {
       const proximo = new URLSearchParams()

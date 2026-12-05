@@ -13,6 +13,7 @@ import { pluralizar } from '@/utils/formatters'
 export default function Favoritos() {
   useDocumentTitle('Meus favoritos')
   const { favoritos, total, limparFavoritos } = useFavoritos()
+  // Controle da confirmação para limpar a lista.
   const [confirmando, setConfirmando] = useState(false)
 
   return (
@@ -32,6 +33,7 @@ export default function Favoritos() {
 
       <section className="container-app py-12">
         {total > 0 && <p className="mb-6 text-sm font-semibold text-suave">{pluralizar(total, 'trabalho salvo', 'trabalhos salvos')}</p>}
+        {/* Cartões salvos ou o convite para explorar. */}
         <TrabalhoGrid
           trabalhos={favoritos}
           vazio={
@@ -49,6 +51,7 @@ export default function Favoritos() {
         />
       </section>
 
+      {/* Confirmação antes de apagar tudo. */}
       <ConfirmDialog
         aberto={confirmando}
         titulo="Limpar favoritos?"

@@ -1,7 +1,9 @@
+/** Indicador visual de situação. */
 import { Archive, CircleCheck, PencilLine } from 'lucide-react'
 import { Badge } from '@/components/ui/Badge'
 import type { Situacao } from '@/types'
 
+// Cor, texto e ícone de cada situação.
 const CONFIG = {
   publicado: { tom: 'verde', rotulo: 'Publicado', icone: CircleCheck },
   rascunho: { tom: 'cinza', rotulo: 'Rascunho', icone: PencilLine },

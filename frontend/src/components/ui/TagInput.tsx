@@ -1,7 +1,9 @@
+/** Entrada de várias palavras. */
 import { useId, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
 
+// Valores atuais, sugestões e limite.
 interface TagInputProps {
   rotulo: string
   valores: string[]
@@ -17,6 +19,7 @@ export function TagInput({ rotulo, valores, aoMudar, sugestoes = [], maximo = 15
   const [texto, setTexto] = useState('')
   const id = useId()
 
+  // Normaliza o termo antes de incluir.
   const adicionar = (bruto: string) => {
     const termo = bruto.trim().toLowerCase()
     if (termo.length < 2 || valores.length >= maximo) return
@@ -25,6 +28,7 @@ export function TagInput({ rotulo, valores, aoMudar, sugestoes = [], maximo = 15
     setTexto('')
   }
 
+  // Atalhos de teclado.
   const aoTeclar = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === 'Enter' || e.key === ',') {
       e.preventDefault()
@@ -34,6 +38,7 @@ export function TagInput({ rotulo, valores, aoMudar, sugestoes = [], maximo = 15
     }
   }
 
+  // Sugestões já cadastradas que combinam com o texto.
   const filtradas = texto.trim().length >= 2 ? sugestoes.filter((s) => s.includes(texto.trim().toLowerCase()) && !valores.includes(s)).slice(0, 6) : []
 
   return (

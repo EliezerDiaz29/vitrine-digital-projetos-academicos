@@ -1,3 +1,5 @@
+/** Marcadores de carregamento. */
+// Bloco com brilho animado.
 export function Skeleton({ className = '' }: { className?: string }) {
   return <div className={`esqueleto ${className}`} aria-hidden />
 }

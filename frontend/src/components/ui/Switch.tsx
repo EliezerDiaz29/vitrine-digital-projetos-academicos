@@ -1,8 +1,10 @@
+/** Controle de ligar e desligar. */
 import { useId } from 'react'
 import { motion } from 'framer-motion'
 
 /** Interruptor liga/desliga acessível (role="switch"). */
 export function Switch({ ativo, aoMudar, rotulo, descricao }: { ativo: boolean; aoMudar: (v: boolean) => void; rotulo: string; descricao?: string }) {
+  // Liga o rótulo ao botão.
   const id = useId()
   return (
     <div className="flex items-center justify-between gap-4">

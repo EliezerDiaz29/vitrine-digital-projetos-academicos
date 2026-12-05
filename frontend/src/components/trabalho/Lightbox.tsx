@@ -1,9 +1,11 @@
+/** Ampliação de imagens. */
 import { useCallback, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
 import type { Arquivo } from '@/types'
 
+// O índice nulo indica que a galeria está fechada.
 interface LightboxProps {
   imagens: Arquivo[]
   indice: number | null
@@ -13,10 +15,12 @@ interface LightboxProps {
 
 /** Visualizador de imagens em tela cheia: setas do teclado, ESC e gesto de arrastar. */
 export function Lightbox({ imagens, indice, aoFechar, aoMudar }: LightboxProps) {
+  // Sentido da última troca, usado na animação.
   const [direcao, setDirecao] = useState(0)
   const aberto = indice !== null
   const total = imagens.length
 
+  // Anda pela galeria de forma circular.
   const navegar = useCallback(
     (passo: number) => {
       if (indice === null) return
@@ -26,6 +30,7 @@ export function Lightbox({ imagens, indice, aoFechar, aoMudar }: LightboxProps) 
     [indice, total, aoMudar],
   )
 
+  // Atalhos de teclado e bloqueio da rolagem enquanto aberta.
   useEffect(() => {
     if (!aberto) return
     const overflow = document.body.style.overflow
@@ -115,6 +120,7 @@ export function Lightbox({ imagens, indice, aoFechar, aoMudar }: LightboxProps) 
             )}
           </div>
 
+          {/* Legenda e miniaturas. */}
           {imagem.legenda && <p className="px-4 py-3 text-center text-sm text-white/80">{imagem.legenda}</p>}
 
           {total > 1 && (

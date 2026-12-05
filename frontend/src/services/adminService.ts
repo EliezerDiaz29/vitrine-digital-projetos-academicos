@@ -1,3 +1,4 @@
+/** Chamadas da área administrativa. */
 import { api, limparParametros } from './api'
 import type {
   Area,
@@ -22,16 +23,19 @@ import type {
   Usuario,
 } from '@/types'
 
+// Parâmetros de consulta aceitos.
 type Params = Record<string, string | number | boolean | undefined>
 
 /** Cria um cliente REST padrão (index, show, store, update, destroy) para um recurso. */
 export function recursoRest<T, TPayload = Partial<T>>(caminho: string) {
   const base = `/admin/${caminho}`
   return {
+    // Listagem paginada.
     async listar(params: Params = {}) {
       const { data } = await api.get<Colecao<T>>(base, { params: limparParametros(params) })
       return data
     },
+    // Leitura, criação, atualização e exclusão de um registro.
     async obter(id: number) {
       const { data } = await api.get<Item<T>>(`${base}/${id}`)
       return data.data
@@ -50,6 +54,7 @@ export function recursoRest<T, TPayload = Partial<T>>(caminho: string) {
   }
 }
 
+// Corpo enviado ao salvar um trabalho.
 export interface TrabalhoPayload {
   titulo: string
   resumo: string
@@ -68,8 +73,10 @@ export interface TrabalhoPayload {
   links: { tipo: TipoLink; titulo: string; url: string }[]
 }
 
+// Trabalhos partem do cliente padrão e ganham operações próprias.
 const trabalhosBase = recursoRest<TrabalhoDetalhe, TrabalhoPayload>('trabalhos')
 
+// Um cliente para cada recurso do painel.
 export const adminService = {
   estatisticas: async () => (await api.get<Item<Estatisticas>>('/admin/estatisticas')).data.data,
 
@@ -87,10 +94,12 @@ export const adminService = {
       )
       return data.data
     },
+    // Anexos de um trabalho.
     arquivos: {
       async listar(trabalhoId: number) {
         return (await api.get<Item<Arquivo[]>>(`/admin/trabalhos/${trabalhoId}/arquivos`)).data.data
       },
+      // Envio em multipart, informando o progresso.
       async enviar(trabalhoId: number, arquivos: File[], extras: { legenda?: string } = {}, onProgress?: (p: number) => void) {
         const form = new FormData()
         arquivos.forEach((arquivo) => form.append('arquivos', arquivo))
@@ -109,6 +118,7 @@ export const adminService = {
     },
   },
 
+  // Cadastros que usam apenas as operações padrão.
   areas: recursoRest<Area>('areas'),
   subareas: recursoRest<Subarea>('subareas'),
   edicoes: recursoRest<Edicao>('edicoes'),
@@ -119,6 +129,7 @@ export const adminService = {
   palavrasChave: recursoRest<PalavraChave>('palavras-chave'),
   usuarios: recursoRest<Usuario, Partial<Usuario> & { senha?: string }>('usuarios'),
 
+  // Mensagens, com a marcação de leitura.
   contatos: {
     ...recursoRest<Contato>('contatos'),
     async marcarLida(id: number, lida: boolean) {

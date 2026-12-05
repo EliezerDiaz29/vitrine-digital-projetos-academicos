@@ -1,3 +1,4 @@
+/** Contexto dos favoritos. */
 import { createContext, useCallback, useContext, useMemo, type ReactNode } from 'react'
 import { useLocalStorage } from '@/hooks/useLocalStorage'
 import type { TrabalhoCard } from '@/types'
@@ -5,6 +6,7 @@ import type { TrabalhoCard } from '@/types'
 /** Dados mínimos guardados para exibir os favoritos sem nova consulta. */
 export type Favorito = Pick<TrabalhoCard, 'id' | 'slug' | 'titulo' | 'resumo' | 'ano' | 'area' | 'edicao' | 'instituicao' | 'autores' | 'capa'>
 
+// Consultas e ações disponíveis.
 interface FavoritesContextValue {
   favoritos: Favorito[]
   total: number
@@ -14,6 +16,7 @@ interface FavoritesContextValue {
   limparFavoritos: () => void
 }
 
+// Chave usada no armazenamento do navegador.
 export const FAVORITOS_KEY = 'vitrine:favoritos'
 
 const FavoritesContext = createContext<FavoritesContextValue | null>(null)
@@ -22,8 +25,10 @@ const FavoritesContext = createContext<FavoritesContextValue | null>(null)
 export function FavoritesProvider({ children }: { children: ReactNode }) {
   const [favoritos, setFavoritos] = useLocalStorage<Favorito[]>(FAVORITOS_KEY, [])
 
+  // Consulta se um trabalho está salvo.
   const ehFavorito = useCallback((id: number) => favoritos.some((f) => f.id === id), [favoritos])
 
+  // Salva ou remove e informa qual das duas ações ocorreu.
   const alternarFavorito = useCallback(
     (trabalho: Favorito) => {
       const existe = favoritos.some((f) => f.id === trabalho.id)
@@ -47,6 +52,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
     [favoritos, setFavoritos],
   )
 
+  // Remoção individual e limpeza completa.
   const removerFavorito = useCallback((id: number) => setFavoritos((atual) => atual.filter((f) => f.id !== id)), [setFavoritos])
   const limparFavoritos = useCallback(() => setFavoritos([]), [setFavoritos])
 
@@ -59,6 +65,7 @@ export function FavoritesProvider({ children }: { children: ReactNode }) {
 }
 
 // oxlint-disable-next-line react/only-export-components
+// Acesso ao contexto.
 export function useFavoritos() {
   const ctx = useContext(FavoritesContext)
   if (!ctx) throw new Error('useFavoritos deve ser usado dentro de <FavoritesProvider>')

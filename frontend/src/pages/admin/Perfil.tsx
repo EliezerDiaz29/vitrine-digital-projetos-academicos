@@ -16,6 +16,7 @@ export default function Perfil() {
   useDocumentTitle('Meu perfil')
   const { usuario } = useAuth()
   const [salvando, setSalvando] = useState(false)
+  // Regras da troca de senha, incluindo a confirmação.
   const form = useForm(
     { senhaAtual: '', novaSenha: '', confirmacao: '' },
     {
@@ -25,6 +26,7 @@ export default function Perfil() {
     },
   )
 
+  // Envia a nova senha e mostra os erros por campo.
   const alterar = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!form.validarTudo()) return
@@ -47,6 +49,7 @@ export default function Perfil() {
     <>
       <AdminPageHeader titulo="Meu perfil" descricao="Seus dados de acesso à área administrativa." />
       <div className="grid gap-6 lg:grid-cols-[360px_1fr] [&>*]:min-w-0">
+        {/* Cartão com os dados da conta. */}
         <section className="card flex flex-col items-center p-8 text-center">
           <Avatar nome={usuario.nome} tamanho="lg" />
           <h2 className="mt-4 text-xl font-bold">{usuario.nome}</h2>
@@ -57,6 +60,7 @@ export default function Perfil() {
           {usuario.ultimo_acesso && <p className="mt-4 text-xs text-suave">Último acesso: {formatarData(usuario.ultimo_acesso, { dateStyle: 'long', timeStyle: 'short' })}</p>}
         </section>
 
+        {/* Formulário de senha. */}
         <FormSection titulo="Alterar senha" descricao="Use ao menos 8 caracteres, com letras e números." icone={<KeyRound className="size-5" />}>
           <form onSubmit={alterar} noValidate className="max-w-md space-y-4">
             <Input label="Senha atual" type="password" autoComplete="current-password" obrigatorio {...form.campo('senhaAtual')} />

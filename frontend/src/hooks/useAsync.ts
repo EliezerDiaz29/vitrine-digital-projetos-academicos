@@ -1,6 +1,8 @@
+/** Carregamento de dados assíncronos. */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type DependencyList } from 'react'
 import { mensagemDeErro } from '@/services/api'
 
+// Estado interno; a chave identifica a qual pedido pertence o resultado.
 interface Estado<T> {
   chave: string | null
   dados: T | null
@@ -8,6 +10,7 @@ interface Estado<T> {
   status: number | null
 }
 
+// O que o hook devolve.
 export interface EstadoAsync<T> {
   dados: T | null
   carregando: boolean
@@ -27,12 +30,14 @@ export function useAsync<T>(fn: () => Promise<T>, deps: DependencyList = []): Es
   const [versao, setVersao] = useState(0)
   const [estado, setEstado] = useState<Estado<T>>({ chave: null, dados: null, erro: null, status: null })
   const fnRef = useRef(fn)
+  // Muda quando as dependências mudam ou quando se pede recarga.
   const chave = JSON.stringify([deps, versao])
 
   useLayoutEffect(() => {
     fnRef.current = fn
   })
 
+  // Executa a função e descarta respostas atrasadas.
   useEffect(() => {
     let ativo = true
     fnRef.current().then(
@@ -50,8 +55,10 @@ export function useAsync<T>(fn: () => Promise<T>, deps: DependencyList = []): Es
     }
   }, [chave])
 
+  // Refaz o pedido.
   const recarregar = useCallback(() => setVersao((v) => v + 1), [])
 
+  // Permite alterar os dados localmente.
   const setDados = useCallback<EstadoAsync<T>['setDados']>((atualizar) => {
     setEstado((atual) => ({
       ...atual,

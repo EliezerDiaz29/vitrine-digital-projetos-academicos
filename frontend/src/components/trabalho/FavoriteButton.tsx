@@ -1,3 +1,4 @@
+/** Marcação de favoritos. */
 import { AnimatePresence, motion } from 'framer-motion'
 import { Heart } from 'lucide-react'
 import { toast } from 'sonner'
@@ -5,9 +6,11 @@ import { useFavoritos, type Favorito } from '@/contexts/FavoritesContext'
 
 /** Botão de favoritar com animação de "explosão" ao marcar. */
 export function FavoriteButton({ trabalho, variante = 'flutuante' }: { trabalho: Favorito; variante?: 'flutuante' | 'completo' }) {
+  // Estado atual deste trabalho.
   const { ehFavorito, alternarFavorito } = useFavoritos()
   const ativo = ehFavorito(trabalho.id)
 
+  // Impede que o clique abra o card e avisa o resultado.
   const alternar = (e: React.MouseEvent) => {
     e.preventDefault()
     e.stopPropagation()
@@ -15,6 +18,7 @@ export function FavoriteButton({ trabalho, variante = 'flutuante' }: { trabalho:
     toast.success(adicionou ? 'Adicionado aos favoritos' : 'Removido dos favoritos', { description: trabalho.titulo })
   }
 
+  // Coração animado com um anel que se expande.
   const icone = (
     <span className="relative grid place-items-center">
       <motion.span key={String(ativo)} initial={{ scale: 0.4 }} animate={{ scale: 1 }} transition={{ type: 'spring', stiffness: 500, damping: 12 }}>
@@ -35,6 +39,7 @@ export function FavoriteButton({ trabalho, variante = 'flutuante' }: { trabalho:
     </span>
   )
 
+  // Versão com texto, usada na página de detalhes.
   if (variante === 'completo') {
     return (
       <button

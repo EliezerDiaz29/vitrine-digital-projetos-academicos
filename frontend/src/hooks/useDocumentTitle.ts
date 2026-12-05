@@ -1,3 +1,4 @@
+/** Título da página. */
 import { useEffect } from 'react'
 import { config } from '@/config'
 

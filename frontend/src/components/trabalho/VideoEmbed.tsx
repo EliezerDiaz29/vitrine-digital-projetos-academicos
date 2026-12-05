@@ -1,3 +1,4 @@
+/** Player do vídeo do projeto. */
 import { useState } from 'react'
 import { Play } from 'lucide-react'
 import { youtubeEmbed } from '@/utils/formatters'
@@ -7,9 +8,11 @@ import { youtubeEmbed } from '@/utils/formatters'
  * (facade), economizando dados e acelerando a página (RNF09).
  */
 export function VideoEmbed({ url, titulo, capa }: { url: string; titulo: string; capa?: string }) {
+  // Vira verdadeiro quando a pessoa pede para reproduzir.
   const [ativo, setAtivo] = useState(false)
   const embed = youtubeEmbed(url)
 
+  // Endereços que não são do YouTube viram um link comum.
   if (!embed) {
     return (
       <a href={url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 font-semibold text-primaria hover:underline">

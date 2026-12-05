@@ -1,6 +1,8 @@
+/** Ações por linha de tabela. */
 import type { ReactNode } from 'react'
 import { Link } from 'react-router-dom'
 
+// Uma ação pode ser um botão ou um link.
 export interface Acao {
   rotulo: string
   icone: ReactNode
@@ -10,6 +12,7 @@ export interface Acao {
   perigo?: boolean
 }
 
+// Ações destrutivas ficam vermelhas ao passar o mouse.
 const estilo = (perigo?: boolean) =>
   `grid size-9 place-items-center rounded-md text-suave transition ${perigo ? 'hover:bg-red-50 hover:text-red-600 dark:hover:bg-red-500/10' : 'hover:bg-superficie-2 hover:text-primaria'}`
 

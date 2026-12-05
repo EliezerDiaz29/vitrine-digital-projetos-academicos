@@ -15,11 +15,13 @@ export default function PalavrasChave() {
       feminino
       recurso={adminService.palavrasChave}
       rotuloItem={(p) => p.termo}
+      // Um único campo: o termo.
       valoresIniciais={{ termo: '' }}
       paraFormulario={(p) => ({ termo: p.termo })}
       regras={{ termo: [validar.obrigatorio(), validar.minimo(2), validar.maximo(80)] }}
       campos={[{ nome: 'termo', rotulo: 'Termo', obrigatorio: true, largo: true, ajuda: 'Será salvo em letras minúsculas.' }]}
       acoesExtras={(p) => [{ rotulo: 'Ver trabalhos', icone: <Eye className="size-4" />, para: `/vitrine?palavra=${encodeURIComponent(p.termo)}`, externo: true }]}
+      // Colunas da tabela.
       colunas={[
         { chave: 'termo', titulo: 'Termo', render: (p) => <span className="font-semibold text-laranja-700 dark:text-laranja-300">#{p.termo}</span> },
         { chave: 'total', titulo: 'Trabalhos', render: (p) => <span className="font-semibold tabular-nums">{p.total_trabalhos ?? 0}</span> },

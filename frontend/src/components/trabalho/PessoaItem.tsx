@@ -1,3 +1,4 @@
+/** Apresentação de uma pessoa. */
 import type { ReactNode } from 'react'
 import { Avatar } from '@/components/ui/Avatar'
 

@@ -1,3 +1,4 @@
+/** Atalhos para criar as ações de editar e excluir. */
 import { Pencil, Trash2 } from 'lucide-react'
 import type { Acao } from './RowActions'
 

@@ -1,6 +1,8 @@
+/** Seção de conteúdo com cabeçalho. */
 import type { ReactNode } from 'react'
 import { Reveal } from './Reveal'
 
+// Título, ícone e conteúdo.
 interface ContentSectionProps {
   titulo: string
   icone?: ReactNode

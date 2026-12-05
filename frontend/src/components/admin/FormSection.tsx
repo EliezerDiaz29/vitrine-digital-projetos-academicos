@@ -1,3 +1,4 @@
+/** Agrupamento visual de campos. */
 import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 

@@ -1,7 +1,9 @@
+/** Aviso exibido quando não há o que mostrar. */
 import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 import { SearchX } from 'lucide-react'
 
+// Mensagem, ícone e ação sugerida.
 interface EmptyStateProps {
   titulo: string
   descricao?: string
@@ -9,6 +11,7 @@ interface EmptyStateProps {
   acao?: ReactNode
 }
 
+// role="status" faz o aviso ser anunciado por leitores de tela.
 export function EmptyState({ titulo, descricao, icone, acao }: EmptyStateProps) {
   return (
     <motion.div

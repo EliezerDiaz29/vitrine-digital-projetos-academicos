@@ -6,8 +6,9 @@ import { adminService } from '@/services/adminService'
 import type { Usuario } from '@/types'
 import { formatarData } from '@/utils/formatters'
 
-/** Gerenciamento de usuários — somente administradores. */
+/** Gerenciamento de usuários - somente administradores. */
 export default function Usuarios() {
+  // Usado para marcar a própria conta na lista.
   const { usuario: eu } = useAuth()
   return (
     <CrudPage<Usuario>
@@ -19,6 +20,7 @@ export default function Usuarios() {
       rotuloItem={(u) => u.nome}
       valoresIniciais={{ nome: '', email: '', papel: 'editor', senha: '', ativo: true }}
       paraFormulario={(u) => ({ nome: u.nome, email: u.email, papel: u.papel, senha: '', ativo: u.ativo })}
+      // A senha só é enviada quando preenchida.
       paraPayload={(v) => ({ nome: v.nome, email: v.email, papel: v.papel, ativo: v.ativo, ...(v.senha ? { senha: v.senha } : {}) })}
       regras={{
         nome: [validar.obrigatorio(), validar.minimo(3)],
@@ -26,6 +28,7 @@ export default function Usuarios() {
         papel: [validar.obrigatorio()],
         senha: [validar.senhaForte()],
       }}
+      // Campos do modal.
       campos={[
         { nome: 'nome', rotulo: 'Nome', obrigatorio: true, largo: true },
         { nome: 'email', rotulo: 'E-mail', tipo: 'email', obrigatorio: true },
@@ -42,6 +45,7 @@ export default function Usuarios() {
         { nome: 'senha', rotulo: 'Senha', tipo: 'password', largo: true, ajuda: 'Mínimo de 8 caracteres com letras e números. Na edição, deixe em branco para manter a senha atual.' },
         { nome: 'ativo', rotulo: 'Usuário ativo', tipo: 'switch', descricao: 'Usuários inativos não conseguem acessar o painel.' },
       ]}
+      // Colunas da tabela.
       colunas={[
         {
           chave: 'nome',

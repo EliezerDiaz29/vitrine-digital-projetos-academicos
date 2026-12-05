@@ -1,8 +1,10 @@
+/** Janela sobreposta. */
 import { useEffect, useLayoutEffect, useRef, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { AnimatePresence, motion } from 'framer-motion'
 import { X } from 'lucide-react'
 
+// Conteúdo e comportamento da janela.
 interface ModalProps {
   aberto: boolean
   aoFechar: () => void
@@ -13,6 +15,7 @@ interface ModalProps {
   largura?: 'sm' | 'md' | 'lg' | 'xl'
 }
 
+// Larguras disponíveis.
 const LARGURAS = { sm: 'max-w-md', md: 'max-w-lg', lg: 'max-w-2xl', xl: 'max-w-4xl' }
 
 /** Modal acessível: fecha com ESC/clique fora, prende o foco e bloqueia a rolagem. */
@@ -26,20 +29,24 @@ export function Modal({ aberto, aoFechar, titulo, descricao, children, rodape, l
     aoFecharRef.current = aoFechar
   })
 
+  // Enquanto aberta: guarda o foco anterior e trava a rolagem.
   useEffect(() => {
     if (!aberto) return
     const focoAnterior = document.activeElement as HTMLElement | null
     const overflow = document.body.style.overflow
     document.body.style.overflow = 'hidden'
 
+    // Elementos que podem receber foco dentro da janela.
     const focaveis = () =>
       painel.current?.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])') ?? []
 
+    // Foca o primeiro campo depois que a animação começa.
     const t = setTimeout(() => {
       const primeiro = painel.current?.querySelector<HTMLElement>('[data-autofocus], input, select, textarea') ?? focaveis()[0]
       primeiro?.focus()
     }, 50)
 
+    // ESC fecha; Tab circula dentro da janela.
     const aoTeclar = (e: KeyboardEvent) => {
       if (e.key === 'Escape') aoFecharRef.current()
       if (e.key === 'Tab') {
@@ -64,6 +71,7 @@ export function Modal({ aberto, aoFechar, titulo, descricao, children, rodape, l
     }
   }, [aberto])
 
+  // Desenhada direto no body para ficar acima de tudo.
   return createPortal(
     <AnimatePresence>
       {aberto && (

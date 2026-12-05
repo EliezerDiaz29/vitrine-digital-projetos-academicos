@@ -1,3 +1,5 @@
+/** Ponto único de importação dos componentes de interface. */
+// Reexportações.
 export { Button } from './Button'
 export { Badge } from './Badge'
 export { Input, Textarea, Select } from './Field'

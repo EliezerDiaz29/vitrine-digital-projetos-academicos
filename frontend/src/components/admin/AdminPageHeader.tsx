@@ -1,3 +1,4 @@
+/** Cabeçalho das páginas do painel. */
 import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 

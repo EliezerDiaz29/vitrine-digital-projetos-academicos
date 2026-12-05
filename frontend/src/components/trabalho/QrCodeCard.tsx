@@ -1,3 +1,4 @@
+/** Código QR do trabalho. */
 import { useRef } from 'react'
 import { QRCodeCanvas } from 'qrcode.react'
 import { QrCode } from 'lucide-react'
@@ -6,6 +7,7 @@ import { QrCode } from 'lucide-react'
 export function QrCodeCard({ url, nomeArquivo }: { url: string; nomeArquivo: string }) {
   const container = useRef<HTMLDivElement>(null)
 
+  // Converte o desenho em PNG e inicia o download.
   const baixar = () => {
     const canvas = container.current?.querySelector('canvas')
     if (!canvas) return

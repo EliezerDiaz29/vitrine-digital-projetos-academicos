@@ -1,3 +1,4 @@
+/* Configuração raiz do TypeScript: reúne os projetos da aplicação e das ferramentas. */
 {
   "files": [],
   "references": [

@@ -1,3 +1,4 @@
+/** Página de contato com a organização da mostra. */
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { CheckCircle2, Mail, MapPin, Phone, Send } from 'lucide-react'
@@ -10,13 +11,16 @@ import { publicService } from '@/services/publicService'
 import { errosDeCampo, mensagemDeErro } from '@/services/api'
 import { config } from '@/config'
 
+// Formulário vazio.
 const INICIAL = { nome: '', email: '', assunto: '', mensagem: '', consentimento_lgpd: false }
 
+// Formulário validado, com consentimento da LGPD, e canais de contato.
 export default function Contato() {
   useDocumentTitle('Contato')
   const [enviando, setEnviando] = useState(false)
   const [enviado, setEnviado] = useState(false)
 
+  // Regras de cada campo.
   const form = useForm(INICIAL, {
     nome: [validar.obrigatorio('Informe seu nome.'), validar.minimo(3), validar.maximo(120)],
     email: [validar.obrigatorio('Informe seu e-mail.'), validar.email()],
@@ -25,6 +29,7 @@ export default function Contato() {
     consentimento_lgpd: [validar.verdadeiro('É necessário concordar com o tratamento dos dados.')],
   })
 
+  // Envia a mensagem e mostra a confirmação.
   const enviar = async (e: React.FormEvent) => {
     e.preventDefault()
     if (!form.validarTudo()) return
@@ -42,6 +47,7 @@ export default function Contato() {
     }
   }
 
+  // Canais configurados no .env.
   const canais = [
     { icone: Mail, titulo: 'E-mail', valor: config.contato.email, href: `mailto:${config.contato.email}` },
     { icone: Phone, titulo: 'Telefone', valor: config.contato.telefone, href: `tel:${config.contato.telefone.replace(/\D/g, '')}` },
@@ -57,6 +63,7 @@ export default function Contato() {
       />
 
       <section className="container-app grid gap-10 py-14 lg:grid-cols-[1fr_1.4fr]">
+        {/* Coluna com os canais e o aviso de privacidade. */}
         <div className="space-y-4">
           {canais.map(({ icone: Icone, titulo, valor, href }, i) => (
             <Reveal key={titulo} atraso={i * 0.08} direcao="direita">
@@ -87,6 +94,7 @@ export default function Contato() {
 
         <Reveal>
           <div className="card relative overflow-hidden p-6 md:p-8">
+            {/* Alterna entre o formulário e a mensagem de sucesso. */}
             <AnimatePresence mode="wait">
               {enviado ? (
                 <motion.div

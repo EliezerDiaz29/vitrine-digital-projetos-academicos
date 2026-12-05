@@ -1,5 +1,7 @@
+/** Campos de formulário com rótulo, ajuda e mensagem de erro. */
 import { forwardRef, useId, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react'
 
+// Propriedades comuns a todos os campos.
 interface BaseProps {
   label?: string
   erro?: string
@@ -7,6 +9,7 @@ interface BaseProps {
   obrigatorio?: boolean
 }
 
+// Moldura compartilhada.
 function Envelope({ id, label, erro, ajuda, obrigatorio, children }: BaseProps & { id: string; children: ReactNode }) {
   return (
     <div>
@@ -17,6 +20,7 @@ function Envelope({ id, label, erro, ajuda, obrigatorio, children }: BaseProps &
         </label>
       )}
       {children}
+      {/* O erro substitui o texto de ajuda. */}
       {erro ? (
         <p id={`${id}-erro`} role="alert" className="mt-1.5 text-xs font-medium text-red-600 dark:text-red-400">
           {erro}
@@ -28,6 +32,7 @@ function Envelope({ id, label, erro, ajuda, obrigatorio, children }: BaseProps &
   )
 }
 
+// Campo de uma linha.
 type InputProps = BaseProps & InputHTMLAttributes<HTMLInputElement>
 
 export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
@@ -51,6 +56,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>(function Input(
   )
 })
 
+// Campo de várias linhas.
 type TextareaProps = BaseProps & TextareaHTMLAttributes<HTMLTextAreaElement>
 
 export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function Textarea(
@@ -74,6 +80,7 @@ export const Textarea = forwardRef<HTMLTextAreaElement, TextareaProps>(function 
   )
 })
 
+// Lista de opções.
 type SelectProps = BaseProps & SelectHTMLAttributes<HTMLSelectElement>
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(function Select(

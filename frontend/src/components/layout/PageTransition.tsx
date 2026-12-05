@@ -1,3 +1,4 @@
+/** Transição animada entre páginas. */
 import { cloneElement, useState, type ReactElement } from 'react'
 import { useLocation, useOutlet } from 'react-router-dom'
 import { AnimatePresence, motion } from 'framer-motion'

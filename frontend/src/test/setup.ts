@@ -1,3 +1,4 @@
+/** Preparação do ambiente de testes. */
 import '@testing-library/jest-dom/vitest'
 import { afterAll, afterEach, beforeAll, vi } from 'vitest'
 import { cleanup } from '@testing-library/react'
@@ -40,6 +41,7 @@ Object.defineProperty(window, 'ResizeObserver', { writable: true, value: Observa
 window.scrollTo = vi.fn() as unknown as typeof window.scrollTo
 Element.prototype.scrollIntoView = vi.fn()
 
+// Liga a API simulada e limpa tudo entre os testes.
 beforeAll(() => server.listen({ onUnhandledFrame: 'error' }))
 afterEach(() => {
   server.resetHandlers()

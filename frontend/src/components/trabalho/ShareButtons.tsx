@@ -1,8 +1,10 @@
+/** Opções de compartilhamento. */
 import { useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
 import { Check, Link2, Share2 } from 'lucide-react'
 import { toast } from 'sonner'
 
+// Cada rede com sua cor e o formato do link.
 const REDES = [
   { nome: 'WhatsApp', cor: '#25D366', url: (u: string, t: string) => `https://wa.me/?text=${encodeURIComponent(`${t} ${u}`)}` },
   { nome: 'LinkedIn', cor: '#0A66C2', url: (u: string) => `https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(u)}` },
@@ -15,6 +17,7 @@ export function ShareButtons({ titulo, url = window.location.href }: { titulo: s
   const [copiado, setCopiado] = useState(false)
   const [aberto, setAberto] = useState(false)
 
+  // Prefere o compartilhamento nativo do aparelho.
   const compartilhar = async () => {
     if (navigator.share) {
       try {
@@ -27,6 +30,7 @@ export function ShareButtons({ titulo, url = window.location.href }: { titulo: s
     setAberto((v) => !v)
   }
 
+  // Copia o endereço e confirma por alguns segundos.
   const copiar = async () => {
     try {
       await navigator.clipboard.writeText(url)

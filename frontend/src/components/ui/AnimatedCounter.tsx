@@ -1,3 +1,4 @@
+/** Contador animado. */
 import { useEffect, useRef, useState } from 'react'
 import { animate, useInView, useReducedMotion } from 'framer-motion'
 import { formatarNumero } from '@/utils/formatters'
@@ -9,6 +10,7 @@ export function AnimatedCounter({ valor, duracao = 1.6 }: { valor: number; durac
   const reduzir = useReducedMotion()
   const [atual, setAtual] = useState(0)
 
+  // Anima uma única vez; com movimento reduzido mostra o valor final.
   useEffect(() => {
     if (!visivel || reduzir) return
     const controle = animate(0, valor, { duration: duracao, ease: [0.16, 1, 0.3, 1], onUpdate: (v) => setAtual(Math.round(v)) })

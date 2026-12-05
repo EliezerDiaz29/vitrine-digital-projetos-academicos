@@ -1,3 +1,4 @@
+/** Utilitários de renderização para os testes. */
 import type { ReactElement } from 'react'
 import { render } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
@@ -7,6 +8,7 @@ import { AuthProvider } from '@/contexts/AuthContext'
 import { FavoritesProvider } from '@/contexts/FavoritesContext'
 import { TOKEN_KEY } from '@/services/api'
 
+// Opções de cada renderização.
 interface Opcoes {
   /** URL inicial (ex.: "/vitrine?q=ia"). */
   url?: string

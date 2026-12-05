@@ -1,3 +1,4 @@
+/** Imagens de um trabalho. */
 import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Maximize2 } from 'lucide-react'
@@ -6,12 +7,14 @@ import type { Arquivo } from '@/types'
 
 /** Galeria de imagens em mosaico (RF27) que abre o Lightbox ao clicar. */
 export function Gallery({ imagens }: { imagens: Arquivo[] }) {
+  // Posição da imagem ampliada.
   const [aberta, setAberta] = useState<number | null>(null)
   if (!imagens.length) return null
 
   return (
     <>
       <ul className="grid grid-cols-2 gap-3 md:grid-cols-3">
+        {/* A primeira imagem ocupa um espaço maior. */}
         {imagens.map((img, i) => (
           <motion.li
             key={img.id}

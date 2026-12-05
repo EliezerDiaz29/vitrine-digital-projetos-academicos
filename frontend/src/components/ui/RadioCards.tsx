@@ -1,6 +1,8 @@
+/** Escolha única apresentada como cartões. */
 import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 
+// Uma alternativa.
 export interface OpcaoRadio<V extends string> {
   valor: V
   rotulo: string

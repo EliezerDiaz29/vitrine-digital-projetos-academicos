@@ -1,8 +1,10 @@
+/** Indicador de leitura. */
 import { motion, useScroll, useSpring } from 'framer-motion'
 
 /** Barra fina no topo indicando o progresso de rolagem da página. */
 export function ScrollProgress() {
   const { scrollYProgress } = useScroll()
+  // A mola suaviza o movimento da barra.
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 24, restDelta: 0.001 })
   return (
     <motion.div

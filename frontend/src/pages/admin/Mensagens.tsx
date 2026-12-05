@@ -14,14 +14,17 @@ import { formatarData, pluralizar } from '@/utils/formatters'
 /** Caixa de entrada das mensagens enviadas pela página de Contato. */
 export default function Mensagens() {
   useDocumentTitle('Mensagens')
+  // Filtro de leitura, página e mensagens em foco.
   const [filtro, setFiltro] = useState('')
   const [pagina, setPagina] = useState(1)
   const [aberta, setAberta] = useState<Contato | null>(null)
   const [excluindo, setExcluindo] = useState<Contato | null>(null)
   const { dados, carregando, setDados, recarregar } = useAsync(() => adminService.contatos.listar({ lida: filtro || undefined, page: pagina, limit: 15 }), [filtro, pagina])
 
+  // Atualiza um item na lista sem recarregar.
   const atualizarLocal = (c: Contato) => setDados((d) => (d ? { ...d, data: d.data.map((x) => (x.id === c.id ? c : x)) } : d))
 
+  // Abrir uma mensagem a marca como lida.
   const abrir = async (c: Contato) => {
     setAberta(c)
     if (!c.lida) {
@@ -33,6 +36,7 @@ export default function Mensagens() {
     }
   }
 
+  // Alterna entre lida e não lida.
   const alternarLida = async (c: Contato) => {
     try {
       const atualizado = await adminService.contatos.marcarLida(c.id, !c.lida)
@@ -43,6 +47,7 @@ export default function Mensagens() {
     }
   }
 
+  // Exclui a mensagem confirmada.
   const excluir = async () => {
     if (!excluindo) return
     try {
@@ -113,6 +118,7 @@ export default function Mensagens() {
         </div>
       )}
 
+      {/* Leitura completa da mensagem. */}
       <Modal
         aberto={!!aberta}
         aoFechar={() => setAberta(null)}
@@ -154,6 +160,7 @@ export default function Mensagens() {
         )}
       </Modal>
 
+      {/* Confirmação de exclusão. */}
       <ConfirmDialog
         aberto={!!excluindo}
         titulo="Excluir mensagem?"

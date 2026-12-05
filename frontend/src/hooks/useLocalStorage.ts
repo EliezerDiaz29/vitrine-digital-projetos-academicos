@@ -1,7 +1,9 @@
+/** Persistência de estado no navegador. */
 import { useCallback, useEffect, useState } from 'react'
 
 /** Estado persistido no localStorage (sincronizado entre abas). */
 export function useLocalStorage<T>(chave: string, valorInicial: T) {
+  // Lê o valor salvo; se estiver ausente ou inválido, usa o inicial.
   const ler = useCallback((): T => {
     try {
       const salvo = localStorage.getItem(chave)
@@ -12,8 +14,10 @@ export function useLocalStorage<T>(chave: string, valorInicial: T) {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [chave])
 
+  // Grava a cada mudança.
   const [valor, setValor] = useState<T>(ler)
 
+  // Salva no navegador.
   useEffect(() => {
     try {
       localStorage.setItem(chave, JSON.stringify(valor))
@@ -22,6 +26,7 @@ export function useLocalStorage<T>(chave: string, valorInicial: T) {
     }
   }, [chave, valor])
 
+  // Acompanha mudanças feitas em outras abas.
   useEffect(() => {
     const aoMudar = (e: StorageEvent) => {
       if (e.key === chave) setValor(ler())

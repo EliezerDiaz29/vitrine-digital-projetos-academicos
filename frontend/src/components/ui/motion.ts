@@ -1,3 +1,4 @@
+/** Animações reutilizadas. */
 import type { Variants } from 'framer-motion'
 
 /** Variantes para listas com entrada escalonada (stagger). */

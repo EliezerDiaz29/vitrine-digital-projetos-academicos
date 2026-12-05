@@ -8,18 +8,21 @@ import type { Papel } from '@/types'
 
 /**
  * Protege rotas da área administrativa (RF31 / CA07):
- * sem sessão → redireciona ao login; sem o papel exigido → acesso negado.
+ * sem sessão, redireciona ao login; sem o papel exigido, mostra acesso negado.
  */
 export function ProtectedRoute({ papeis, children }: { papeis?: Papel[]; children?: ReactNode }) {
   const { autenticado, verificando, temPapel } = useAuth()
   const location = useLocation()
 
+  // Aguarda a conferência do token salvo.
   if (verificando) return <Spinner texto="Verificando sessão…" />
 
+  // Guarda a página pedida para voltar a ela depois do login.
   if (!autenticado) {
     return <Navigate to="/admin/login" replace state={{ de: location.pathname + location.search }} />
   }
 
+  // Usuário autenticado, mas sem o perfil necessário.
   if (papeis && !temPapel(...papeis)) {
     return (
       <div className="p-6">
@@ -37,5 +40,6 @@ export function ProtectedRoute({ papeis, children }: { papeis?: Papel[]; childre
     )
   }
 
+  // Funciona envolvendo um componente ou como rota pai.
   return children ? <>{children}</> : <Outlet />
 }

@@ -1,6 +1,8 @@
+/** Gráfico usado no painel. */
 import { motion } from 'framer-motion'
 import { formatarNumero } from '@/utils/formatters'
 
+// Uma barra: nome, valor e aparência.
 export interface Barra {
   rotulo: string
   valor: number
@@ -10,6 +12,7 @@ export interface Barra {
 
 /** Gráfico de barras horizontais animado e acessível (sem bibliotecas externas). */
 export function BarChart({ dados, rotuloAcessivel }: { dados: Barra[]; rotuloAcessivel: string }) {
+  // A maior barra ocupa toda a largura.
   const maximo = Math.max(1, ...dados.map((d) => d.valor))
   return (
     <figure aria-label={rotuloAcessivel}>
@@ -33,6 +36,7 @@ export function BarChart({ dados, rotuloAcessivel }: { dados: Barra[]; rotuloAce
           </li>
         ))}
       </ul>
+      {/* Mesmos dados em texto para leitores de tela. */}
       <figcaption className="sr-only">
         {dados.map((d) => `${d.rotulo}: ${d.valor}`).join('; ')}
       </figcaption>

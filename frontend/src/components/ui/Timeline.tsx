@@ -1,6 +1,8 @@
+/** Sequência de acontecimentos em ordem. */
 import type { ReactNode } from 'react'
 import { motion } from 'framer-motion'
 
+// Um ponto da linha.
 export interface TimelineItem {
   id: string | number
   marcador: ReactNode
