@@ -13,6 +13,8 @@ router.get('/trabalhos/:slug', PublicController.trabalho);
 router.get('/areas', PublicController.areas);
 router.get('/edicoes', PublicController.edicoes);
 router.get('/filtros', PublicController.filtros);
+router.get('/autores', PublicController.autores);
+router.get('/instituicoes', PublicController.instituicoes);
 
 // Evita spam no formulário de contato.
 const contatoLimiter = rateLimit({

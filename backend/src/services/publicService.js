@@ -1,3 +1,4 @@
+/** Consultas e ações da área pública da vitrine (somente trabalhos publicados). */
 import { Op } from 'sequelize';
 import {
   sequelize,
@@ -24,6 +25,7 @@ import {
 } from './trabalhoQueryService.js';
 import { parsePagination, paginationMeta } from '../utils/pagination.js';
 
+// Condição aplicada a toda consulta pública.
 const PUBLICADO = { situacao: 'publicado' };
 // Campos de auditoria que não devem ser expostos na API pública.
 const CAMPOS_INTERNOS = ['criado_por', 'atualizado_por'];
@@ -38,10 +40,12 @@ export async function areasComContagem(edicaoId) {
   return areas.map((area) => ({ ...area.toJSON(), total: contagem[area.id] || 0 }));
 }
 
+// Dados agregados da página inicial: edição atual, números, áreas, destaques e recentes.
 export async function dadosHome() {
   const edicao = await edicaoAtual();
   const whereEdicao = edicao ? { ...PUBLICADO, edicao_id: edicao.id } : PUBLICADO;
 
+  // Contagens e listas buscadas em paralelo.
   const [totalPublicados, totalEdicao, totalEdicoes, totalInstituicoes, totalAutores, areas, destaquesRaw, recentesRaw] =
     await Promise.all([
       Trabalho.count({ where: PUBLICADO }),
@@ -88,10 +92,12 @@ export async function dadosHome() {
   };
 }
 
+// Listagem paginada com filtros e a contagem por área (RF08 a RF18).
 export async function listarTrabalhosPublicos(query) {
   const paginacao = parsePagination(query);
   const ordem = ORDENACOES[query.ordenar] || ORDENACOES.recentes;
 
+  // Um filtro para a lista e outro, sem a área, para os números das abas.
   const [where, whereSemArea] = await Promise.all([
     montarFiltros(query, { publico: true }),
     montarFiltros(query, { publico: true, ignorarArea: true }),
@@ -118,6 +124,7 @@ export async function listarTrabalhosPublicos(query) {
   };
 }
 
+// Edições, da mais nova para a mais antiga, com o total publicado em cada uma.
 export async function edicoesComContagem() {
   const [edicoes, contagem] = await Promise.all([
     Edicao.findAll({ order: [['ano', 'DESC'], ['id', 'DESC']] }),
@@ -155,7 +162,36 @@ export async function opcoesFiltros() {
   return { instituicoes, cursos, anos: anos.map((a) => a.ano) };
 }
 
-/** Includes completos da página de detalhes (RF19–RF30). */
+/** Autores com ao menos um trabalho publicado, com a respectiva quantidade. */
+export async function autoresComContagem() {
+  const linhas = await sequelize.query(
+    `SELECT a.id, a.nome, COUNT(DISTINCT t.id) AS total
+       FROM autores a
+       JOIN trabalho_autores ta ON ta.autor_id = a.id
+       JOIN trabalhos t ON t.id = ta.trabalho_id
+      WHERE t.situacao = 'publicado'
+      GROUP BY a.id, a.nome
+      ORDER BY a.nome ASC`,
+    { type: sequelize.QueryTypes.SELECT },
+  );
+  return linhas.map((l) => ({ id: l.id, nome: l.nome, total: Number(l.total) }));
+}
+
+/** Instituições com ao menos um trabalho publicado, com a respectiva quantidade. */
+export async function instituicoesComContagem() {
+  const linhas = await sequelize.query(
+    `SELECT i.id, i.nome, i.sigla, COUNT(t.id) AS total
+       FROM instituicoes i
+       JOIN trabalhos t ON t.instituicao_id = i.id
+      WHERE t.situacao = 'publicado'
+      GROUP BY i.id, i.nome, i.sigla
+      ORDER BY total DESC, i.nome ASC`,
+    { type: sequelize.QueryTypes.SELECT },
+  );
+  return linhas.map((l) => ({ id: l.id, nome: l.nome, sigla: l.sigla, total: Number(l.total) }));
+}
+
+/** Includes completos da página de detalhes (RF19-RF30). */
 export const includesDetalhe = () => [
   ...includesCard(),
   {
@@ -192,6 +228,7 @@ export function formatarDetalhe(trabalho) {
   return json;
 }
 
+// Detalhe de um trabalho publicado, por id ou slug, com relacionados da mesma área.
 export async function detalheTrabalhoPublico(slugOuId) {
   const where = /^\d+$/.test(slugOuId) ? { id: Number(slugOuId) } : { slug: slugOuId };
   const trabalho = await Trabalho.findOne({
@@ -212,12 +249,14 @@ export async function detalheTrabalhoPublico(slugOuId) {
     limit: 3,
   });
 
+  // Devolve o contador já com a visualização atual.
   const detalhe = formatarDetalhe(trabalho);
   detalhe.visualizacoes += 1;
   detalhe.relacionados = await hidratarCards(relacionadosRaw);
   return detalhe;
 }
 
+// Grava a mensagem do formulário e devolve apenas o id.
 export async function registrarContato(dados) {
   const contato = await Contato.create({
     nome: dados.nome,

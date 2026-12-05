@@ -1,3 +1,4 @@
+/** Testes de listagem, filtros e pesquisa de trabalhos. */
 import { describe, it, expect } from 'vitest';
 import { Op } from 'sequelize';
 import { api, BASE } from '../helpers.js';
@@ -6,7 +7,8 @@ import { Trabalho, Area, Edicao, Autor, Instituicao } from '../../src/models/ind
 const listar = (query = '') => api().get(`${BASE}/public/trabalhos${query}`);
 const PUBLICADO = { situacao: 'publicado' };
 
-describe('GET /public/trabalhos — listagem (RF08, CA02)', () => {
+// Grupo de casos relacionados.
+describe('GET /public/trabalhos - listagem (RF08, CA02)', () => {
   it('lista apenas trabalhos publicados, paginados (RN07, RN08)', async () => {
     const res = await listar('?limit=48');
     expect(res.status).toBe(200);
@@ -48,8 +50,9 @@ describe('GET /public/trabalhos — listagem (RF08, CA02)', () => {
   });
 });
 
+// Grupo de casos relacionados.
 describe('Filtros e pesquisa (RF11 a RF18)', () => {
-  it('filtra por área via slug — somente trabalhos daquela área (CA03)', async () => {
+  it('filtra por área via slug - somente trabalhos daquela área (CA03)', async () => {
     const area = await Area.findOne({ where: { slug: 'tecnologia-da-informacao' } });
     const res = await listar(`?area=${area.slug}&limit=48`);
     expect(res.body.meta.total).toBe(await Trabalho.count({ where: { ...PUBLICADO, area_id: area.id } }));
@@ -95,7 +98,7 @@ describe('Filtros e pesquisa (RF11 a RF18)', () => {
     res.body.data.forEach((t) => expect(t.autores.map((a) => a.nome)).toContain('Ana Clara Martins'));
   });
 
-  it('pesquisa pela instituição — nome ou id (RF14)', async () => {
+  it('pesquisa pela instituição - nome ou id (RF14)', async () => {
     const inst = await Instituicao.findOne({ where: { nome: 'Faculdade Senac Florianópolis' } });
     const porNome = await listar('?instituicao=Florianópolis&limit=48');
     const porId = await listar(`?instituicao=${inst.id}&limit=48`);
@@ -132,7 +135,7 @@ describe('Filtros e pesquisa (RF11 a RF18)', () => {
     porInstituicao.body.data.forEach((t) => expect(t.instituicao.nome).toMatch(/Blumenau/));
   });
 
-  it('combina filtros (área + edição + busca) — RF16', async () => {
+  it('combina filtros (área + edição + busca) - RF16', async () => {
     const res = await listar('?area=tecnologia-da-informacao&edicao=mostra-2026&q=inteligência');
     res.body.data.forEach((t) => {
       expect(t.area.slug).toBe('tecnologia-da-informacao');
@@ -161,5 +164,37 @@ describe('Filtros e pesquisa (RF11 a RF18)', () => {
     const res = await listar(`?autor=${encodeURIComponent("' OR 1=1 --")}`);
     expect(res.status).toBe(200);
     expect(res.body.meta.total).toBe(0);
+  });
+});
+
+// Grupo de casos relacionados.
+describe('Pesquisa por um ou mais autores', () => {
+  it('lista somente autores com trabalhos publicados, com a quantidade', async () => {
+    const res = await api().get(`${BASE}/public/autores`);
+    expect(res.status).toBe(200);
+    expect(res.body.data.length).toBeGreaterThan(1);
+    res.body.data.forEach((a) => expect(a.total).toBeGreaterThan(0));
+  });
+
+  it('retorna os trabalhos de qualquer um dos autores escolhidos', async () => {
+    const { body } = await api().get(`${BASE}/public/autores`);
+    const [a, b] = body.data;
+    const res = await listar(`?autores=${a.id},${b.id}&limit=48`);
+    expect(res.body.meta.total).toBeGreaterThanOrEqual(Math.max(a.total, b.total));
+    res.body.data.forEach((t) => expect(t.autores.some((x) => [a.id, b.id].includes(x.id))).toBe(true));
+  });
+
+  it('ignora valores que não são ids (sem injeção de SQL)', async () => {
+    const todos = await listar('?limit=48');
+    const res = await listar(`?autores=${encodeURIComponent('1); DROP TABLE autores;--')}&limit=48`);
+    expect(res.status).toBe(200);
+    expect(res.body.meta.total).toBe(todos.body.meta.total);
+  });
+
+  it('lista instituições com a quantidade de trabalhos publicados', async () => {
+    const res = await api().get(`${BASE}/public/instituicoes`);
+    expect(res.status).toBe(200);
+    const soma = res.body.data.reduce((s, i) => s + i.total, 0);
+    expect(soma).toBe(await Trabalho.count({ where: PUBLICADO }));
   });
 });

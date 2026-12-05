@@ -1,3 +1,4 @@
+/** Montagem das consultas de trabalhos, compartilhada entre a área pública e a administrativa. */
 import { Op } from 'sequelize';
 import {
   sequelize,
@@ -12,6 +13,7 @@ import {
   Autor,
 } from '../models/index.js';
 
+// Escapa o termo antes de usá-lo em SQL literal e identifica valores numéricos.
 const like = (value) => sequelize.escape(`%${String(value).trim()}%`);
 const isNumeric = (value) => /^\d+$/.test(String(value));
 
@@ -20,6 +22,23 @@ const porAutor = (termo) =>
   sequelize.literal(
     `(SELECT ta.trabalho_id FROM trabalho_autores ta JOIN autores a ON a.id = ta.autor_id WHERE a.nome LIKE ${like(termo)})`,
   );
+
+/** Converte "1,2,3" (ou uma lista) em ids numéricos válidos e sem repetição. */
+export const listaDeIds = (valor) => [
+  ...new Set(
+    []
+      .concat(valor ?? [])
+      .join(',')
+      .split(',')
+      .map((v) => v.trim())
+      .filter(isNumeric)
+      .map(Number),
+  ),
+];
+
+/** Subconsulta: trabalhos assinados por qualquer um dos autores escolhidos (os ids já chegam validados). */
+const porAutorIds = (ids) =>
+  sequelize.literal(`(SELECT ta.trabalho_id FROM trabalho_autores ta WHERE ta.autor_id IN (${ids.join(',')}))`);
 
 /** Subconsulta: trabalhos com alguma palavra-chave que contém o termo (RF15). */
 const porPalavra = (termo) =>
@@ -33,6 +52,7 @@ const porOrientador = (termo) =>
     `(SELECT tor.trabalho_id FROM trabalho_orientadores tor JOIN orientadores o ON o.id = tor.orientador_id WHERE o.nome LIKE ${like(termo)})`,
   );
 
+// Subconsultas por nome ou sigla da instituição e por nome do curso.
 const porInstituicao = (termo) =>
   sequelize.literal(`(SELECT i.id FROM instituicoes i WHERE i.nome LIKE ${like(termo)} OR i.sigla LIKE ${like(termo)})`);
 
@@ -43,7 +63,7 @@ async function resolveId(Model, value) {
   if (value === undefined || value === null || value === '') return undefined;
   if (isNumeric(value)) return Number(value);
   const registro = await Model.findOne({ where: { slug: String(value) }, attributes: ['id'] });
-  return registro ? registro.id : -1; // -1 → nenhum resultado
+  return registro ? registro.id : -1; // -1 significa nenhum resultado
 }
 
 /** Retorna a edição ativa (ou a mais recente, se nenhuma estiver marcada). */
@@ -62,12 +82,14 @@ export async function edicaoAtual() {
 export async function montarFiltros(query, { publico = true, ignorarArea = false } = {}) {
   const and = [];
 
+  // A área pública força "publicado"; o painel pode filtrar qualquer situação.
   if (publico) {
     and.push({ situacao: 'publicado' });
   } else if (query.situacao) {
     and.push({ situacao: query.situacao });
   }
 
+  // Edição e área aceitam id ou slug.
   const edicaoId = await resolveId(Edicao, query.edicao);
   if (edicaoId !== undefined) and.push({ edicao_id: edicaoId });
 
@@ -78,8 +100,11 @@ export async function montarFiltros(query, { publico = true, ignorarArea = false
 
   if (query.subarea && isNumeric(query.subarea)) and.push({ subarea_id: Number(query.subarea) });
 
+  // Filtros específicos, combinados entre si com E.
   if (query.titulo) and.push({ titulo: { [Op.like]: `%${query.titulo.trim()}%` } });
   if (query.autor) and.push({ id: { [Op.in]: porAutor(query.autor) } });
+  const autorIds = listaDeIds(query.autores);
+  if (autorIds.length) and.push({ id: { [Op.in]: porAutorIds(autorIds) } });
   if (query.orientador) and.push({ id: { [Op.in]: porOrientador(query.orientador) } });
   if (query.palavra) and.push({ id: { [Op.in]: porPalavra(query.palavra) } });
 
@@ -122,6 +147,7 @@ export async function montarFiltros(query, { publico = true, ignorarArea = false
   return and.length ? { [Op.and]: and } : {};
 }
 
+// Opções de ordenação aceitas em ?ordenar=.
 export const ORDENACOES = {
   recentes: [['publicado_em', 'DESC'], ['id', 'DESC']],
   antigos: [['publicado_em', 'ASC'], ['id', 'ASC']],

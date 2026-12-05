@@ -4,12 +4,12 @@ import { ok } from '../utils/http.js';
 
 /** Recursos públicos e somente leitura da vitrine (exceto POST /contatos). */
 export default {
-  /** GET /public/resumo — dados agregados da página inicial. */
+  /** GET /public/resumo - dados agregados da página inicial. */
   async resumo(req, res) {
     ok(res, await publicService.dadosHome());
   },
 
-  /** GET /public/trabalhos — listagem paginada e filtrável. */
+  /** GET /public/trabalhos - listagem paginada e filtrável. */
   async trabalhos(req, res) {
     const { data, meta, contagemPorArea } = await publicService.listarTrabalhosPublicos(req.query);
     ok(res, data, { ...meta, contagemPorArea });
@@ -32,12 +32,22 @@ export default {
     ok(res, edicoes, { atualId: atual?.id ?? null });
   },
 
-  /** GET /public/filtros — opções disponíveis para os filtros da vitrine. */
+  /** GET /public/autores - autores com trabalhos publicados. */
+  async autores(req, res) {
+    ok(res, await publicService.autoresComContagem());
+  },
+
+  /** GET /public/instituicoes - instituições com trabalhos publicados. */
+  async instituicoes(req, res) {
+    ok(res, await publicService.instituicoesComContagem());
+  },
+
+  /** GET /public/filtros - opções disponíveis para os filtros da vitrine. */
   async filtros(req, res) {
     ok(res, await publicService.opcoesFiltros());
   },
 
-  /** POST /public/contatos — registra uma mensagem de contato. */
+  /** POST /public/contatos - registra uma mensagem de contato. */
   async criarContato(req, res) {
     const resultado = await publicService.registrarContato(req.body);
     res.status(201).json({ data: resultado, message: 'Mensagem enviada com sucesso! Retornaremos em breve.' });
