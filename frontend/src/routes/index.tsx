@@ -4,6 +4,7 @@ import { createBrowserRouter } from 'react-router-dom'
 import { PublicLayout } from '@/components/layout/PublicLayout'
 import { Spinner } from '@/components/ui/Spinner'
 import { ProtectedRoute } from '@/components/auth/ProtectedRoute'
+import { AdminLayout } from '@/components/admin/AdminLayout'
 
 // Cada página é um chunk separado, baixado apenas quando acessada (RNF09).
 const Home = lazy(() => import('@/pages/public/Home'))
@@ -24,7 +25,12 @@ export const router = createBrowserRouter([
   {
     path: '/admin',
     element: <ProtectedRoute />,
-    children: [{ index: true, element: carregar(<Dashboard />) }],
+    children: [
+      {
+        element: <AdminLayout />,
+        children: [{ index: true, element: carregar(<Dashboard />) }],
+      },
+    ],
   },
   {
     element: <PublicLayout />,

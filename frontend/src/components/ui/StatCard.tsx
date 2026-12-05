@@ -20,13 +20,13 @@ const TONS = {
 /** Indicador numérico com contador animado (usado na home e no painel). */
 export function StatCard({ rotulo, valor, icone, tom = 'azul', detalhe }: StatCardProps) {
   return (
-    <motion.div whileHover={{ y: -4 }} className="card flex items-center gap-4 p-5">
-      <span className={`grid size-12 shrink-0 place-items-center rounded-2xl bg-gradient-to-br text-white shadow-lg ${TONS[tom]}`}>{icone}</span>
+    <motion.div whileHover={{ y: -4 }} className="card flex items-center gap-3 p-4 sm:gap-4 sm:p-5">
+      <span className={`grid size-10 shrink-0 place-items-center rounded-2xl sm:size-12 bg-gradient-to-br text-white shadow-lg ${TONS[tom]}`}>{icone}</span>
       <div className="min-w-0">
         <p className="font-display text-2xl font-extrabold md:text-3xl">
           <AnimatedCounter valor={valor} />
         </p>
-        <p className="truncate text-sm text-suave">{rotulo}</p>
+        <p className="text-sm leading-tight text-suave">{rotulo}</p>
         {detalhe && <div className="mt-0.5 text-xs text-suave">{detalhe}</div>}
       </div>
     </motion.div>
