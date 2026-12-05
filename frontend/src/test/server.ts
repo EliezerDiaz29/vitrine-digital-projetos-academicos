@@ -1,8 +1,10 @@
 import { http, HttpResponse } from 'msw'
 import { setupServer } from 'msw/node'
+import { config } from '@/config'
 import { ADMIN, AREAS, CONTATOS, DETALHE, EDICOES, ESTATISTICAS, RESUMO, TRABALHOS } from './fixtures'
 
-export const API = 'http://api.teste/api/v1'
+// Usa a mesma URL base da aplicação (VITE_API_URL), seja qual for o .env.
+export const API = config.apiUrl
 
 const colecao = <T,>(data: T[], extra: object = {}) => ({ data, meta: { total: data.length, page: 1, limit: 20, totalPages: 1, ...extra } })
 

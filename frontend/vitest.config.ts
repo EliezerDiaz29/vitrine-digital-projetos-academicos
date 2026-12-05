@@ -11,7 +11,6 @@ export default mergeConfig(
       include: ['src/**/*.spec.{ts,tsx}'],
       css: false,
       restoreMocks: true,
-      env: { VITE_API_URL: 'http://api.teste/api/v1' },
       coverage: {
         provider: 'v8',
         include: ['src/**/*.{ts,tsx}'],

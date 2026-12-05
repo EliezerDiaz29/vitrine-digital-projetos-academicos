@@ -2,6 +2,10 @@ import '@testing-library/jest-dom/vitest'
 import { afterAll, afterEach, beforeAll, vi } from 'vitest'
 import { cleanup } from '@testing-library/react'
 import { server } from './server'
+import { api } from '@/services/api'
+
+// O XHR do jsdom aplica regras de CORS às respostas simuladas; o adaptador fetch do Node não.
+api.defaults.adapter = 'fetch'
 
 // A cena 3D (WebGL) não roda no jsdom: substituída por um marcador.
 vi.mock('@/components/three/Scene3D', () => ({
