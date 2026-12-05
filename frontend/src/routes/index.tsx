@@ -3,6 +3,7 @@ import { lazy, Suspense, type ReactNode } from 'react'
 import { createBrowserRouter } from 'react-router-dom'
 import { PublicLayout } from '@/components/layout/PublicLayout'
 import { Spinner } from '@/components/ui/Spinner'
+import { ProtectedRoute } from '@/components/auth/ProtectedRoute'
 
 // Cada página é um chunk separado, baixado apenas quando acessada (RNF09).
 const Home = lazy(() => import('@/pages/public/Home'))
@@ -12,11 +13,19 @@ const Sobre = lazy(() => import('@/pages/public/Sobre'))
 const Edicoes = lazy(() => import('@/pages/public/Edicoes'))
 const Contato = lazy(() => import('@/pages/public/Contato'))
 const Favoritos = lazy(() => import('@/pages/public/Favoritos'))
+const Login = lazy(() => import('@/pages/admin/Login'))
+const Dashboard = lazy(() => import('@/pages/admin/Dashboard'))
 const NotFound = lazy(() => import('@/pages/public/NotFound'))
 
 const carregar = (pagina: ReactNode) => <Suspense fallback={<Spinner />}>{pagina}</Suspense>
 
 export const router = createBrowserRouter([
+  { path: '/admin/login', element: carregar(<Login />) },
+  {
+    path: '/admin',
+    element: <ProtectedRoute />,
+    children: [{ index: true, element: carregar(<Dashboard />) }],
+  },
   {
     element: <PublicLayout />,
     children: [

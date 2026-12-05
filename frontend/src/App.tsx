@@ -2,6 +2,7 @@ import { RouterProvider } from 'react-router-dom'
 import { Toaster } from 'sonner'
 import { ThemeProvider, useTheme } from '@/contexts/ThemeContext'
 import { FavoritesProvider } from '@/contexts/FavoritesContext'
+import { AuthProvider } from '@/contexts/AuthContext'
 import { router } from '@/routes'
 
 function Notificacoes() {
@@ -12,10 +13,12 @@ function Notificacoes() {
 export default function App() {
   return (
     <ThemeProvider>
-      <FavoritesProvider>
-        <RouterProvider router={router} />
-        <Notificacoes />
-      </FavoritesProvider>
+      <AuthProvider>
+        <FavoritesProvider>
+          <RouterProvider router={router} />
+          <Notificacoes />
+        </FavoritesProvider>
+      </AuthProvider>
     </ThemeProvider>
   )
 }
