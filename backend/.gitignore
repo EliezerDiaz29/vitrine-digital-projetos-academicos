@@ -1,0 +1,16 @@
+node_modules/
+coverage/
+
+# Variáveis de ambiente
+.env
+.env.test
+.env.local
+.env.*.local
+
+# Arquivos gerados em tempo de execução
+uploads/*
+!uploads/.gitkeep
+backups/*
+!backups/.gitkeep
+
+*.log
