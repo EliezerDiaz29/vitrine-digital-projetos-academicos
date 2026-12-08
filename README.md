@@ -4,6 +4,10 @@ Plataforma web responsiva para **apresentar, organizar, pesquisar e divulgar** o
 
 Visitantes navegam pela vitrine pública sem cadastro; administradores e editores gerenciam os conteúdos por uma área administrativa protegida.
 
+## Alunos
+
+Pablo Ricardo Paul, Eliezer José Velasquez Díaz.
+
 ## Estrutura do repositório
 
 O projeto é dividido em **duas aplicações independentes**, cada uma com seu próprio `package.json`, `.env`, `.env.example`, `.gitignore` e README:
